@@ -1,0 +1,2093 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="691.2pt" height="187.2pt" viewBox="0 0 691.2 187.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T11:19:23.257825</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 187.2 
+L 691.2 187.2 
+L 691.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 168.903125 158.8 
+L 410.852997 158.8 
+L 410.852997 52.25 
+L 168.903125 52.25 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 168.903125 158.8 
+L 168.903125 52.25 
+" clip-path="url(#p22b68a037f)" style="fill: none; stroke: #dde2e8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m4727454b73" d="M 0 0 
+L 0 3.5 
+" style="stroke: #465161; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m4727454b73" x="168.903125" y="158.8" style="fill: #465161; stroke: #465161; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <!-- 0 -->
+      <g style="fill: #465161" transform="translate(166.443125 173.32) scale(0.08 -0.08)">
+       <defs>
+        <path id="Chivo-Regular-1cc" d="M 1907 -64 
+Q 1498 -64 1165 125 
+Q 832 314 637 646 
+Q 442 979 442 1414 
+L 442 2976 
+Q 442 3411 637 3744 
+Q 832 4077 1165 4265 
+Q 1498 4454 1907 4454 
+L 2029 4454 
+Q 2445 4454 2774 4265 
+Q 3104 4077 3296 3744 
+Q 3488 3411 3488 2976 
+L 3488 1414 
+Q 3488 979 3296 646 
+Q 3104 314 2774 125 
+Q 2445 -64 2029 -64 
+L 1907 -64 
+z
+M 1965 448 
+Q 2214 448 2412 566 
+Q 2611 685 2723 883 
+Q 2835 1082 2835 1331 
+L 2835 3059 
+Q 2835 3315 2723 3513 
+Q 2611 3712 2412 3827 
+Q 2214 3942 1965 3942 
+Q 1715 3942 1520 3827 
+Q 1325 3712 1209 3513 
+Q 1094 3315 1094 3059 
+L 1094 1331 
+Q 1094 1082 1209 883 
+Q 1325 685 1520 566 
+Q 1715 448 1965 448 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Chivo-Regular-1cc"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 207.615105 158.8 
+L 207.615105 52.25 
+" clip-path="url(#p22b68a037f)" style="fill: none; stroke: #dde2e8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m4727454b73" x="207.615105" y="158.8" style="fill: #465161; stroke: #465161; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <!-- 20 -->
+      <g style="fill: #465161" transform="translate(202.695105 173.32) scale(0.08 -0.08)">
+       <defs>
+        <path id="Chivo-Regular-1ce" d="M 416 0 
+L 416 198 
+Q 416 602 589 890 
+Q 762 1178 1088 1408 
+L 2310 2253 
+Q 2522 2400 2669 2611 
+Q 2816 2822 2816 3117 
+Q 2816 3494 2595 3705 
+Q 2374 3917 1952 3917 
+Q 1696 3917 1494 3801 
+Q 1293 3686 1177 3488 
+Q 1062 3290 1062 3040 
+Q 1062 2995 1062 2956 
+Q 1062 2918 1069 2880 
+L 461 2880 
+Q 461 2925 461 2947 
+Q 461 2970 461 2995 
+Q 461 3424 656 3753 
+Q 851 4083 1193 4268 
+Q 1536 4454 1978 4454 
+L 2054 4454 
+Q 2502 4454 2819 4288 
+Q 3136 4122 3305 3830 
+Q 3475 3539 3475 3142 
+Q 3475 2810 3363 2560 
+Q 3251 2310 3062 2124 
+Q 2874 1939 2637 1779 
+L 1498 992 
+Q 1402 928 1331 848 
+Q 1261 768 1225 694 
+Q 1190 621 1178 563 
+L 3494 563 
+L 3494 0 
+L 416 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Chivo-Regular-1ce"/>
+       <use xlink:href="#Chivo-Regular-1cc" transform="translate(61.5 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 246.327084 158.8 
+L 246.327084 52.25 
+" clip-path="url(#p22b68a037f)" style="fill: none; stroke: #dde2e8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m4727454b73" x="246.327084" y="158.8" style="fill: #465161; stroke: #465161; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <!-- 40 -->
+      <g style="fill: #465161" transform="translate(241.407084 173.32) scale(0.08 -0.08)">
+       <defs>
+        <path id="Chivo-Regular-1d0" d="M 2387 0 
+L 2387 1120 
+L 314 1120 
+L 314 1645 
+Q 397 1773 531 2009 
+Q 666 2246 822 2553 
+Q 979 2861 1132 3197 
+Q 1286 3533 1424 3859 
+Q 1562 4186 1651 4454 
+L 2266 4454 
+Q 2189 4166 2054 3836 
+Q 1920 3507 1763 3177 
+Q 1606 2848 1436 2547 
+Q 1267 2246 1113 2012 
+Q 960 1779 832 1638 
+L 2387 1638 
+L 2387 2950 
+Q 2432 3021 2486 3133 
+Q 2541 3245 2595 3363 
+Q 2650 3482 2698 3594 
+Q 2746 3706 2765 3789 
+L 3027 3789 
+L 3027 1638 
+L 3584 1638 
+L 3584 1120 
+L 3027 1120 
+L 3027 0 
+L 2387 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Chivo-Regular-1d0"/>
+       <use xlink:href="#Chivo-Regular-1cc" transform="translate(61.5 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 285.039064 158.8 
+L 285.039064 52.25 
+" clip-path="url(#p22b68a037f)" style="fill: none; stroke: #dde2e8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m4727454b73" x="285.039064" y="158.8" style="fill: #465161; stroke: #465161; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <!-- 60 -->
+      <g style="fill: #465161" transform="translate(280.119064 173.32) scale(0.08 -0.08)">
+       <defs>
+        <path id="Chivo-Regular-1d2" d="M 1952 -64 
+Q 1530 -64 1197 125 
+Q 864 314 675 646 
+Q 486 979 486 1414 
+L 486 2976 
+Q 486 3418 678 3750 
+Q 870 4083 1203 4268 
+Q 1536 4454 1958 4454 
+L 2035 4454 
+Q 2438 4454 2758 4284 
+Q 3078 4115 3264 3795 
+Q 3450 3475 3450 3021 
+L 2848 3021 
+Q 2848 3462 2608 3696 
+Q 2368 3930 2003 3930 
+Q 1754 3930 1555 3818 
+Q 1357 3706 1245 3507 
+Q 1133 3309 1133 3059 
+L 1133 2278 
+Q 1318 2515 1593 2640 
+Q 1869 2765 2150 2765 
+Q 2541 2765 2854 2595 
+Q 3168 2426 3353 2118 
+Q 3539 1811 3539 1389 
+Q 3539 954 3337 627 
+Q 3136 301 2790 118 
+Q 2445 -64 2022 -64 
+L 1952 -64 
+z
+M 2016 442 
+Q 2291 442 2483 560 
+Q 2675 678 2784 889 
+Q 2893 1101 2893 1376 
+Q 2893 1664 2781 1872 
+Q 2669 2080 2473 2195 
+Q 2278 2310 2016 2310 
+Q 1754 2310 1555 2192 
+Q 1357 2074 1245 1866 
+Q 1133 1658 1133 1382 
+Q 1133 1094 1245 883 
+Q 1357 672 1558 557 
+Q 1760 442 2016 442 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Chivo-Regular-1d2"/>
+       <use xlink:href="#Chivo-Regular-1cc" transform="translate(61.5 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 323.751043 158.8 
+L 323.751043 52.25 
+" clip-path="url(#p22b68a037f)" style="fill: none; stroke: #dde2e8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m4727454b73" x="323.751043" y="158.8" style="fill: #465161; stroke: #465161; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <!-- 80 -->
+      <g style="fill: #465161" transform="translate(318.831043 173.32) scale(0.08 -0.08)">
+       <defs>
+        <path id="Chivo-Regular-1d4" d="M 1946 -64 
+Q 1498 -64 1152 77 
+Q 806 218 614 496 
+Q 422 774 422 1184 
+Q 422 1606 627 1859 
+Q 832 2112 1158 2246 
+L 1158 2272 
+Q 902 2400 736 2627 
+Q 570 2854 570 3238 
+Q 570 3629 755 3897 
+Q 941 4166 1264 4310 
+Q 1587 4454 1990 4454 
+Q 2400 4454 2710 4310 
+Q 3021 4166 3193 3897 
+Q 3366 3629 3366 3238 
+Q 3366 2982 3289 2796 
+Q 3213 2611 3081 2483 
+Q 2950 2355 2778 2272 
+L 2778 2246 
+Q 3110 2086 3315 1852 
+Q 3520 1619 3520 1184 
+Q 3520 800 3331 518 
+Q 3142 237 2793 86 
+Q 2445 -64 1946 -64 
+z
+M 1971 422 
+Q 2426 422 2646 640 
+Q 2867 858 2867 1229 
+Q 2867 1606 2630 1817 
+Q 2394 2029 1971 2029 
+Q 1549 2029 1315 1811 
+Q 1082 1594 1082 1229 
+Q 1082 858 1299 640 
+Q 1517 422 1971 422 
+z
+M 1965 2464 
+Q 2304 2464 2531 2659 
+Q 2758 2854 2758 3219 
+Q 2758 3584 2544 3779 
+Q 2330 3974 1965 3974 
+Q 1600 3974 1389 3776 
+Q 1178 3578 1178 3219 
+Q 1178 2854 1405 2659 
+Q 1632 2464 1965 2464 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Chivo-Regular-1d4"/>
+       <use xlink:href="#Chivo-Regular-1cc" transform="translate(61.5 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 362.463023 158.8 
+L 362.463023 52.25 
+" clip-path="url(#p22b68a037f)" style="fill: none; stroke: #dde2e8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m4727454b73" x="362.463023" y="158.8" style="fill: #465161; stroke: #465161; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <!-- 100 -->
+      <g style="fill: #465161" transform="translate(355.083023 173.32) scale(0.08 -0.08)">
+       <defs>
+        <path id="Chivo-Regular-1cd" d="M 570 0 
+L 570 531 
+L 1728 531 
+L 1728 3648 
+L 570 3648 
+L 570 4038 
+Q 781 4058 1037 4112 
+Q 1293 4166 1577 4252 
+Q 1862 4339 2138 4454 
+L 2374 4454 
+L 2374 531 
+L 3520 531 
+L 3520 0 
+L 570 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Chivo-Regular-1cd"/>
+       <use xlink:href="#Chivo-Regular-1cc" transform="translate(61.5 0)"/>
+       <use xlink:href="#Chivo-Regular-1cc" transform="translate(123 0)"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13"/>
+     <g id="text_7">
+      <!-- Tavily basic · qwen3.7-flash  (baseline) -->
+      <g style="fill: #11161d" transform="translate(11.885156 146.490854) scale(0.085 -0.085)">
+       <defs>
+        <path id="Chivo-Regular-a4" d="M 1517 0 
+L 1517 3853 
+L 166 3853 
+L 166 4390 
+L 3552 4390 
+L 3552 3853 
+L 2202 3853 
+L 2202 0 
+L 1517 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-e0" d="M 1344 -64 
+Q 1082 -64 842 19 
+Q 602 102 451 304 
+Q 301 506 301 851 
+Q 301 1203 457 1417 
+Q 614 1632 905 1747 
+Q 1197 1862 1603 1900 
+Q 2010 1939 2496 1939 
+L 2496 2272 
+Q 2496 2618 2326 2755 
+Q 2157 2893 1792 2893 
+Q 1485 2893 1261 2761 
+Q 1037 2630 1037 2349 
+L 1037 2272 
+L 416 2272 
+Q 410 2304 410 2339 
+Q 410 2374 410 2413 
+Q 410 2694 586 2902 
+Q 762 3110 1066 3222 
+Q 1370 3334 1760 3334 
+L 1850 3334 
+Q 2496 3334 2813 3078 
+Q 3130 2822 3130 2342 
+L 3130 608 
+Q 3130 493 3181 441 
+Q 3232 390 3302 390 
+Q 3373 390 3453 416 
+Q 3533 442 3597 480 
+L 3597 70 
+Q 3514 6 3392 -29 
+Q 3270 -64 3104 -64 
+Q 2899 -64 2774 16 
+Q 2650 96 2592 230 
+Q 2534 365 2522 531 
+Q 2336 243 2038 89 
+Q 1741 -64 1344 -64 
+z
+M 1600 390 
+Q 1824 390 2029 489 
+Q 2234 589 2365 793 
+Q 2496 998 2496 1306 
+L 2496 1549 
+Q 2016 1549 1670 1501 
+Q 1325 1453 1142 1318 
+Q 960 1184 960 902 
+Q 960 634 1120 512 
+Q 1280 390 1600 390 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-1a5" d="M 1344 0 
+L 115 3270 
+L 800 3270 
+L 1702 781 
+L 1728 781 
+L 2643 3270 
+L 3264 3270 
+L 2022 0 
+L 1344 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-129" d="M 557 0 
+L 557 3270 
+L 1197 3270 
+L 1197 0 
+L 557 0 
+z
+M 538 4070 
+L 538 4608 
+L 1216 4608 
+L 1216 4070 
+L 538 4070 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-141" d="M 506 0 
+L 506 4608 
+L 1146 4608 
+L 1146 0 
+L 506 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-1ac" d="M 813 -1190 
+Q 672 -1190 557 -1168 
+Q 442 -1146 333 -1101 
+L 333 -602 
+Q 403 -627 512 -652 
+Q 621 -678 723 -678 
+Q 890 -678 998 -611 
+Q 1107 -544 1200 -384 
+Q 1293 -224 1389 51 
+L 109 3270 
+L 794 3270 
+L 1702 851 
+L 1734 851 
+L 2624 3270 
+L 3258 3270 
+L 2029 134 
+Q 1888 -230 1731 -531 
+Q 1574 -832 1356 -1011 
+Q 1139 -1190 813 -1190 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-20d" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-fc" d="M 2074 -64 
+Q 1338 -64 966 525 
+L 742 0 
+L 506 0 
+L 506 4608 
+L 1146 4608 
+L 1146 2854 
+Q 1280 3053 1533 3193 
+Q 1786 3334 2125 3334 
+Q 2477 3334 2768 3168 
+Q 3059 3002 3232 2656 
+Q 3405 2310 3405 1779 
+L 3405 1651 
+Q 3405 1056 3222 675 
+Q 3040 294 2739 115 
+Q 2438 -64 2074 -64 
+z
+M 1952 390 
+Q 2176 390 2352 499 
+Q 2528 608 2633 851 
+Q 2739 1094 2739 1491 
+L 2739 1850 
+Q 2739 2195 2636 2422 
+Q 2534 2650 2361 2762 
+Q 2189 2874 1965 2874 
+Q 1747 2874 1558 2762 
+Q 1370 2650 1254 2422 
+Q 1139 2195 1139 1843 
+L 1139 1485 
+Q 1139 1082 1251 842 
+Q 1363 602 1545 496 
+Q 1728 390 1952 390 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-17b" d="M 1638 -64 
+Q 1299 -64 1049 19 
+Q 800 102 633 240 
+Q 467 378 384 547 
+Q 301 717 301 883 
+Q 301 922 301 950 
+Q 301 979 307 1024 
+L 870 1024 
+Q 864 1005 864 989 
+Q 864 973 864 954 
+Q 864 768 982 643 
+Q 1101 518 1302 454 
+Q 1504 390 1760 390 
+Q 1978 390 2160 448 
+Q 2342 506 2448 618 
+Q 2554 730 2554 883 
+Q 2554 1062 2438 1161 
+Q 2323 1261 2131 1315 
+Q 1939 1370 1712 1411 
+Q 1485 1453 1251 1507 
+Q 1018 1562 826 1658 
+Q 634 1754 518 1923 
+Q 403 2093 403 2374 
+Q 403 2592 499 2771 
+Q 595 2950 774 3075 
+Q 954 3200 1200 3267 
+Q 1446 3334 1741 3334 
+L 1824 3334 
+Q 2106 3334 2336 3260 
+Q 2566 3187 2732 3062 
+Q 2899 2938 2985 2781 
+Q 3072 2624 3072 2451 
+Q 3072 2419 3069 2384 
+Q 3066 2349 3066 2336 
+L 2502 2336 
+L 2502 2406 
+Q 2502 2470 2473 2550 
+Q 2445 2630 2358 2704 
+Q 2272 2778 2121 2829 
+Q 1971 2880 1734 2880 
+Q 1510 2880 1363 2835 
+Q 1216 2790 1136 2720 
+Q 1056 2650 1024 2573 
+Q 992 2496 992 2432 
+Q 992 2278 1107 2185 
+Q 1222 2093 1414 2041 
+Q 1606 1990 1840 1952 
+Q 2074 1914 2304 1859 
+Q 2534 1805 2726 1705 
+Q 2918 1606 3033 1433 
+Q 3149 1261 3149 986 
+Q 3149 698 3040 496 
+Q 2931 294 2739 172 
+Q 2547 51 2297 -6 
+Q 2048 -64 1766 -64 
+L 1638 -64 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-fd" d="M 1779 -64 
+Q 1370 -64 1050 137 
+Q 730 339 547 704 
+Q 365 1069 365 1562 
+L 365 1715 
+Q 365 2086 477 2384 
+Q 589 2682 784 2896 
+Q 979 3110 1244 3222 
+Q 1510 3334 1818 3334 
+L 1888 3334 
+Q 2291 3334 2592 3171 
+Q 2893 3008 3062 2710 
+Q 3232 2413 3232 1990 
+L 2662 1990 
+Q 2662 2291 2560 2489 
+Q 2458 2688 2278 2784 
+Q 2099 2880 1875 2880 
+Q 1510 2880 1270 2630 
+Q 1030 2381 1030 1875 
+L 1030 1408 
+Q 1030 902 1267 646 
+Q 1504 390 1882 390 
+Q 2118 390 2297 483 
+Q 2477 576 2579 771 
+Q 2682 966 2682 1280 
+L 3232 1280 
+Q 3232 851 3049 550 
+Q 2867 250 2556 93 
+Q 2246 -64 1856 -64 
+L 1779 -64 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-21b" d="M 467 1504 
+L 467 2189 
+L 1152 2189 
+L 1152 1504 
+L 467 1504 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-174" d="M 2630 -1152 
+L 2630 416 
+Q 2490 218 2243 77 
+Q 1997 -64 1658 -64 
+Q 1299 -64 1008 118 
+Q 717 301 541 662 
+Q 365 1024 365 1555 
+L 365 1626 
+Q 365 2221 547 2595 
+Q 730 2970 1034 3152 
+Q 1338 3334 1702 3334 
+Q 2074 3334 2342 3196 
+Q 2611 3059 2790 2765 
+L 3027 3270 
+L 3270 3270 
+L 3270 -1152 
+L 2630 -1152 
+z
+M 1824 397 
+Q 2048 397 2230 509 
+Q 2413 621 2521 851 
+Q 2630 1082 2630 1427 
+L 2630 1786 
+Q 2630 2189 2521 2429 
+Q 2413 2669 2227 2774 
+Q 2042 2880 1824 2880 
+Q 1606 2880 1424 2768 
+Q 1242 2656 1136 2419 
+Q 1030 2182 1030 1786 
+L 1030 1427 
+Q 1030 1082 1136 851 
+Q 1242 621 1424 509 
+Q 1606 397 1824 397 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-1a6" d="M 1203 0 
+L 134 3270 
+L 800 3270 
+L 1542 934 
+L 1568 934 
+L 2323 3270 
+L 2995 3270 
+L 3744 934 
+L 3776 934 
+L 4518 3270 
+L 5133 3270 
+L 4064 0 
+L 3418 0 
+L 2650 2355 
+L 2624 2355 
+L 1862 0 
+L 1203 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-108" d="M 1824 -64 
+Q 1389 -64 1059 125 
+Q 730 314 544 682 
+Q 358 1050 358 1568 
+L 358 1702 
+Q 358 2227 553 2592 
+Q 749 2957 1088 3145 
+Q 1427 3334 1862 3334 
+L 1933 3334 
+Q 2330 3334 2637 3168 
+Q 2944 3002 3113 2694 
+Q 3283 2387 3283 1965 
+L 3283 1555 
+L 1024 1555 
+Q 1024 1190 1123 928 
+Q 1222 666 1411 528 
+Q 1600 390 1875 390 
+Q 2106 390 2285 480 
+Q 2464 570 2573 755 
+Q 2682 941 2682 1216 
+L 3283 1216 
+Q 3283 826 3097 538 
+Q 2912 250 2595 93 
+Q 2278 -64 1882 -64 
+L 1824 -64 
+z
+M 1030 1939 
+L 2656 1939 
+Q 2656 2419 2448 2649 
+Q 2240 2880 1869 2880 
+Q 1530 2880 1290 2643 
+Q 1050 2406 1030 1939 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-149" d="M 506 0 
+L 506 3270 
+L 966 3270 
+L 1056 2790 
+Q 1235 3059 1520 3196 
+Q 1805 3334 2138 3334 
+Q 2477 3334 2736 3206 
+Q 2995 3078 3142 2825 
+Q 3290 2573 3290 2195 
+L 3290 0 
+L 2650 0 
+L 2650 2086 
+Q 2650 2490 2464 2666 
+Q 2278 2842 1939 2842 
+Q 1722 2842 1539 2733 
+Q 1357 2624 1251 2441 
+Q 1146 2259 1146 2022 
+L 1146 0 
+L 506 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-1cf" d="M 1869 -64 
+Q 1408 -64 1072 96 
+Q 736 256 557 537 
+Q 378 819 378 1178 
+L 378 1293 
+L 986 1293 
+Q 986 851 1242 652 
+Q 1498 454 1933 454 
+Q 2349 454 2617 652 
+Q 2886 851 2886 1242 
+Q 2886 1510 2764 1680 
+Q 2643 1850 2435 1930 
+Q 2227 2010 1984 2010 
+L 1434 2010 
+L 1434 2477 
+L 1926 2477 
+Q 2157 2477 2355 2560 
+Q 2554 2643 2672 2809 
+Q 2790 2976 2790 3219 
+Q 2790 3462 2675 3619 
+Q 2560 3776 2365 3853 
+Q 2170 3930 1926 3930 
+Q 1530 3930 1299 3731 
+Q 1069 3533 1069 3155 
+L 486 3155 
+L 486 3264 
+Q 486 3629 681 3894 
+Q 877 4160 1203 4307 
+Q 1530 4454 1939 4454 
+L 2029 4454 
+Q 2426 4454 2746 4313 
+Q 3066 4173 3251 3907 
+Q 3437 3642 3437 3277 
+Q 3437 3021 3344 2832 
+Q 3251 2643 3097 2512 
+Q 2944 2381 2752 2291 
+L 2752 2259 
+Q 3091 2150 3315 1891 
+Q 3539 1632 3539 1197 
+Q 3539 826 3334 544 
+Q 3130 262 2774 99 
+Q 2419 -64 1971 -64 
+L 1869 -64 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-212" d="M 474 0 
+L 474 685 
+L 1158 685 
+L 1158 0 
+L 474 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-1d3" d="M 1158 0 
+Q 1158 576 1299 1113 
+Q 1440 1651 1670 2140 
+Q 1901 2630 2182 3056 
+Q 2464 3482 2739 3827 
+L 454 3827 
+L 454 4390 
+L 3552 4390 
+L 3552 4070 
+Q 3162 3597 2845 3110 
+Q 2528 2624 2307 2118 
+Q 2086 1613 1974 1085 
+Q 1862 557 1894 0 
+L 1158 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-223" d="M 397 1434 
+L 397 2029 
+L 2022 2029 
+L 2022 1434 
+L 397 1434 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-1c3" d="M 634 0 
+L 634 2771 
+L 256 2771 
+L 256 3270 
+L 634 3270 
+L 634 3866 
+Q 634 4282 864 4470 
+Q 1094 4659 1459 4659 
+Q 1549 4659 1654 4643 
+Q 1760 4627 1859 4601 
+Q 1958 4576 2029 4544 
+L 2029 4115 
+Q 1958 4147 1830 4176 
+Q 1702 4205 1632 4205 
+Q 1549 4205 1462 4176 
+Q 1376 4147 1321 4064 
+Q 1267 3981 1267 3795 
+L 1267 3270 
+L 2035 3270 
+L 2035 2771 
+L 1267 2771 
+L 1267 0 
+L 634 0 
+z
+M 2669 0 
+L 2669 4608 
+L 3309 4608 
+L 3309 0 
+L 2669 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-125" d="M 506 0 
+L 506 4608 
+L 1146 4608 
+L 1146 2835 
+Q 1318 3085 1590 3209 
+Q 1862 3334 2150 3334 
+Q 2483 3334 2739 3206 
+Q 2995 3078 3145 2825 
+Q 3296 2573 3296 2195 
+L 3296 0 
+L 2656 0 
+L 2656 2086 
+Q 2656 2490 2467 2666 
+Q 2278 2842 1939 2842 
+Q 1722 2842 1539 2733 
+Q 1357 2624 1251 2441 
+Q 1146 2259 1146 2022 
+L 1146 0 
+L 506 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-22a" d="M 1293 -1005 
+Q 800 -448 537 249 
+Q 275 947 275 1696 
+Q 275 2438 537 3136 
+Q 800 3834 1293 4390 
+L 1645 4390 
+Q 1421 4026 1235 3581 
+Q 1050 3136 941 2656 
+Q 832 2176 832 1696 
+Q 832 1222 941 736 
+Q 1050 250 1232 -195 
+Q 1414 -640 1645 -1005 
+L 1293 -1005 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-22b" d="M 160 -1005 
+Q 390 -640 576 -195 
+Q 762 250 867 736 
+Q 973 1222 973 1696 
+Q 973 2176 864 2656 
+Q 755 3136 572 3581 
+Q 390 4026 160 4390 
+L 512 4390 
+Q 1005 3834 1267 3136 
+Q 1530 2438 1530 1696 
+Q 1530 947 1267 249 
+Q 1005 -448 512 -1005 
+L 160 -1005 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Chivo-Regular-a4"/>
+       <use xlink:href="#Chivo-Regular-e0" transform="translate(53.09375 0)"/>
+       <use xlink:href="#Chivo-Regular-1a5" transform="translate(112.296875 0)"/>
+       <use xlink:href="#Chivo-Regular-129" transform="translate(165.09375 0)"/>
+       <use xlink:href="#Chivo-Regular-141" transform="translate(193 0)"/>
+       <use xlink:href="#Chivo-Regular-1ac" transform="translate(219.203125 0)"/>
+       <use xlink:href="#Chivo-Regular-20d" transform="translate(271.796875 0)"/>
+       <use xlink:href="#Chivo-Regular-fc" transform="translate(294.5 0)"/>
+       <use xlink:href="#Chivo-Regular-e0" transform="translate(353.40625 0)"/>
+       <use xlink:href="#Chivo-Regular-17b" transform="translate(413.203125 0)"/>
+       <use xlink:href="#Chivo-Regular-129" transform="translate(467.40625 0)"/>
+       <use xlink:href="#Chivo-Regular-fd" transform="translate(494.8125 0)"/>
+       <use xlink:href="#Chivo-Regular-20d" transform="translate(550.3125 0)"/>
+       <use xlink:href="#Chivo-Regular-21b" transform="translate(573.015625 0)"/>
+       <use xlink:href="#Chivo-Regular-20d" transform="translate(598.3125 0)"/>
+       <use xlink:href="#Chivo-Regular-174" transform="translate(621.015625 0)"/>
+       <use xlink:href="#Chivo-Regular-1a6" transform="translate(680.109375 0)"/>
+       <use xlink:href="#Chivo-Regular-108" transform="translate(762.5 0)"/>
+       <use xlink:href="#Chivo-Regular-149" transform="translate(819.59375 0)"/>
+       <use xlink:href="#Chivo-Regular-1cf" transform="translate(879.09375 0)"/>
+       <use xlink:href="#Chivo-Regular-212" transform="translate(940.59375 0)"/>
+       <use xlink:href="#Chivo-Regular-1d3" transform="translate(966.09375 0)"/>
+       <use xlink:href="#Chivo-Regular-223" transform="translate(1027.59375 0)"/>
+       <use xlink:href="#Chivo-Regular-1c3" transform="translate(1064.6875 0)"/>
+       <use xlink:href="#Chivo-Regular-e0" transform="translate(1128.59375 0)"/>
+       <use xlink:href="#Chivo-Regular-17b" transform="translate(1188.390625 0)"/>
+       <use xlink:href="#Chivo-Regular-125" transform="translate(1242.59375 0)"/>
+       <use xlink:href="#Chivo-Regular-20d" transform="translate(1302.1875 0)"/>
+       <use xlink:href="#Chivo-Regular-20d" transform="translate(1324.890625 0)"/>
+       <use xlink:href="#Chivo-Regular-22a" transform="translate(1347.59375 0)"/>
+       <use xlink:href="#Chivo-Regular-fc" transform="translate(1377.296875 0)"/>
+       <use xlink:href="#Chivo-Regular-e0" transform="translate(1436.203125 0)"/>
+       <use xlink:href="#Chivo-Regular-17b" transform="translate(1496 0)"/>
+       <use xlink:href="#Chivo-Regular-108" transform="translate(1550.203125 0)"/>
+       <use xlink:href="#Chivo-Regular-141" transform="translate(1607.296875 0)"/>
+       <use xlink:href="#Chivo-Regular-129" transform="translate(1634 0)"/>
+       <use xlink:href="#Chivo-Regular-149" transform="translate(1661.40625 0)"/>
+       <use xlink:href="#Chivo-Regular-108" transform="translate(1720.90625 0)"/>
+       <use xlink:href="#Chivo-Regular-22b" transform="translate(1776.5 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14"/>
+     <g id="text_8">
+      <!-- Exa Answer -->
+      <g style="fill: #11161d" transform="translate(117.355547 109.52) scale(0.085 -0.085)">
+       <defs>
+        <path id="Chivo-Regular-2a" d="M 582 0 
+L 582 4390 
+L 3488 4390 
+L 3405 3853 
+L 1261 3853 
+L 1261 2509 
+L 3200 2509 
+L 3200 1971 
+L 1261 1971 
+L 1261 538 
+L 3443 538 
+L 3533 0 
+L 582 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-1ab" d="M 154 0 
+L 1331 1696 
+L 230 3270 
+L 986 3270 
+L 1754 2131 
+L 1760 2131 
+L 2534 3270 
+L 3238 3270 
+L 2131 1683 
+L 3302 0 
+L 2547 0 
+L 1715 1248 
+L 1702 1248 
+L 858 0 
+L 154 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-1" d="M 64 0 
+L 1766 4390 
+L 2534 4390 
+L 4230 0 
+L 3514 0 
+L 3130 986 
+L 1120 986 
+L 730 0 
+L 64 0 
+z
+M 1306 1504 
+L 2938 1504 
+L 2138 3622 
+L 2112 3622 
+L 1306 1504 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-175" d="M 506 0 
+L 506 3270 
+L 979 3270 
+L 1069 2790 
+Q 1075 2803 1126 2886 
+Q 1178 2970 1283 3075 
+Q 1389 3181 1558 3257 
+Q 1728 3334 1978 3334 
+Q 2317 3334 2537 3196 
+Q 2758 3059 2864 2822 
+Q 2970 2586 2970 2285 
+Q 2970 2221 2963 2153 
+Q 2957 2086 2957 2048 
+L 2406 2048 
+L 2406 2170 
+Q 2406 2310 2352 2467 
+Q 2298 2624 2163 2729 
+Q 2029 2835 1786 2835 
+Q 1606 2835 1481 2758 
+Q 1357 2682 1283 2566 
+Q 1210 2451 1178 2323 
+Q 1146 2195 1146 2086 
+L 1146 0 
+L 506 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Chivo-Regular-2a"/>
+       <use xlink:href="#Chivo-Regular-1ab" transform="translate(59.5 0)"/>
+       <use xlink:href="#Chivo-Regular-e0" transform="translate(113.390625 0)"/>
+       <use xlink:href="#Chivo-Regular-20d" transform="translate(173.1875 0)"/>
+       <use xlink:href="#Chivo-Regular-1" transform="translate(195.890625 0)"/>
+       <use xlink:href="#Chivo-Regular-149" transform="translate(262.984375 0)"/>
+       <use xlink:href="#Chivo-Regular-17b" transform="translate(322.484375 0)"/>
+       <use xlink:href="#Chivo-Regular-1a6" transform="translate(376.6875 0)"/>
+       <use xlink:href="#Chivo-Regular-108" transform="translate(459.078125 0)"/>
+       <use xlink:href="#Chivo-Regular-175" transform="translate(516.171875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15"/>
+     <g id="text_9">
+      <!-- Perplexity Sonar  (winner) -->
+      <g style="fill: #11161d" transform="translate(60.643281 72.549146) scale(0.085 -0.085)">
+       <defs>
+        <path id="Chivo-Regular-93" d="M 582 0 
+L 582 4390 
+L 2566 4390 
+Q 2912 4390 3193 4233 
+Q 3475 4077 3638 3801 
+Q 3802 3526 3802 3187 
+L 3802 3123 
+Q 3802 2784 3629 2489 
+Q 3456 2195 3174 2019 
+Q 2893 1843 2534 1843 
+L 1261 1843 
+L 1261 0 
+L 582 0 
+z
+M 1261 2381 
+L 2406 2381 
+Q 2618 2381 2778 2480 
+Q 2938 2579 3030 2748 
+Q 3123 2918 3123 3130 
+Q 3123 3437 2921 3645 
+Q 2720 3853 2394 3853 
+L 1261 3853 
+L 1261 2381 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-172" d="M 499 -1158 
+L 499 3270 
+L 979 3270 
+L 1069 2816 
+Q 1229 3059 1485 3196 
+Q 1741 3334 2080 3334 
+Q 2451 3334 2748 3171 
+Q 3046 3008 3225 2643 
+Q 3405 2278 3405 1683 
+L 3405 1562 
+Q 3405 1037 3229 672 
+Q 3053 307 2761 121 
+Q 2470 -64 2118 -64 
+Q 1773 -64 1526 70 
+Q 1280 205 1139 416 
+L 1139 -1158 
+L 499 -1158 
+z
+M 1946 397 
+Q 2170 397 2349 512 
+Q 2528 627 2630 857 
+Q 2733 1088 2733 1427 
+L 2733 1786 
+Q 2733 2182 2630 2422 
+Q 2528 2662 2349 2771 
+Q 2170 2880 1946 2880 
+Q 1728 2880 1542 2774 
+Q 1357 2669 1245 2432 
+Q 1133 2195 1133 1792 
+L 1133 1427 
+Q 1133 1082 1241 851 
+Q 1350 621 1536 509 
+Q 1722 397 1946 397 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-184" d="M 1459 -64 
+Q 1222 -64 1033 13 
+Q 845 90 739 259 
+Q 634 429 634 710 
+L 634 2771 
+L 275 2771 
+L 275 3270 
+L 653 3270 
+L 877 4314 
+L 1274 4314 
+L 1274 3270 
+L 2035 3270 
+L 2035 2771 
+L 1274 2771 
+L 1274 826 
+Q 1274 544 1389 467 
+Q 1504 390 1638 390 
+Q 1709 390 1833 422 
+Q 1958 454 2035 486 
+L 2035 58 
+Q 1965 19 1865 -9 
+Q 1766 -38 1660 -51 
+Q 1555 -64 1459 -64 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-9c" d="M 1990 -64 
+Q 1536 -64 1161 64 
+Q 787 192 563 480 
+Q 339 768 339 1248 
+Q 339 1274 339 1309 
+Q 339 1344 346 1376 
+L 979 1376 
+Q 973 1338 973 1306 
+Q 973 1274 973 1235 
+Q 973 973 1101 806 
+Q 1229 640 1459 557 
+Q 1690 474 1990 474 
+Q 2310 474 2540 544 
+Q 2771 614 2896 777 
+Q 3021 941 3021 1203 
+Q 3021 1440 2880 1584 
+Q 2739 1728 2508 1811 
+Q 2278 1894 2003 1961 
+Q 1728 2029 1456 2112 
+Q 1184 2195 953 2329 
+Q 723 2464 582 2688 
+Q 442 2912 442 3258 
+Q 442 3667 662 3929 
+Q 883 4192 1244 4323 
+Q 1606 4454 2035 4454 
+Q 2464 4454 2819 4329 
+Q 3174 4205 3385 3939 
+Q 3597 3674 3597 3238 
+L 3597 3155 
+L 2976 3155 
+L 2976 3258 
+Q 2976 3475 2854 3622 
+Q 2733 3770 2528 3843 
+Q 2323 3917 2048 3917 
+Q 1779 3917 1571 3856 
+Q 1363 3795 1241 3664 
+Q 1120 3533 1120 3315 
+Q 1120 3091 1261 2956 
+Q 1402 2822 1632 2742 
+Q 1862 2662 2140 2598 
+Q 2419 2534 2694 2451 
+Q 2970 2368 3200 2230 
+Q 3430 2093 3571 1869 
+Q 3712 1645 3712 1293 
+Q 3712 800 3481 502 
+Q 3251 205 2860 70 
+Q 2470 -64 1990 -64 
+z
+" transform="scale(0.015625)"/>
+        <path id="Chivo-Regular-152" d="M 1843 -64 
+Q 1421 -64 1085 134 
+Q 749 333 557 704 
+Q 365 1075 365 1581 
+L 365 1690 
+Q 365 2208 557 2576 
+Q 749 2944 1085 3139 
+Q 1421 3334 1843 3334 
+L 1926 3334 
+Q 2355 3334 2688 3136 
+Q 3021 2938 3213 2570 
+Q 3405 2202 3405 1690 
+L 3405 1581 
+Q 3405 1075 3213 704 
+Q 3021 333 2685 134 
+Q 2349 -64 1926 -64 
+L 1843 -64 
+z
+M 1882 390 
+Q 2125 390 2317 505 
+Q 2509 621 2624 851 
+Q 2739 1082 2739 1421 
+L 2739 1850 
+Q 2739 2195 2624 2422 
+Q 2509 2650 2317 2765 
+Q 2125 2880 1882 2880 
+Q 1645 2880 1453 2765 
+Q 1261 2650 1145 2422 
+Q 1030 2195 1030 1850 
+L 1030 1421 
+Q 1030 1082 1145 851 
+Q 1261 621 1453 505 
+Q 1645 390 1882 390 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Chivo-Regular-93"/>
+       <use xlink:href="#Chivo-Regular-108" transform="translate(62.59375 0)"/>
+       <use xlink:href="#Chivo-Regular-175" transform="translate(119.6875 0)"/>
+       <use xlink:href="#Chivo-Regular-172" transform="translate(168.78125 0)"/>
+       <use xlink:href="#Chivo-Regular-141" transform="translate(227.6875 0)"/>
+       <use xlink:href="#Chivo-Regular-108" transform="translate(253.890625 0)"/>
+       <use xlink:href="#Chivo-Regular-1ab" transform="translate(310.28125 0)"/>
+       <use xlink:href="#Chivo-Regular-129" transform="translate(364.375 0)"/>
+       <use xlink:href="#Chivo-Regular-184" transform="translate(391.78125 0)"/>
+       <use xlink:href="#Chivo-Regular-1ac" transform="translate(428.78125 0)"/>
+       <use xlink:href="#Chivo-Regular-20d" transform="translate(481.375 0)"/>
+       <use xlink:href="#Chivo-Regular-9c" transform="translate(504.078125 0)"/>
+       <use xlink:href="#Chivo-Regular-152" transform="translate(567.578125 0)"/>
+       <use xlink:href="#Chivo-Regular-149" transform="translate(626.484375 0)"/>
+       <use xlink:href="#Chivo-Regular-e0" transform="translate(685.984375 0)"/>
+       <use xlink:href="#Chivo-Regular-175" transform="translate(745.78125 0)"/>
+       <use xlink:href="#Chivo-Regular-20d" transform="translate(794.875 0)"/>
+       <use xlink:href="#Chivo-Regular-20d" transform="translate(817.578125 0)"/>
+       <use xlink:href="#Chivo-Regular-22a" transform="translate(840.28125 0)"/>
+       <use xlink:href="#Chivo-Regular-1a6" transform="translate(869.6875 0)"/>
+       <use xlink:href="#Chivo-Regular-129" transform="translate(952.28125 0)"/>
+       <use xlink:href="#Chivo-Regular-149" transform="translate(979.6875 0)"/>
+       <use xlink:href="#Chivo-Regular-149" transform="translate(1039.1875 0)"/>
+       <use xlink:href="#Chivo-Regular-108" transform="translate(1098.6875 0)"/>
+       <use xlink:href="#Chivo-Regular-175" transform="translate(1155.78125 0)"/>
+       <use xlink:href="#Chivo-Regular-22b" transform="translate(1202.875 0)"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 168.903125 153.956818 
+L 286.722193 153.956818 
+L 286.722193 131.034889 
+L 168.903125 131.034889 
+z
+" clip-path="url(#p22b68a037f)" style="fill: #465161"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 168.903125 116.985965 
+L 362.463023 116.985965 
+L 362.463023 94.064035 
+L 168.903125 94.064035 
+z
+" clip-path="url(#p22b68a037f)" style="fill: #aab3bf"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 168.903125 80.015111 
+L 362.463023 80.015111 
+L 362.463023 57.093182 
+L 168.903125 57.093182 
+z
+" clip-path="url(#p22b68a037f)" style="fill: #f2661f"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 168.903125 158.8 
+L 410.852997 158.8 
+" style="fill: none; stroke: #dde2e8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_10">
+    <!-- 61%  (28/46) -->
+    <g style="fill: #11161d" transform="translate(290.722193 145.495854) scale(0.08 -0.08)">
+     <defs>
+      <path id="Chivo-Regular-282" d="M 698 0 
+L 3366 4390 
+L 3821 4390 
+L 1158 0 
+L 698 0 
+z
+M 973 2150 
+Q 749 2150 576 2256 
+Q 403 2362 304 2541 
+Q 205 2720 205 2931 
+L 205 3616 
+Q 205 3827 304 4003 
+Q 403 4179 576 4284 
+Q 749 4390 973 4390 
+L 1030 4390 
+Q 1267 4390 1436 4284 
+Q 1606 4179 1705 4003 
+Q 1805 3827 1805 3616 
+L 1805 2931 
+Q 1805 2720 1705 2541 
+Q 1606 2362 1436 2256 
+Q 1267 2150 1037 2150 
+L 973 2150 
+z
+M 1005 2502 
+Q 1190 2502 1286 2611 
+Q 1382 2720 1382 2886 
+L 1382 3661 
+Q 1382 3821 1286 3929 
+Q 1190 4038 1005 4038 
+Q 832 4038 729 3929 
+Q 627 3821 627 3661 
+L 627 2886 
+Q 627 2720 729 2611 
+Q 832 2502 1005 2502 
+z
+M 3469 -6 
+Q 3245 -6 3072 99 
+Q 2899 205 2800 384 
+Q 2701 563 2701 774 
+L 2701 1459 
+Q 2701 1670 2800 1846 
+Q 2899 2022 3072 2128 
+Q 3245 2234 3469 2234 
+L 3526 2234 
+Q 3763 2234 3932 2128 
+Q 4102 2022 4201 1846 
+Q 4301 1670 4301 1459 
+L 4301 774 
+Q 4301 563 4201 384 
+Q 4102 205 3932 99 
+Q 3763 -6 3533 -6 
+L 3469 -6 
+z
+M 3501 346 
+Q 3686 346 3782 458 
+Q 3878 570 3878 730 
+L 3878 1504 
+Q 3878 1664 3782 1773 
+Q 3686 1882 3501 1882 
+Q 3328 1882 3225 1773 
+Q 3123 1664 3123 1504 
+L 3123 730 
+Q 3123 570 3225 458 
+Q 3328 346 3501 346 
+z
+" transform="scale(0.015625)"/>
+      <path id="Chivo-Regular-21f" d="M 96 -1094 
+L 3232 4390 
+L 3763 4390 
+L 634 -1094 
+L 96 -1094 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Chivo-Regular-1d2"/>
+     <use xlink:href="#Chivo-Regular-1cd" transform="translate(61.5 0)"/>
+     <use xlink:href="#Chivo-Regular-282" transform="translate(123 0)"/>
+     <use xlink:href="#Chivo-Regular-20d" transform="translate(193.40625 0)"/>
+     <use xlink:href="#Chivo-Regular-20d" transform="translate(216.109375 0)"/>
+     <use xlink:href="#Chivo-Regular-22a" transform="translate(238.8125 0)"/>
+     <use xlink:href="#Chivo-Regular-1ce" transform="translate(268.515625 0)"/>
+     <use xlink:href="#Chivo-Regular-1d4" transform="translate(330.015625 0)"/>
+     <use xlink:href="#Chivo-Regular-21f" transform="translate(391.515625 0)"/>
+     <use xlink:href="#Chivo-Regular-1d0" transform="translate(453.21875 0)"/>
+     <use xlink:href="#Chivo-Regular-1d2" transform="translate(514.71875 0)"/>
+     <use xlink:href="#Chivo-Regular-22b" transform="translate(576.21875 0)"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <!-- 100%  (46/46) -->
+    <g style="fill: #11161d" transform="translate(366.463023 108.525) scale(0.08 -0.08)">
+     <use xlink:href="#Chivo-Regular-1cd"/>
+     <use xlink:href="#Chivo-Regular-1cc" transform="translate(61.5 0)"/>
+     <use xlink:href="#Chivo-Regular-1cc" transform="translate(123 0)"/>
+     <use xlink:href="#Chivo-Regular-282" transform="translate(184.5 0)"/>
+     <use xlink:href="#Chivo-Regular-20d" transform="translate(254.90625 0)"/>
+     <use xlink:href="#Chivo-Regular-20d" transform="translate(277.609375 0)"/>
+     <use xlink:href="#Chivo-Regular-22a" transform="translate(300.3125 0)"/>
+     <use xlink:href="#Chivo-Regular-1d0" transform="translate(330.015625 0)"/>
+     <use xlink:href="#Chivo-Regular-1d2" transform="translate(391.515625 0)"/>
+     <use xlink:href="#Chivo-Regular-21f" transform="translate(453.015625 0)"/>
+     <use xlink:href="#Chivo-Regular-1d0" transform="translate(514.71875 0)"/>
+     <use xlink:href="#Chivo-Regular-1d2" transform="translate(576.21875 0)"/>
+     <use xlink:href="#Chivo-Regular-22b" transform="translate(637.71875 0)"/>
+    </g>
+   </g>
+   <g id="text_12">
+    <!-- 100%  (46/46) -->
+    <g style="fill: #11161d" transform="translate(366.463023 71.554146) scale(0.08 -0.08)">
+     <use xlink:href="#Chivo-Regular-1cd"/>
+     <use xlink:href="#Chivo-Regular-1cc" transform="translate(61.5 0)"/>
+     <use xlink:href="#Chivo-Regular-1cc" transform="translate(123 0)"/>
+     <use xlink:href="#Chivo-Regular-282" transform="translate(184.5 0)"/>
+     <use xlink:href="#Chivo-Regular-20d" transform="translate(254.90625 0)"/>
+     <use xlink:href="#Chivo-Regular-20d" transform="translate(277.609375 0)"/>
+     <use xlink:href="#Chivo-Regular-22a" transform="translate(300.3125 0)"/>
+     <use xlink:href="#Chivo-Regular-1d0" transform="translate(330.015625 0)"/>
+     <use xlink:href="#Chivo-Regular-1d2" transform="translate(391.515625 0)"/>
+     <use xlink:href="#Chivo-Regular-21f" transform="translate(453.015625 0)"/>
+     <use xlink:href="#Chivo-Regular-1d0" transform="translate(514.71875 0)"/>
+     <use xlink:href="#Chivo-Regular-1d2" transform="translate(576.21875 0)"/>
+     <use xlink:href="#Chivo-Regular-22b" transform="translate(637.71875 0)"/>
+    </g>
+   </g>
+   <g id="text_13">
+    <!-- Verified accuracy -->
+    <g style="fill: #11161d" transform="translate(168.903125 46.25) scale(0.1 -0.1)">
+     <defs>
+      <path id="Chivo-Regular-c5" d="M 1619 0 
+L 70 4390 
+L 787 4390 
+L 2003 922 
+L 2035 922 
+L 3245 4390 
+L 3904 4390 
+L 2355 0 
+L 1619 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="Chivo-Regular-1c2" d="M 634 0 
+L 634 2771 
+L 256 2771 
+L 256 3270 
+L 634 3270 
+L 634 3866 
+Q 634 4282 864 4470 
+Q 1094 4659 1459 4659 
+Q 1549 4659 1654 4643 
+Q 1760 4627 1859 4601 
+Q 1958 4576 2029 4544 
+L 2029 4115 
+Q 1958 4147 1830 4176 
+Q 1702 4205 1632 4205 
+Q 1549 4205 1462 4176 
+Q 1376 4147 1321 4064 
+Q 1267 3981 1267 3795 
+L 1267 3270 
+L 2035 3270 
+L 2035 2771 
+L 1267 2771 
+L 1267 0 
+L 634 0 
+z
+M 2662 0 
+L 2662 3270 
+L 3296 3270 
+L 3296 0 
+L 2662 0 
+z
+M 2643 4070 
+L 2643 4608 
+L 3315 4608 
+L 3315 4070 
+L 2643 4070 
+z
+" transform="scale(0.015625)"/>
+      <path id="Chivo-Regular-103" d="M 1709 -64 
+Q 1338 -64 1034 112 
+Q 730 288 547 665 
+Q 365 1043 365 1632 
+L 365 1702 
+Q 365 2240 541 2601 
+Q 717 2963 1008 3148 
+Q 1299 3334 1658 3334 
+Q 2003 3334 2252 3203 
+Q 2502 3072 2637 2854 
+L 2637 4608 
+L 3277 4608 
+L 3277 0 
+L 2790 0 
+L 2701 454 
+Q 2541 211 2294 73 
+Q 2048 -64 1709 -64 
+z
+M 1824 390 
+Q 2048 390 2230 496 
+Q 2413 602 2525 842 
+Q 2637 1082 2637 1485 
+L 2637 1843 
+Q 2637 2195 2528 2422 
+Q 2419 2650 2233 2762 
+Q 2048 2874 1824 2874 
+Q 1491 2874 1260 2614 
+Q 1030 2355 1030 1830 
+L 1030 1478 
+Q 1030 1082 1136 842 
+Q 1242 602 1424 496 
+Q 1606 390 1824 390 
+z
+" transform="scale(0.015625)"/>
+      <path id="Chivo-Regular-18a" d="M 1581 -64 
+Q 1075 -64 774 214 
+Q 474 493 474 1075 
+L 474 3270 
+L 1114 3270 
+L 1114 1229 
+Q 1114 800 1286 617 
+Q 1459 435 1792 435 
+Q 2016 435 2205 540 
+Q 2394 646 2509 832 
+Q 2624 1018 2624 1248 
+L 2624 3270 
+L 3264 3270 
+L 3264 608 
+Q 3264 493 3318 441 
+Q 3373 390 3443 390 
+Q 3514 390 3590 416 
+Q 3667 442 3731 480 
+L 3731 70 
+Q 3648 6 3526 -29 
+Q 3405 -64 3245 -64 
+Q 3040 -64 2918 13 
+Q 2797 90 2739 214 
+Q 2682 339 2656 480 
+Q 2496 224 2201 80 
+Q 1907 -64 1581 -64 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Chivo-Regular-c5"/>
+     <use xlink:href="#Chivo-Regular-108" transform="translate(59.890625 0)"/>
+     <use xlink:href="#Chivo-Regular-175" transform="translate(116.984375 0)"/>
+     <use xlink:href="#Chivo-Regular-129" transform="translate(166.078125 0)"/>
+     <use xlink:href="#Chivo-Regular-1c2" transform="translate(193.28125 0)"/>
+     <use xlink:href="#Chivo-Regular-108" transform="translate(256.6875 0)"/>
+     <use xlink:href="#Chivo-Regular-103" transform="translate(313.78125 0)"/>
+     <use xlink:href="#Chivo-Regular-20d" transform="translate(372.875 0)"/>
+     <use xlink:href="#Chivo-Regular-e0" transform="translate(395.578125 0)"/>
+     <use xlink:href="#Chivo-Regular-fd" transform="translate(455.375 0)"/>
+     <use xlink:href="#Chivo-Regular-fd" transform="translate(510.875 0)"/>
+     <use xlink:href="#Chivo-Regular-18a" transform="translate(566.375 0)"/>
+     <use xlink:href="#Chivo-Regular-175" transform="translate(628.46875 0)"/>
+     <use xlink:href="#Chivo-Regular-e0" transform="translate(677.5625 0)"/>
+     <use xlink:href="#Chivo-Regular-fd" transform="translate(737.359375 0)"/>
+     <use xlink:href="#Chivo-Regular-1ac" transform="translate(792.859375 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_7">
+    <path d="M 437.370128 158.8 
+L 679.32 158.8 
+L 679.32 52.25 
+L 437.370128 52.25 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_7">
+     <g id="line2d_16">
+      <path d="M 437.370128 158.8 
+L 437.370128 52.25 
+" clip-path="url(#p6b1cc10623)" style="fill: none; stroke: #dde2e8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m4727454b73" x="437.370128" y="158.8" style="fill: #465161; stroke: #465161; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <!-- 0.0 -->
+      <g style="fill: #465161" transform="translate(431.430128 173.32) scale(0.08 -0.08)">
+       <use xlink:href="#Chivo-Regular-1cc"/>
+       <use xlink:href="#Chivo-Regular-212" transform="translate(61.5 0)"/>
+       <use xlink:href="#Chivo-Regular-1cc" transform="translate(87 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_18">
+      <path d="M 469.60509 158.8 
+L 469.60509 52.25 
+" clip-path="url(#p6b1cc10623)" style="fill: none; stroke: #dde2e8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m4727454b73" x="469.60509" y="158.8" style="fill: #465161; stroke: #465161; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <!-- 2.5 -->
+      <g style="fill: #465161" transform="translate(463.66509 173.32) scale(0.08 -0.08)">
+       <defs>
+        <path id="Chivo-Regular-1d1" d="M 1965 -64 
+Q 1491 -64 1155 125 
+Q 819 314 636 637 
+Q 454 960 454 1382 
+L 1062 1382 
+Q 1062 1126 1168 918 
+Q 1274 710 1475 588 
+Q 1677 467 1965 467 
+Q 2253 467 2454 595 
+Q 2656 723 2761 940 
+Q 2867 1158 2867 1408 
+Q 2867 1830 2624 2089 
+Q 2381 2349 1971 2349 
+Q 1715 2349 1494 2221 
+Q 1274 2093 1152 1894 
+L 608 1971 
+L 794 4390 
+L 3277 4390 
+L 3277 3802 
+L 1325 3802 
+L 1229 2515 
+Q 1395 2669 1622 2765 
+Q 1850 2861 2144 2861 
+Q 2560 2861 2867 2688 
+Q 3174 2515 3344 2192 
+Q 3514 1869 3514 1427 
+Q 3514 1011 3318 672 
+Q 3123 333 2774 134 
+Q 2426 -64 1965 -64 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Chivo-Regular-1ce"/>
+       <use xlink:href="#Chivo-Regular-212" transform="translate(61.5 0)"/>
+       <use xlink:href="#Chivo-Regular-1d1" transform="translate(87 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_20">
+      <path d="M 501.840053 158.8 
+L 501.840053 52.25 
+" clip-path="url(#p6b1cc10623)" style="fill: none; stroke: #dde2e8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m4727454b73" x="501.840053" y="158.8" style="fill: #465161; stroke: #465161; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <!-- 5.0 -->
+      <g style="fill: #465161" transform="translate(495.900053 173.32) scale(0.08 -0.08)">
+       <use xlink:href="#Chivo-Regular-1d1"/>
+       <use xlink:href="#Chivo-Regular-212" transform="translate(61.5 0)"/>
+       <use xlink:href="#Chivo-Regular-1cc" transform="translate(87 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_22">
+      <path d="M 534.075015 158.8 
+L 534.075015 52.25 
+" clip-path="url(#p6b1cc10623)" style="fill: none; stroke: #dde2e8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m4727454b73" x="534.075015" y="158.8" style="fill: #465161; stroke: #465161; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <!-- 7.5 -->
+      <g style="fill: #465161" transform="translate(528.135015 173.32) scale(0.08 -0.08)">
+       <use xlink:href="#Chivo-Regular-1d3"/>
+       <use xlink:href="#Chivo-Regular-212" transform="translate(61.5 0)"/>
+       <use xlink:href="#Chivo-Regular-1d1" transform="translate(87 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_24">
+      <path d="M 566.309978 158.8 
+L 566.309978 52.25 
+" clip-path="url(#p6b1cc10623)" style="fill: none; stroke: #dde2e8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#m4727454b73" x="566.309978" y="158.8" style="fill: #465161; stroke: #465161; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <!-- 10.0 -->
+      <g style="fill: #465161" transform="translate(557.909978 173.32) scale(0.08 -0.08)">
+       <use xlink:href="#Chivo-Regular-1cd"/>
+       <use xlink:href="#Chivo-Regular-1cc" transform="translate(61.5 0)"/>
+       <use xlink:href="#Chivo-Regular-212" transform="translate(123 0)"/>
+       <use xlink:href="#Chivo-Regular-1cc" transform="translate(148.5 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_26">
+      <path d="M 598.54494 158.8 
+L 598.54494 52.25 
+" clip-path="url(#p6b1cc10623)" style="fill: none; stroke: #dde2e8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#m4727454b73" x="598.54494" y="158.8" style="fill: #465161; stroke: #465161; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <!-- 12.5 -->
+      <g style="fill: #465161" transform="translate(590.14494 173.32) scale(0.08 -0.08)">
+       <use xlink:href="#Chivo-Regular-1cd"/>
+       <use xlink:href="#Chivo-Regular-1ce" transform="translate(61.5 0)"/>
+       <use xlink:href="#Chivo-Regular-212" transform="translate(123 0)"/>
+       <use xlink:href="#Chivo-Regular-1d1" transform="translate(148.5 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_28">
+      <path d="M 630.779903 158.8 
+L 630.779903 52.25 
+" clip-path="url(#p6b1cc10623)" style="fill: none; stroke: #dde2e8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#m4727454b73" x="630.779903" y="158.8" style="fill: #465161; stroke: #465161; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <!-- 15.0 -->
+      <g style="fill: #465161" transform="translate(622.379903 173.32) scale(0.08 -0.08)">
+       <use xlink:href="#Chivo-Regular-1cd"/>
+       <use xlink:href="#Chivo-Regular-1d1" transform="translate(61.5 0)"/>
+       <use xlink:href="#Chivo-Regular-212" transform="translate(123 0)"/>
+       <use xlink:href="#Chivo-Regular-1cc" transform="translate(148.5 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_30">
+      <path d="M 663.014865 158.8 
+L 663.014865 52.25 
+" clip-path="url(#p6b1cc10623)" style="fill: none; stroke: #dde2e8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_31">
+      <g>
+       <use xlink:href="#m4727454b73" x="663.014865" y="158.8" style="fill: #465161; stroke: #465161; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <!-- 17.5 -->
+      <g style="fill: #465161" transform="translate(654.614865 173.32) scale(0.08 -0.08)">
+       <use xlink:href="#Chivo-Regular-1cd"/>
+       <use xlink:href="#Chivo-Regular-1d3" transform="translate(61.5 0)"/>
+       <use xlink:href="#Chivo-Regular-212" transform="translate(123 0)"/>
+       <use xlink:href="#Chivo-Regular-1d1" transform="translate(148.5 0)"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_4">
+     <g id="line2d_32"/>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_33"/>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_34"/>
+    </g>
+   </g>
+   <g id="patch_8">
+    <path d="M 437.370128 153.956818 
+L 630.930026 153.956818 
+L 630.930026 131.034889 
+L 437.370128 131.034889 
+z
+" clip-path="url(#p6b1cc10623)" style="fill: #465161"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 437.370128 116.985965 
+L 501.840053 116.985965 
+L 501.840053 94.064035 
+L 437.370128 94.064035 
+z
+" clip-path="url(#p6b1cc10623)" style="fill: #aab3bf"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 437.370128 80.015111 
+L 484.256582 80.015111 
+L 484.256582 57.093182 
+L 437.370128 57.093182 
+z
+" clip-path="url(#p6b1cc10623)" style="fill: #f2661f"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 437.370128 158.8 
+L 679.32 158.8 
+" style="fill: none; stroke: #dde2e8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_22">
+    <!-- $15.01 -->
+    <g style="fill: #11161d" transform="translate(634.930026 145.495854) scale(0.08 -0.08)">
+     <defs>
+      <path id="Chivo-Regular-255" d="M 1542 -422 
+L 1613 128 
+Q 1222 154 902 282 
+Q 582 410 387 669 
+Q 192 928 192 1344 
+Q 192 1370 195 1405 
+Q 198 1440 198 1453 
+L 794 1453 
+Q 787 1446 787 1401 
+Q 787 1357 787 1325 
+Q 787 1088 912 937 
+Q 1037 787 1261 720 
+Q 1485 653 1786 653 
+Q 2093 653 2317 710 
+Q 2541 768 2665 912 
+Q 2790 1056 2790 1299 
+Q 2790 1523 2656 1651 
+Q 2522 1779 2298 1856 
+Q 2074 1933 1808 1993 
+Q 1542 2054 1276 2131 
+Q 1011 2208 787 2333 
+Q 563 2458 428 2669 
+Q 294 2880 294 3213 
+Q 294 3565 473 3795 
+Q 653 4026 953 4150 
+Q 1254 4275 1619 4301 
+L 1542 4870 
+L 2029 4870 
+L 1952 4307 
+Q 2336 4288 2646 4166 
+Q 2957 4045 3139 3805 
+Q 3322 3565 3322 3181 
+L 3322 3110 
+L 2739 3110 
+L 2739 3206 
+Q 2739 3405 2620 3539 
+Q 2502 3674 2300 3741 
+Q 2099 3808 1830 3808 
+Q 1568 3808 1366 3753 
+Q 1165 3699 1046 3577 
+Q 928 3456 928 3251 
+Q 928 3046 1062 2928 
+Q 1197 2810 1421 2733 
+Q 1645 2656 1913 2598 
+Q 2182 2541 2448 2464 
+Q 2714 2387 2938 2259 
+Q 3162 2131 3296 1920 
+Q 3430 1709 3430 1382 
+Q 3430 947 3235 675 
+Q 3040 403 2707 272 
+Q 2374 141 1952 128 
+L 2029 -422 
+L 1542 -422 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Chivo-Regular-255"/>
+     <use xlink:href="#Chivo-Regular-1cd" transform="translate(56.40625 0)"/>
+     <use xlink:href="#Chivo-Regular-1d1" transform="translate(117.90625 0)"/>
+     <use xlink:href="#Chivo-Regular-212" transform="translate(179.40625 0)"/>
+     <use xlink:href="#Chivo-Regular-1cc" transform="translate(204.90625 0)"/>
+     <use xlink:href="#Chivo-Regular-1cd" transform="translate(266.40625 0)"/>
+    </g>
+   </g>
+   <g id="text_23">
+    <!-- $5.00 -->
+    <g style="fill: #11161d" transform="translate(505.840053 108.525) scale(0.08 -0.08)">
+     <use xlink:href="#Chivo-Regular-255"/>
+     <use xlink:href="#Chivo-Regular-1d1" transform="translate(56.40625 0)"/>
+     <use xlink:href="#Chivo-Regular-212" transform="translate(117.90625 0)"/>
+     <use xlink:href="#Chivo-Regular-1cc" transform="translate(143.40625 0)"/>
+     <use xlink:href="#Chivo-Regular-1cc" transform="translate(204.90625 0)"/>
+    </g>
+   </g>
+   <g id="text_24">
+    <!-- $3.64 -->
+    <g style="fill: #11161d" transform="translate(488.256582 71.554146) scale(0.08 -0.08)">
+     <use xlink:href="#Chivo-Regular-255"/>
+     <use xlink:href="#Chivo-Regular-1cf" transform="translate(56.40625 0)"/>
+     <use xlink:href="#Chivo-Regular-212" transform="translate(117.90625 0)"/>
+     <use xlink:href="#Chivo-Regular-1d2" transform="translate(143.40625 0)"/>
+     <use xlink:href="#Chivo-Regular-1d0" transform="translate(204.90625 0)"/>
+    </g>
+   </g>
+   <g id="text_25">
+    <!-- Cost per correct answer (US$ per 1,000) -->
+    <g style="fill: #11161d" transform="translate(437.370128 46.25) scale(0.1 -0.1)">
+     <defs>
+      <path id="Chivo-Regular-1e" d="M 2170 -64 
+Q 1798 -64 1478 41 
+Q 1158 147 918 390 
+Q 678 634 540 1034 
+Q 403 1434 403 2029 
+L 403 2368 
+Q 403 2950 544 3350 
+Q 685 3750 928 3993 
+Q 1171 4237 1488 4345 
+Q 1805 4454 2170 4454 
+L 2253 4454 
+Q 2586 4454 2890 4364 
+Q 3194 4275 3424 4070 
+Q 3654 3866 3792 3533 
+Q 3930 3200 3930 2714 
+L 3283 2714 
+Q 3283 3194 3139 3453 
+Q 2995 3712 2752 3814 
+Q 2509 3917 2202 3917 
+Q 1965 3917 1766 3849 
+Q 1568 3782 1421 3622 
+Q 1274 3462 1194 3190 
+Q 1114 2918 1114 2509 
+L 1114 1882 
+Q 1114 1338 1251 1030 
+Q 1389 723 1632 598 
+Q 1875 474 2195 474 
+Q 2515 474 2764 576 
+Q 3014 678 3158 937 
+Q 3302 1197 3302 1670 
+L 3930 1670 
+Q 3930 1210 3795 877 
+Q 3661 544 3427 339 
+Q 3194 134 2890 35 
+Q 2586 -64 2246 -64 
+L 2170 -64 
+z
+" transform="scale(0.015625)"/>
+      <path id="Chivo-Regular-aa" d="M 2099 -64 
+Q 1626 -64 1274 118 
+Q 922 301 733 630 
+Q 544 960 544 1402 
+L 544 4390 
+L 1222 4390 
+L 1222 1421 
+Q 1222 998 1478 736 
+Q 1734 474 2176 474 
+Q 2637 474 2886 739 
+Q 3136 1005 3136 1421 
+L 3136 4390 
+L 3821 4390 
+L 3821 1402 
+Q 3821 966 3616 633 
+Q 3411 301 3052 118 
+Q 2694 -64 2221 -64 
+L 2099 -64 
+z
+" transform="scale(0.015625)"/>
+      <path id="Chivo-Regular-213" d="M 480 -883 
+L 480 -806 
+Q 646 -614 729 -416 
+Q 813 -218 813 0 
+L 506 0 
+L 506 826 
+L 1203 826 
+L 1203 115 
+Q 1203 -160 1116 -416 
+Q 1030 -672 845 -883 
+L 480 -883 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Chivo-Regular-1e"/>
+     <use xlink:href="#Chivo-Regular-152" transform="translate(67 0)"/>
+     <use xlink:href="#Chivo-Regular-17b" transform="translate(125.90625 0)"/>
+     <use xlink:href="#Chivo-Regular-184" transform="translate(180.109375 0)"/>
+     <use xlink:href="#Chivo-Regular-20d" transform="translate(217.109375 0)"/>
+     <use xlink:href="#Chivo-Regular-172" transform="translate(239.8125 0)"/>
+     <use xlink:href="#Chivo-Regular-108" transform="translate(298.71875 0)"/>
+     <use xlink:href="#Chivo-Regular-175" transform="translate(355.8125 0)"/>
+     <use xlink:href="#Chivo-Regular-20d" transform="translate(404.90625 0)"/>
+     <use xlink:href="#Chivo-Regular-fd" transform="translate(427.609375 0)"/>
+     <use xlink:href="#Chivo-Regular-152" transform="translate(483.109375 0)"/>
+     <use xlink:href="#Chivo-Regular-175" transform="translate(542.015625 0)"/>
+     <use xlink:href="#Chivo-Regular-175" transform="translate(591.109375 0)"/>
+     <use xlink:href="#Chivo-Regular-108" transform="translate(640.203125 0)"/>
+     <use xlink:href="#Chivo-Regular-fd" transform="translate(697.296875 0)"/>
+     <use xlink:href="#Chivo-Regular-184" transform="translate(752.796875 0)"/>
+     <use xlink:href="#Chivo-Regular-20d" transform="translate(789.796875 0)"/>
+     <use xlink:href="#Chivo-Regular-e0" transform="translate(812.5 0)"/>
+     <use xlink:href="#Chivo-Regular-149" transform="translate(872.296875 0)"/>
+     <use xlink:href="#Chivo-Regular-17b" transform="translate(931.796875 0)"/>
+     <use xlink:href="#Chivo-Regular-1a6" transform="translate(986 0)"/>
+     <use xlink:href="#Chivo-Regular-108" transform="translate(1068.390625 0)"/>
+     <use xlink:href="#Chivo-Regular-175" transform="translate(1125.484375 0)"/>
+     <use xlink:href="#Chivo-Regular-20d" transform="translate(1174.578125 0)"/>
+     <use xlink:href="#Chivo-Regular-22a" transform="translate(1197.28125 0)"/>
+     <use xlink:href="#Chivo-Regular-aa" transform="translate(1226.984375 0)"/>
+     <use xlink:href="#Chivo-Regular-9c" transform="translate(1295.1875 0)"/>
+     <use xlink:href="#Chivo-Regular-255" transform="translate(1358.6875 0)"/>
+     <use xlink:href="#Chivo-Regular-20d" transform="translate(1415.09375 0)"/>
+     <use xlink:href="#Chivo-Regular-172" transform="translate(1437.796875 0)"/>
+     <use xlink:href="#Chivo-Regular-108" transform="translate(1496.703125 0)"/>
+     <use xlink:href="#Chivo-Regular-175" transform="translate(1553.796875 0)"/>
+     <use xlink:href="#Chivo-Regular-20d" transform="translate(1602.890625 0)"/>
+     <use xlink:href="#Chivo-Regular-1cd" transform="translate(1625.59375 0)"/>
+     <use xlink:href="#Chivo-Regular-213" transform="translate(1687.09375 0)"/>
+     <use xlink:href="#Chivo-Regular-1cc" transform="translate(1712.59375 0)"/>
+     <use xlink:href="#Chivo-Regular-1cc" transform="translate(1774.09375 0)"/>
+     <use xlink:href="#Chivo-Regular-1cc" transform="translate(1835.59375 0)"/>
+     <use xlink:href="#Chivo-Regular-22b" transform="translate(1897.09375 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="text_26">
+   <!-- Held-out split: 23 questions the choice never saw, 2 runs each -->
+   <g style="fill: #11161d" transform="translate(6.912 14.084) scale(0.11 -0.11)">
+    <defs>
+     <path id="Chivo-Regular-48" d="M 582 0 
+L 582 4390 
+L 1261 4390 
+L 1261 2522 
+L 3187 2522 
+L 3187 4390 
+L 3866 4390 
+L 3866 0 
+L 3187 0 
+L 3187 1965 
+L 1267 1965 
+L 1267 0 
+L 582 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Chivo-Regular-214" d="M 500 0 
+L 500 685 
+L 1184 685 
+L 1184 0 
+L 500 0 
+z
+M 500 2586 
+L 500 3271 
+L 1184 3271 
+L 1184 2586 
+L 500 2586 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Chivo-Regular-48"/>
+    <use xlink:href="#Chivo-Regular-108" transform="translate(68.703125 0)"/>
+    <use xlink:href="#Chivo-Regular-141" transform="translate(125.796875 0)"/>
+    <use xlink:href="#Chivo-Regular-103" transform="translate(152 0)"/>
+    <use xlink:href="#Chivo-Regular-223" transform="translate(211.09375 0)"/>
+    <use xlink:href="#Chivo-Regular-152" transform="translate(248.890625 0)"/>
+    <use xlink:href="#Chivo-Regular-18a" transform="translate(307.796875 0)"/>
+    <use xlink:href="#Chivo-Regular-184" transform="translate(369.59375 0)"/>
+    <use xlink:href="#Chivo-Regular-20d" transform="translate(406.59375 0)"/>
+    <use xlink:href="#Chivo-Regular-17b" transform="translate(429.296875 0)"/>
+    <use xlink:href="#Chivo-Regular-172" transform="translate(483.5 0)"/>
+    <use xlink:href="#Chivo-Regular-141" transform="translate(542.40625 0)"/>
+    <use xlink:href="#Chivo-Regular-129" transform="translate(569.109375 0)"/>
+    <use xlink:href="#Chivo-Regular-184" transform="translate(596.515625 0)"/>
+    <use xlink:href="#Chivo-Regular-214" transform="translate(633.515625 0)"/>
+    <use xlink:href="#Chivo-Regular-20d" transform="translate(659.71875 0)"/>
+    <use xlink:href="#Chivo-Regular-1ce" transform="translate(682.421875 0)"/>
+    <use xlink:href="#Chivo-Regular-1cf" transform="translate(743.921875 0)"/>
+    <use xlink:href="#Chivo-Regular-20d" transform="translate(805.421875 0)"/>
+    <use xlink:href="#Chivo-Regular-174" transform="translate(828.125 0)"/>
+    <use xlink:href="#Chivo-Regular-18a" transform="translate(887.21875 0)"/>
+    <use xlink:href="#Chivo-Regular-108" transform="translate(949.3125 0)"/>
+    <use xlink:href="#Chivo-Regular-17b" transform="translate(1006.40625 0)"/>
+    <use xlink:href="#Chivo-Regular-184" transform="translate(1060.609375 0)"/>
+    <use xlink:href="#Chivo-Regular-129" transform="translate(1097.609375 0)"/>
+    <use xlink:href="#Chivo-Regular-152" transform="translate(1125.015625 0)"/>
+    <use xlink:href="#Chivo-Regular-149" transform="translate(1183.921875 0)"/>
+    <use xlink:href="#Chivo-Regular-17b" transform="translate(1243.421875 0)"/>
+    <use xlink:href="#Chivo-Regular-20d" transform="translate(1297.625 0)"/>
+    <use xlink:href="#Chivo-Regular-184" transform="translate(1320.328125 0)"/>
+    <use xlink:href="#Chivo-Regular-125" transform="translate(1357.328125 0)"/>
+    <use xlink:href="#Chivo-Regular-108" transform="translate(1416.921875 0)"/>
+    <use xlink:href="#Chivo-Regular-20d" transform="translate(1474.015625 0)"/>
+    <use xlink:href="#Chivo-Regular-fd" transform="translate(1496.71875 0)"/>
+    <use xlink:href="#Chivo-Regular-125" transform="translate(1552.21875 0)"/>
+    <use xlink:href="#Chivo-Regular-152" transform="translate(1611.8125 0)"/>
+    <use xlink:href="#Chivo-Regular-129" transform="translate(1670.71875 0)"/>
+    <use xlink:href="#Chivo-Regular-fd" transform="translate(1698.125 0)"/>
+    <use xlink:href="#Chivo-Regular-108" transform="translate(1753.625 0)"/>
+    <use xlink:href="#Chivo-Regular-20d" transform="translate(1810.71875 0)"/>
+    <use xlink:href="#Chivo-Regular-149" transform="translate(1833.421875 0)"/>
+    <use xlink:href="#Chivo-Regular-108" transform="translate(1892.921875 0)"/>
+    <use xlink:href="#Chivo-Regular-1a5" transform="translate(1950.015625 0)"/>
+    <use xlink:href="#Chivo-Regular-108" transform="translate(2002.609375 0)"/>
+    <use xlink:href="#Chivo-Regular-175" transform="translate(2059.703125 0)"/>
+    <use xlink:href="#Chivo-Regular-20d" transform="translate(2108.796875 0)"/>
+    <use xlink:href="#Chivo-Regular-17b" transform="translate(2131.5 0)"/>
+    <use xlink:href="#Chivo-Regular-e0" transform="translate(2185.703125 0)"/>
+    <use xlink:href="#Chivo-Regular-1a6" transform="translate(2244.90625 0)"/>
+    <use xlink:href="#Chivo-Regular-213" transform="translate(2325.40625 0)"/>
+    <use xlink:href="#Chivo-Regular-20d" transform="translate(2350.90625 0)"/>
+    <use xlink:href="#Chivo-Regular-1ce" transform="translate(2373.609375 0)"/>
+    <use xlink:href="#Chivo-Regular-20d" transform="translate(2435.109375 0)"/>
+    <use xlink:href="#Chivo-Regular-175" transform="translate(2457.8125 0)"/>
+    <use xlink:href="#Chivo-Regular-18a" transform="translate(2506.90625 0)"/>
+    <use xlink:href="#Chivo-Regular-149" transform="translate(2569 0)"/>
+    <use xlink:href="#Chivo-Regular-17b" transform="translate(2628.5 0)"/>
+    <use xlink:href="#Chivo-Regular-20d" transform="translate(2682.703125 0)"/>
+    <use xlink:href="#Chivo-Regular-108" transform="translate(2705.40625 0)"/>
+    <use xlink:href="#Chivo-Regular-e0" transform="translate(2762.5 0)"/>
+    <use xlink:href="#Chivo-Regular-fd" transform="translate(2822.296875 0)"/>
+    <use xlink:href="#Chivo-Regular-125" transform="translate(2877.796875 0)"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p22b68a037f">
+   <rect x="168.903125" y="52.25" width="241.949872" height="106.55"/>
+  </clipPath>
+  <clipPath id="p6b1cc10623">
+   <rect x="437.370128" y="52.25" width="241.949872" height="106.55"/>
+  </clipPath>
+ </defs>
+</svg>

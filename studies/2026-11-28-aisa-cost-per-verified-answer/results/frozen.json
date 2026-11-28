@@ -1,0 +1,30 @@
+{
+  "baseline": "tavily-basic/qwen3.7-flash",
+  "baseline_accuracy": 0.74,
+  "eligible": [
+    "exa-answer",
+    "exa/qwen3.7-flash",
+    "sonar",
+    "brave/qwen-flash",
+    "brave/qwen3.7-flash",
+    "structured/qwen3.7-flash",
+    "tavily-advanced/qwen3.7-flash",
+    "querit/qwen3.7-flash",
+    "tavily-basic/qwen3.7-flash"
+  ],
+  "winner": "sonar",
+  "most_accurate": "exa-answer",
+  "holdout_configs": [
+    "tavily-basic/qwen3.7-flash",
+    "sonar",
+    "exa-answer"
+  ],
+  "pareto_front": [
+    "exa-answer",
+    "sonar",
+    "closed-book/qwen3.7-flash",
+    "closed-book/qwen-flash"
+  ],
+  "search_runs_sha256": "b47e560e53b1a96718c23f51f7d1283b75d8835b98c952b13db653c10253b60b",
+  "frozen_at": "2026-11-28T11:16:15+00:00"
+}

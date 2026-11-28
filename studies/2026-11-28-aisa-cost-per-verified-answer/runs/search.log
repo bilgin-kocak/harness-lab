@@ -1,0 +1,18 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+search: 650 runs pending over 13 configurations and 25 questions; study spend so far $0.4698 of $8.00; AIsa balance $20.476432
+AIsa balance $20.476432 -> $15.915049 (charged $4.561383 this phase); ledger total $5.031220
+
+configuration                    runs  correct  wrong  abst  none     $/run  $/correct
+exa-answer                         50       50      0     0     0   0.00500    0.00500
+exa/qwen3.7-flash                  50       50      0     0     0   0.00804    0.00804
+sonar                              50       49      1     0     0   0.00365    0.00373
+brave/qwen-flash                   50       44      6     0     0   0.00507    0.00576
+brave/qwen3.7-flash                50       44      5     1     0   0.00592    0.00673
+structured/qwen3.7-flash           50       44      0     6     0   0.01129    0.01283
+tavily-advanced/qwen3.7-flash      50       42      4     4     0   0.01705    0.02030
+querit/qwen3.7-flash               50       38      4     8     0   0.00608    0.00799
+tavily-basic/qwen3.7-flash         50       37      4     9     0   0.00920    0.01243
+structured/qwen-flash              50       35     10     5     0   0.01045    0.01493
+tavily-basic/qwen-flash            50       34     10     6     0   0.00810    0.01191
+closed-book/qwen3.7-flash          50       10      8    32     0   0.00137    0.00685
+closed-book/qwen-flash             50        5     16    29     0   0.00002    0.00015

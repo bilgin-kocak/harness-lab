@@ -1,0 +1,23 @@
+[
+  {
+    "id": "practice-mortgage",
+    "family": "practice",
+    "split": "practice",
+    "question": "What was the average 30-year fixed mortgage rate in Freddie Mac's Primary Mortgage Market Survey released on January 4, 2024? Give the rate in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "practice-treasury",
+    "family": "practice",
+    "split": "practice",
+    "question": "What was the market yield on US Treasury securities at 10-year constant maturity on November 1, 2023, as published in the Federal Reserve's H.15 release? Give the yield in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "practice-tenk",
+    "family": "practice",
+    "split": "practice",
+    "question": "What total revenue did Tesla, Inc. (TSLA) report for its fiscal year ended December 31, 2023, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  }
+]

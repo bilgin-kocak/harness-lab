@@ -1,0 +1,82 @@
+{
+  "quoted_at": "2026-11-28T11:03:12+00:00",
+  "quotes": [
+    {
+      "endpoint": "POST /apis/v1/brave/llm/context",
+      "status": 200,
+      "quoted_usd": 0.005,
+      "may_exceed_estimate": true,
+      "error": null
+    },
+    {
+      "endpoint": "POST /apis/v1/tavily/search (basic)",
+      "status": 200,
+      "quoted_usd": 0.016,
+      "may_exceed_estimate": true,
+      "error": null
+    },
+    {
+      "endpoint": "POST /apis/v1/tavily/search (advanced)",
+      "status": 200,
+      "quoted_usd": 0.016,
+      "may_exceed_estimate": true,
+      "error": null
+    },
+    {
+      "endpoint": "POST /apis/v1/exa/search",
+      "status": 200,
+      "quoted_usd": 0.097,
+      "may_exceed_estimate": true,
+      "error": null
+    },
+    {
+      "endpoint": "POST /apis/v1/querit/search",
+      "status": 200,
+      "quoted_usd": 0.0048,
+      "may_exceed_estimate": false,
+      "error": null
+    },
+    {
+      "endpoint": "GET /apis/v1/fred/series/observations",
+      "status": 200,
+      "quoted_usd": 1e-05,
+      "may_exceed_estimate": false,
+      "error": null
+    },
+    {
+      "endpoint": "GET /apis/v1/financial/financials/income-statements",
+      "status": 200,
+      "quoted_usd": 0.02,
+      "may_exceed_estimate": true,
+      "error": null
+    },
+    {
+      "endpoint": "POST /apis/v1/perplexity/sonar",
+      "status": 200,
+      "quoted_usd": 0.12783,
+      "may_exceed_estimate": true,
+      "error": null
+    },
+    {
+      "endpoint": "POST /apis/v1/exa/answer",
+      "status": 200,
+      "quoted_usd": 0.005,
+      "may_exceed_estimate": true,
+      "error": null
+    },
+    {
+      "endpoint": "POST /v1/chat/completions (qwen-flash)",
+      "status": 200,
+      "quoted_usd": 8.8e-05,
+      "may_exceed_estimate": true,
+      "error": null
+    },
+    {
+      "endpoint": "POST /v1/chat/completions (qwen3.7-flash)",
+      "status": 200,
+      "quoted_usd": 0.000293,
+      "may_exceed_estimate": true,
+      "error": null
+    }
+  ]
+}

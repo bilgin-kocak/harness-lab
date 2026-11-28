@@ -1,0 +1,338 @@
+[
+  {
+    "id": "cpi_12m-01",
+    "family": "cpi_12m",
+    "split": "search",
+    "question": "By what percentage did the Consumer Price Index for All Urban Consumers (CPI-U, all items, not seasonally adjusted) increase over the 12 months ending December 2024, as published by the Bureau of Labor Statistics? Give the answer in percent, to one decimal place.",
+    "unit": "percent"
+  },
+  {
+    "id": "cpi_12m-02",
+    "family": "cpi_12m",
+    "split": "holdout",
+    "question": "By what percentage did the Consumer Price Index for All Urban Consumers (CPI-U, all items, not seasonally adjusted) increase over the 12 months ending June 2023, as published by the Bureau of Labor Statistics? Give the answer in percent, to one decimal place.",
+    "unit": "percent"
+  },
+  {
+    "id": "cpi_12m-03",
+    "family": "cpi_12m",
+    "split": "search",
+    "question": "By what percentage did the Consumer Price Index for All Urban Consumers (CPI-U, all items, not seasonally adjusted) increase over the 12 months ending September 2023, as published by the Bureau of Labor Statistics? Give the answer in percent, to one decimal place.",
+    "unit": "percent"
+  },
+  {
+    "id": "cpi_12m-04",
+    "family": "cpi_12m",
+    "split": "holdout",
+    "question": "By what percentage did the Consumer Price Index for All Urban Consumers (CPI-U, all items, not seasonally adjusted) increase over the 12 months ending September 2024, as published by the Bureau of Labor Statistics? Give the answer in percent, to one decimal place.",
+    "unit": "percent"
+  },
+  {
+    "id": "cpi_12m-05",
+    "family": "cpi_12m",
+    "split": "search",
+    "question": "By what percentage did the Consumer Price Index for All Urban Consumers (CPI-U, all items, not seasonally adjusted) increase over the 12 months ending August 2026, as published by the Bureau of Labor Statistics? Give the answer in percent, to one decimal place.",
+    "unit": "percent"
+  },
+  {
+    "id": "cpi_12m-06",
+    "family": "cpi_12m",
+    "split": "holdout",
+    "question": "By what percentage did the Consumer Price Index for All Urban Consumers (CPI-U, all items, not seasonally adjusted) increase over the 12 months ending September 2025, as published by the Bureau of Labor Statistics? Give the answer in percent, to one decimal place.",
+    "unit": "percent"
+  },
+  {
+    "id": "fed_funds-01",
+    "family": "fed_funds",
+    "split": "search",
+    "question": "What was the monthly average effective federal funds rate for January 2026, as published by the Federal Reserve? Give the rate in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "fed_funds-02",
+    "family": "fed_funds",
+    "split": "holdout",
+    "question": "What was the monthly average effective federal funds rate for August 2023, as published by the Federal Reserve? Give the rate in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "fed_funds-03",
+    "family": "fed_funds",
+    "split": "search",
+    "question": "What was the monthly average effective federal funds rate for August 2024, as published by the Federal Reserve? Give the rate in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "fed_funds-04",
+    "family": "fed_funds",
+    "split": "holdout",
+    "question": "What was the monthly average effective federal funds rate for September 2026, as published by the Federal Reserve? Give the rate in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "fed_funds-05",
+    "family": "fed_funds",
+    "split": "search",
+    "question": "What was the monthly average effective federal funds rate for April 2025, as published by the Federal Reserve? Give the rate in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "fed_funds-06",
+    "family": "fed_funds",
+    "split": "holdout",
+    "question": "What was the monthly average effective federal funds rate for December 2023, as published by the Federal Reserve? Give the rate in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "mortgage_rate-01",
+    "family": "mortgage_rate",
+    "split": "search",
+    "question": "What was the average 30-year fixed mortgage rate in Freddie Mac's Primary Mortgage Market Survey released on January 15, 2026? Give the rate in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "mortgage_rate-02",
+    "family": "mortgage_rate",
+    "split": "holdout",
+    "question": "What was the average 30-year fixed mortgage rate in Freddie Mac's Primary Mortgage Market Survey released on July 27, 2023? Give the rate in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "mortgage_rate-03",
+    "family": "mortgage_rate",
+    "split": "search",
+    "question": "What was the average 30-year fixed mortgage rate in Freddie Mac's Primary Mortgage Market Survey released on December 5, 2024? Give the rate in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "mortgage_rate-04",
+    "family": "mortgage_rate",
+    "split": "holdout",
+    "question": "What was the average 30-year fixed mortgage rate in Freddie Mac's Primary Mortgage Market Survey released on August 27, 2026? Give the rate in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "mortgage_rate-05",
+    "family": "mortgage_rate",
+    "split": "search",
+    "question": "What was the average 30-year fixed mortgage rate in Freddie Mac's Primary Mortgage Market Survey released on October 12, 2023? Give the rate in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "mortgage_rate-06",
+    "family": "mortgage_rate",
+    "split": "holdout",
+    "question": "What was the average 30-year fixed mortgage rate in Freddie Mac's Primary Mortgage Market Survey released on May 23, 2024? Give the rate in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "tenk_net_income-01",
+    "family": "tenk_net_income",
+    "split": "search",
+    "question": "What net income attributable to its shareholders did Meta Platforms, Inc. (META) report for its fiscal year ended December 31, 2023, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_net_income-02",
+    "family": "tenk_net_income",
+    "split": "holdout",
+    "question": "What net income attributable to its shareholders did Alphabet Inc. (GOOGL) report for its fiscal year ended December 31, 2024, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_net_income-03",
+    "family": "tenk_net_income",
+    "split": "search",
+    "question": "What net income attributable to its shareholders did Uber Technologies, Inc. (UBER) report for its fiscal year ended December 31, 2024, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_net_income-04",
+    "family": "tenk_net_income",
+    "split": "holdout",
+    "question": "What net income attributable to its shareholders did Salesforce, Inc. (CRM) report for its fiscal year ended January 31, 2024, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_net_income-05",
+    "family": "tenk_net_income",
+    "split": "search",
+    "question": "What net income attributable to its shareholders did Amazon.com, Inc. (AMZN) report for its fiscal year ended December 31, 2023, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_net_income-06",
+    "family": "tenk_net_income",
+    "split": "holdout",
+    "question": "What net income attributable to its shareholders did Starbucks Corporation (SBUX) report for its fiscal year ended September 27, 2026, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_net_income-07",
+    "family": "tenk_net_income",
+    "split": "search",
+    "question": "What net income attributable to its shareholders did The Walt Disney Company (DIS) report for its fiscal year ended September 30, 2023, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_net_income-08",
+    "family": "tenk_net_income",
+    "split": "holdout",
+    "question": "What net income attributable to its shareholders did Microsoft Corporation (MSFT) report for its fiscal year ended June 30, 2023, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_net_income-09",
+    "family": "tenk_net_income",
+    "split": "search",
+    "question": "What net income attributable to its shareholders did The Coca-Cola Company (KO) report for its fiscal year ended December 31, 2023, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_revenue-01",
+    "family": "tenk_revenue",
+    "split": "search",
+    "question": "What total revenue did Adobe Inc. (ADBE) report for its fiscal year ended December 1, 2023, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_revenue-02",
+    "family": "tenk_revenue",
+    "split": "holdout",
+    "question": "What total revenue did Advanced Micro Devices, Inc. (AMD) report for its fiscal year ended December 28, 2024, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_revenue-03",
+    "family": "tenk_revenue",
+    "split": "search",
+    "question": "What total revenue did Apple Inc. (AAPL) report for its fiscal year ended September 30, 2023, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_revenue-04",
+    "family": "tenk_revenue",
+    "split": "holdout",
+    "question": "What total revenue did The Home Depot, Inc. (HD) report for its fiscal year ended February 2, 2025, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_revenue-05",
+    "family": "tenk_revenue",
+    "split": "search",
+    "question": "What total revenue did NIKE, Inc. (NKE) report for its fiscal year ended May 31, 2025, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_revenue-06",
+    "family": "tenk_revenue",
+    "split": "holdout",
+    "question": "What total revenue did Intel Corporation (INTC) report for its fiscal year ended December 30, 2023, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_revenue-07",
+    "family": "tenk_revenue",
+    "split": "search",
+    "question": "What total revenue did QUALCOMM Incorporated (QCOM) report for its fiscal year ended September 29, 2024, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_revenue-08",
+    "family": "tenk_revenue",
+    "split": "holdout",
+    "question": "What total revenue did Netflix, Inc. (NFLX) report for its fiscal year ended December 31, 2025, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_revenue-09",
+    "family": "tenk_revenue",
+    "split": "search",
+    "question": "What total revenue did Costco Wholesale Corporation (COST) report for its fiscal year ended August 30, 2026, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_revenue-10",
+    "family": "tenk_revenue",
+    "split": "holdout",
+    "question": "What total revenue did Cisco Systems, Inc. (CSCO) report for its fiscal year ended July 25, 2026, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_revenue-11",
+    "family": "tenk_revenue",
+    "split": "search",
+    "question": "What total revenue did PepsiCo, Inc. (PEP) report for its fiscal year ended December 27, 2025, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_revenue-12",
+    "family": "tenk_revenue",
+    "split": "holdout",
+    "question": "What total revenue did NVIDIA Corporation (NVDA) report for its fiscal year ended January 28, 2024, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_revenue-13",
+    "family": "tenk_revenue",
+    "split": "search",
+    "question": "What total revenue did McDonald's Corporation (MCD) report for its fiscal year ended December 31, 2025, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_revenue-14",
+    "family": "tenk_revenue",
+    "split": "holdout",
+    "question": "What total revenue did Walmart Inc. (WMT) report for its fiscal year ended January 31, 2023, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "tenk_revenue-15",
+    "family": "tenk_revenue",
+    "split": "search",
+    "question": "What total revenue did Oracle Corporation (ORCL) report for its fiscal year ended May 31, 2024, according to its annual report on Form 10-K? Give the answer in millions of US dollars.",
+    "unit": "USD millions"
+  },
+  {
+    "id": "treasury_10y-01",
+    "family": "treasury_10y",
+    "split": "search",
+    "question": "What was the market yield on US Treasury securities at 10-year constant maturity on May 15, 2023, as published in the Federal Reserve's H.15 release? Give the yield in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "treasury_10y-02",
+    "family": "treasury_10y",
+    "split": "holdout",
+    "question": "What was the market yield on US Treasury securities at 10-year constant maturity on March 14, 2024, as published in the Federal Reserve's H.15 release? Give the yield in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "treasury_10y-03",
+    "family": "treasury_10y",
+    "split": "search",
+    "question": "What was the market yield on US Treasury securities at 10-year constant maturity on May 1, 2024, as published in the Federal Reserve's H.15 release? Give the yield in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "treasury_10y-04",
+    "family": "treasury_10y",
+    "split": "holdout",
+    "question": "What was the market yield on US Treasury securities at 10-year constant maturity on February 27, 2025, as published in the Federal Reserve's H.15 release? Give the yield in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "treasury_10y-05",
+    "family": "treasury_10y",
+    "split": "search",
+    "question": "What was the market yield on US Treasury securities at 10-year constant maturity on December 1, 2025, as published in the Federal Reserve's H.15 release? Give the yield in percent.",
+    "unit": "percent"
+  },
+  {
+    "id": "treasury_10y-06",
+    "family": "treasury_10y",
+    "split": "holdout",
+    "question": "What was the market yield on US Treasury securities at 10-year constant maturity on April 14, 2026, as published in the Federal Reserve's H.15 release? Give the yield in percent.",
+    "unit": "percent"
+  }
+]

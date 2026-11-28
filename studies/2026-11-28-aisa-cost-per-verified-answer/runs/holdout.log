@@ -1,0 +1,8 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+holdout: 138 runs pending over 3 configurations and 23 questions; study spend so far $5.0312 of $8.00; AIsa balance $15.915049
+AIsa balance $15.915049 -> $15.097453 (charged $0.817596 this phase); ledger total $5.848816
+
+configuration                    runs  correct  wrong  abst  none     $/run  $/correct
+exa-answer                         46       46      0     0     0   0.00500    0.00500
+sonar                              46       46      0     0     0   0.00364    0.00364
+tavily-basic/qwen3.7-flash         46       28      6    12     0   0.00914    0.01501

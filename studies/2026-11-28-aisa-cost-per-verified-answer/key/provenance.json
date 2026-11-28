@@ -1,0 +1,10 @@
+{
+  "retrieved_at": "2026-11-28T10:52:31+00:00",
+  "seed": 20261128,
+  "window": [
+    "2023-01-01",
+    "2026-10-31"
+  ],
+  "questions_sha256": "1c84d8fa1657aa233df07a65606fdf6dc1957a6c1cdaf2070c51bc61b717114e",
+  "key_sha256": "407e5ba3732b0e6bf0d78d61925c74acde3e3b244caab85ae9146a3f50713052"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "practice-mortgage",
+    "value": 6.62,
+    "tolerance": {
+      "abs": 0.005
+    },
+    "source": "FRED MORTGAGE30US"
+  },
+  {
+    "id": "practice-treasury",
+    "value": 4.77,
+    "tolerance": {
+      "abs": 0.015
+    },
+    "source": "FRED DGS10"
+  },
+  {
+    "id": "practice-tenk",
+    "value": 96773.0,
+    "tolerance": {
+      "rel": 0.005
+    },
+    "source": "SEC XBRL us-gaap:Revenues"
+  }
+]

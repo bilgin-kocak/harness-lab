@@ -1,0 +1,29 @@
+{
+  "frozen_at": "2026-11-28T11:00:45+00:00",
+  "sha256": {
+    "questions.json": "1c84d8fa1657aa233df07a65606fdf6dc1957a6c1cdaf2070c51bc61b717114e",
+    "key/answer_key.json": "407e5ba3732b0e6bf0d78d61925c74acde3e3b244caab85ae9146a3f50713052",
+    "agent.py": "5cffa06ab2454f71230b42b97928498f7f24583137edc7c006000ed4a818e5bb",
+    "verify.py": "1fc3823d5d92369be37620187ad0b472434acf272e4bf50ce2525dd75605dbde",
+    "run.py": "c4598261935d500f9d400e85cd7ddd62bfe1fd2486285a44b1994ec46627581d",
+    "aisa.py": "3dd2f0ae6863ef2b3a7042fbe8c8b37450231f793c8100aec4ac39a0f2191607",
+    "build_questions.py": "62c7b9d5679ff19d9bbb43f6a71e3606f8ed34fd2a55e0c21ba72ee88093d782",
+    "PROTOCOL.md": "994649e0638a5428bb21362acfeb199566703f88f38524317c211c799048046e"
+  },
+  "baseline": "tavily-basic/qwen3.7-flash",
+  "selection_rule": "eligible = accuracy >= baseline accuracy on the search split; winner = lowest cost per correct answer among eligible; ties: higher accuracy, then lower median latency",
+  "repetitions": {
+    "search": 2,
+    "holdout": 2
+  },
+  "cap_usd": 8.0,
+  "seed": 20261128,
+  "protocol_amendments": [
+    {
+      "at": "2026-11-28T11:02:34+00:00",
+      "original_protocol_sha256": "994649e0638a5428bb21362acfeb199566703f88f38524317c211c799048046e",
+      "amended_protocol_sha256": "e49e95a3fb61a46eca28b8ab922b4b5c41898c5cc1ecfb3fdbba387fd32882be",
+      "reason": "split counts in the text corrected to 25 search / 23 held-out; questions.json unchanged"
+    }
+  ]
+}

@@ -1,0 +1,681 @@
+{
+  "frozen": {
+    "baseline": "tavily-basic/qwen3.7-flash",
+    "baseline_accuracy": 0.74,
+    "eligible": [
+      "exa-answer",
+      "exa/qwen3.7-flash",
+      "sonar",
+      "brave/qwen-flash",
+      "brave/qwen3.7-flash",
+      "structured/qwen3.7-flash",
+      "tavily-advanced/qwen3.7-flash",
+      "querit/qwen3.7-flash",
+      "tavily-basic/qwen3.7-flash"
+    ],
+    "winner": "sonar",
+    "most_accurate": "exa-answer",
+    "holdout_configs": [
+      "tavily-basic/qwen3.7-flash",
+      "sonar",
+      "exa-answer"
+    ],
+    "pareto_front": [
+      "exa-answer",
+      "sonar",
+      "closed-book/qwen3.7-flash",
+      "closed-book/qwen-flash"
+    ],
+    "search_runs_sha256": "b47e560e53b1a96718c23f51f7d1283b75d8835b98c952b13db653c10253b60b",
+    "frozen_at": "2026-11-28T11:16:15+00:00"
+  },
+  "search": [
+    {
+      "config": "exa-answer",
+      "label": "Exa Answer",
+      "runs": 50,
+      "correct": 50,
+      "wrong": 0,
+      "abstained": 0,
+      "no_answer": 0,
+      "accuracy": 1.0,
+      "wrong_rate": 0.0,
+      "cost_total_usd": 0.25,
+      "cost_per_run_usd": 0.005,
+      "cost_per_correct_usd": 0.005,
+      "latency_p50_s": 1.7325,
+      "latency_p90_s": 2.119,
+      "unknown_cost_runs": 0
+    },
+    {
+      "config": "exa/qwen3.7-flash",
+      "label": "Exa search \u00b7 qwen3.7-flash",
+      "runs": 50,
+      "correct": 50,
+      "wrong": 0,
+      "abstained": 0,
+      "no_answer": 0,
+      "accuracy": 1.0,
+      "wrong_rate": 0.0,
+      "cost_total_usd": 0.401953,
+      "cost_per_run_usd": 0.00803906,
+      "cost_per_correct_usd": 0.00803906,
+      "latency_p50_s": 8.779,
+      "latency_p90_s": 11.451,
+      "unknown_cost_runs": 0
+    },
+    {
+      "config": "sonar",
+      "label": "Perplexity Sonar",
+      "runs": 50,
+      "correct": 49,
+      "wrong": 1,
+      "abstained": 0,
+      "no_answer": 0,
+      "accuracy": 0.98,
+      "wrong_rate": 0.02,
+      "cost_total_usd": 0.18255,
+      "cost_per_run_usd": 0.0036509999999999997,
+      "cost_per_correct_usd": 0.0037255102040816323,
+      "latency_p50_s": 2.3819999999999997,
+      "latency_p90_s": 3.054,
+      "unknown_cost_runs": 0
+    },
+    {
+      "config": "brave/qwen-flash",
+      "label": "Brave \u00b7 qwen-flash",
+      "runs": 50,
+      "correct": 44,
+      "wrong": 6,
+      "abstained": 0,
+      "no_answer": 0,
+      "accuracy": 0.88,
+      "wrong_rate": 0.12,
+      "cost_total_usd": 0.253446,
+      "cost_per_run_usd": 0.00506892,
+      "cost_per_correct_usd": 0.005760136363636364,
+      "latency_p50_s": 3.386,
+      "latency_p90_s": 4.478,
+      "unknown_cost_runs": 0
+    },
+    {
+      "config": "brave/qwen3.7-flash",
+      "label": "Brave \u00b7 qwen3.7-flash",
+      "runs": 50,
+      "correct": 44,
+      "wrong": 5,
+      "abstained": 1,
+      "no_answer": 0,
+      "accuracy": 0.88,
+      "wrong_rate": 0.1,
+      "cost_total_usd": 0.296171,
+      "cost_per_run_usd": 0.00592342,
+      "cost_per_correct_usd": 0.0067311590909090915,
+      "latency_p50_s": 9.6345,
+      "latency_p90_s": 15.918,
+      "unknown_cost_runs": 0
+    },
+    {
+      "config": "structured/qwen3.7-flash",
+      "label": "FRED + Financial Datasets \u00b7 qwen3.7-flash",
+      "runs": 50,
+      "correct": 44,
+      "wrong": 0,
+      "abstained": 6,
+      "no_answer": 0,
+      "accuracy": 0.88,
+      "wrong_rate": 0.0,
+      "cost_total_usd": 0.564542,
+      "cost_per_run_usd": 0.01129084,
+      "cost_per_correct_usd": 0.0128305,
+      "latency_p50_s": 11.4855,
+      "latency_p90_s": 22.351,
+      "unknown_cost_runs": 0
+    },
+    {
+      "config": "tavily-advanced/qwen3.7-flash",
+      "label": "Tavily advanced \u00b7 qwen3.7-flash",
+      "runs": 50,
+      "correct": 42,
+      "wrong": 4,
+      "abstained": 4,
+      "no_answer": 0,
+      "accuracy": 0.84,
+      "wrong_rate": 0.08,
+      "cost_total_usd": 0.85243,
+      "cost_per_run_usd": 0.0170486,
+      "cost_per_correct_usd": 0.02029595238095238,
+      "latency_p50_s": 10.32,
+      "latency_p90_s": 15.618,
+      "unknown_cost_runs": 0
+    },
+    {
+      "config": "querit/qwen3.7-flash",
+      "label": "Querit \u00b7 qwen3.7-flash",
+      "runs": 50,
+      "correct": 38,
+      "wrong": 4,
+      "abstained": 8,
+      "no_answer": 0,
+      "accuracy": 0.76,
+      "wrong_rate": 0.08,
+      "cost_total_usd": 0.303803,
+      "cost_per_run_usd": 0.0060760599999999994,
+      "cost_per_correct_usd": 0.007994815789473683,
+      "latency_p50_s": 13.1055,
+      "latency_p90_s": 20.753,
+      "unknown_cost_runs": 0
+    },
+    {
+      "config": "tavily-basic/qwen3.7-flash",
+      "label": "Tavily basic \u00b7 qwen3.7-flash",
+      "runs": 50,
+      "correct": 37,
+      "wrong": 4,
+      "abstained": 9,
+      "no_answer": 0,
+      "accuracy": 0.74,
+      "wrong_rate": 0.08,
+      "cost_total_usd": 0.459967,
+      "cost_per_run_usd": 0.00919934,
+      "cost_per_correct_usd": 0.01243154054054054,
+      "latency_p50_s": 11.71,
+      "latency_p90_s": 20.294,
+      "unknown_cost_runs": 0
+    },
+    {
+      "config": "structured/qwen-flash",
+      "label": "FRED + Financial Datasets \u00b7 qwen-flash",
+      "runs": 50,
+      "correct": 35,
+      "wrong": 10,
+      "abstained": 5,
+      "no_answer": 0,
+      "accuracy": 0.7,
+      "wrong_rate": 0.2,
+      "cost_total_usd": 0.522415,
+      "cost_per_run_usd": 0.010448299999999999,
+      "cost_per_correct_usd": 0.014926142857142857,
+      "latency_p50_s": 3.417,
+      "latency_p90_s": 3.987,
+      "unknown_cost_runs": 0
+    },
+    {
+      "config": "tavily-basic/qwen-flash",
+      "label": "Tavily basic \u00b7 qwen-flash",
+      "runs": 50,
+      "correct": 34,
+      "wrong": 10,
+      "abstained": 6,
+      "no_answer": 0,
+      "accuracy": 0.68,
+      "wrong_rate": 0.2,
+      "cost_total_usd": 0.404806,
+      "cost_per_run_usd": 0.00809612,
+      "cost_per_correct_usd": 0.011906058823529412,
+      "latency_p50_s": 2.8045,
+      "latency_p90_s": 4.644,
+      "unknown_cost_runs": 0
+    },
+    {
+      "config": "closed-book/qwen3.7-flash",
+      "label": "No data \u00b7 qwen3.7-flash",
+      "runs": 50,
+      "correct": 10,
+      "wrong": 8,
+      "abstained": 32,
+      "no_answer": 0,
+      "accuracy": 0.2,
+      "wrong_rate": 0.16,
+      "cost_total_usd": 0.068529,
+      "cost_per_run_usd": 0.0013705800000000001,
+      "cost_per_correct_usd": 0.0068529,
+      "latency_p50_s": 22.244,
+      "latency_p90_s": 28.889,
+      "unknown_cost_runs": 0
+    },
+    {
+      "config": "closed-book/qwen-flash",
+      "label": "No data \u00b7 qwen-flash",
+      "runs": 50,
+      "correct": 5,
+      "wrong": 16,
+      "abstained": 29,
+      "no_answer": 0,
+      "accuracy": 0.1,
+      "wrong_rate": 0.32,
+      "cost_total_usd": 0.000771,
+      "cost_per_run_usd": 1.5419999999999998e-05,
+      "cost_per_correct_usd": 0.0001542,
+      "latency_p50_s": 1.2345000000000002,
+      "latency_p90_s": 1.594,
+      "unknown_cost_runs": 0
+    }
+  ],
+  "search_by_family": {
+    "exa-answer": {
+      "fed_funds": 1.0,
+      "tenk": 1.0,
+      "mortgage_rate": 1.0,
+      "cpi_12m": 1.0,
+      "treasury_10y": 1.0
+    },
+    "sonar": {
+      "treasury_10y": 0.8333333333333334,
+      "tenk": 1.0,
+      "mortgage_rate": 1.0,
+      "fed_funds": 1.0,
+      "cpi_12m": 1.0
+    },
+    "brave/qwen-flash": {
+      "treasury_10y": 0.0,
+      "tenk": 1.0,
+      "fed_funds": 1.0,
+      "cpi_12m": 1.0,
+      "mortgage_rate": 1.0
+    },
+    "closed-book/qwen-flash": {
+      "tenk": 0.11538461538461539,
+      "fed_funds": 0.0,
+      "mortgage_rate": 0.0,
+      "treasury_10y": 0.0,
+      "cpi_12m": 0.3333333333333333
+    },
+    "brave/qwen3.7-flash": {
+      "fed_funds": 1.0,
+      "mortgage_rate": 1.0,
+      "tenk": 1.0,
+      "treasury_10y": 0.0,
+      "cpi_12m": 1.0
+    },
+    "tavily-basic/qwen-flash": {
+      "tenk": 0.8461538461538461,
+      "fed_funds": 1.0,
+      "mortgage_rate": 0.3333333333333333,
+      "treasury_10y": 0.0,
+      "cpi_12m": 0.6666666666666666
+    },
+    "exa/qwen3.7-flash": {
+      "tenk": 1.0,
+      "cpi_12m": 1.0,
+      "treasury_10y": 1.0,
+      "mortgage_rate": 1.0,
+      "fed_funds": 1.0
+    },
+    "structured/qwen-flash": {
+      "tenk": 1.0,
+      "cpi_12m": 1.0,
+      "mortgage_rate": 0.0,
+      "treasury_10y": 0.5,
+      "fed_funds": 0.0
+    },
+    "tavily-advanced/qwen3.7-flash": {
+      "fed_funds": 1.0,
+      "tenk": 1.0,
+      "mortgage_rate": 0.6666666666666666,
+      "cpi_12m": 1.0,
+      "treasury_10y": 0.0
+    },
+    "structured/qwen3.7-flash": {
+      "tenk": 1.0,
+      "mortgage_rate": 1.0,
+      "fed_funds": 1.0,
+      "cpi_12m": 0.0,
+      "treasury_10y": 1.0
+    },
+    "querit/qwen3.7-flash": {
+      "cpi_12m": 1.0,
+      "fed_funds": 0.3333333333333333,
+      "tenk": 0.9230769230769231,
+      "treasury_10y": 0.0,
+      "mortgage_rate": 1.0
+    },
+    "tavily-basic/qwen3.7-flash": {
+      "tenk": 0.9230769230769231,
+      "cpi_12m": 1.0,
+      "treasury_10y": 0.0,
+      "fed_funds": 0.8333333333333334,
+      "mortgage_rate": 0.3333333333333333
+    },
+    "closed-book/qwen3.7-flash": {
+      "tenk": 0.3076923076923077,
+      "cpi_12m": 0.3333333333333333,
+      "mortgage_rate": 0.0,
+      "treasury_10y": 0.0,
+      "fed_funds": 0.0
+    }
+  },
+  "holdout": [
+    {
+      "config": "sonar",
+      "label": "Perplexity Sonar",
+      "runs": 46,
+      "correct": 46,
+      "wrong": 0,
+      "abstained": 0,
+      "no_answer": 0,
+      "accuracy": 1.0,
+      "wrong_rate": 0.0,
+      "cost_total_usd": 0.16727,
+      "cost_per_run_usd": 0.003636304347826087,
+      "cost_per_correct_usd": 0.003636304347826087,
+      "latency_p50_s": 2.3225,
+      "latency_p90_s": 2.953,
+      "unknown_cost_runs": 0
+    },
+    {
+      "config": "exa-answer",
+      "label": "Exa Answer",
+      "runs": 46,
+      "correct": 46,
+      "wrong": 0,
+      "abstained": 0,
+      "no_answer": 0,
+      "accuracy": 1.0,
+      "wrong_rate": 0.0,
+      "cost_total_usd": 0.23,
+      "cost_per_run_usd": 0.005,
+      "cost_per_correct_usd": 0.005,
+      "latency_p50_s": 1.715,
+      "latency_p90_s": 2.148,
+      "unknown_cost_runs": 0
+    },
+    {
+      "config": "tavily-basic/qwen3.7-flash",
+      "label": "Tavily basic \u00b7 qwen3.7-flash",
+      "runs": 46,
+      "correct": 28,
+      "wrong": 6,
+      "abstained": 12,
+      "no_answer": 0,
+      "accuracy": 0.6086956521739131,
+      "wrong_rate": 0.13043478260869565,
+      "cost_total_usd": 0.420326,
+      "cost_per_run_usd": 0.009137521739130435,
+      "cost_per_correct_usd": 0.015011642857142857,
+      "latency_p50_s": 12.842,
+      "latency_p90_s": 19.88,
+      "unknown_cost_runs": 0
+    }
+  ],
+  "holdout_by_family": {
+    "exa-answer": {
+      "tenk": 1.0,
+      "cpi_12m": 1.0,
+      "treasury_10y": 1.0,
+      "mortgage_rate": 1.0,
+      "fed_funds": 1.0
+    },
+    "sonar": {
+      "fed_funds": 1.0,
+      "tenk": 1.0,
+      "treasury_10y": 1.0,
+      "mortgage_rate": 1.0,
+      "cpi_12m": 1.0
+    },
+    "tavily-basic/qwen3.7-flash": {
+      "fed_funds": 0.3333333333333333,
+      "mortgage_rate": 0.3333333333333333,
+      "tenk": 0.9090909090909091,
+      "treasury_10y": 0.0,
+      "cpi_12m": 0.6666666666666666
+    }
+  },
+  "holdout_comparisons": [
+    {
+      "a": "tavily-basic/qwen3.7-flash",
+      "b": "sonar",
+      "questions": 23,
+      "a_totals": {
+        "runs": 46,
+        "correct": 28,
+        "accuracy": 0.6086956521739131,
+        "wrong": 6,
+        "cost_total_usd": 0.420326,
+        "cost_per_run_usd": 0.009137521739130435,
+        "cost_per_correct_usd": 0.015011642857142857,
+        "latency_p50_s": 12.842
+      },
+      "b_totals": {
+        "runs": 46,
+        "correct": 46,
+        "accuracy": 1.0,
+        "wrong": 0,
+        "cost_total_usd": 0.16727,
+        "cost_per_run_usd": 0.003636304347826087,
+        "cost_per_correct_usd": 0.003636304347826087,
+        "latency_p50_s": 2.3225
+      },
+      "accuracy_diff": {
+        "estimate": 0.391304347826087,
+        "low": 0.21739130434782608,
+        "high": 0.6086956521739131,
+        "level": 0.95,
+        "p_positive": 1.0,
+        "n": 23
+      },
+      "accuracy_verdict": "better",
+      "wins": 9,
+      "losses": 0,
+      "ties": 14,
+      "sign_test_p": 0.00390625,
+      "cost_per_question_diff_usd": {
+        "estimate": -0.0055012173913043475,
+        "low": -0.005735717391304348,
+        "high": -0.005286369565217391,
+        "level": 0.95,
+        "p_positive": 0.0,
+        "n": 23
+      },
+      "cost_verdict": "costs less"
+    },
+    {
+      "a": "tavily-basic/qwen3.7-flash",
+      "b": "exa-answer",
+      "questions": 23,
+      "a_totals": {
+        "runs": 46,
+        "correct": 28,
+        "accuracy": 0.6086956521739131,
+        "wrong": 6,
+        "cost_total_usd": 0.420326,
+        "cost_per_run_usd": 0.009137521739130435,
+        "cost_per_correct_usd": 0.015011642857142857,
+        "latency_p50_s": 12.842
+      },
+      "b_totals": {
+        "runs": 46,
+        "correct": 46,
+        "accuracy": 1.0,
+        "wrong": 0,
+        "cost_total_usd": 0.23,
+        "cost_per_run_usd": 0.005,
+        "cost_per_correct_usd": 0.005,
+        "latency_p50_s": 1.715
+      },
+      "accuracy_diff": {
+        "estimate": 0.391304347826087,
+        "low": 0.21739130434782608,
+        "high": 0.6086956521739131,
+        "level": 0.95,
+        "p_positive": 1.0,
+        "n": 23
+      },
+      "accuracy_verdict": "better",
+      "wins": 9,
+      "losses": 0,
+      "ties": 14,
+      "sign_test_p": 0.00390625,
+      "cost_per_question_diff_usd": {
+        "estimate": -0.004137521739130435,
+        "low": -0.004331630434782609,
+        "high": -0.003977739130434782,
+        "level": 0.95,
+        "p_positive": 0.0,
+        "n": 23
+      },
+      "cost_verdict": "costs less"
+    }
+  ],
+  "endpoint_costs": [
+    {
+      "endpoint": "GET /apis/v1/financial/financials/income-statements",
+      "calls": 56,
+      "failed_calls": 0,
+      "mean_usd": 0.02,
+      "min_usd": 0.02,
+      "max_usd": 0.02
+    },
+    {
+      "endpoint": "GET /apis/v1/fred/series/observations",
+      "calls": 50,
+      "failed_calls": 6,
+      "mean_usd": 1e-05,
+      "min_usd": 1e-05,
+      "max_usd": 1e-05
+    },
+    {
+      "endpoint": "POST /apis/v1/brave/llm/context",
+      "calls": 112,
+      "failed_calls": 0,
+      "mean_usd": 0.005,
+      "min_usd": 0.005,
+      "max_usd": 0.005
+    },
+    {
+      "endpoint": "POST /apis/v1/exa/answer",
+      "calls": 102,
+      "failed_calls": 0,
+      "mean_usd": 0.005,
+      "min_usd": 0.005,
+      "max_usd": 0.005
+    },
+    {
+      "endpoint": "POST /apis/v1/exa/search",
+      "calls": 53,
+      "failed_calls": 6,
+      "mean_usd": 0.007,
+      "min_usd": 0.007,
+      "max_usd": 0.007
+    },
+    {
+      "endpoint": "POST /apis/v1/perplexity/sonar",
+      "calls": 102,
+      "failed_calls": 0,
+      "mean_usd": 0.0036398039215686274,
+      "min_usd": 0.00272,
+      "max_usd": 0.0045
+    },
+    {
+      "endpoint": "POST /apis/v1/querit/search",
+      "calls": 56,
+      "failed_calls": 0,
+      "mean_usd": 0.0048,
+      "min_usd": 0.0048,
+      "max_usd": 0.0048
+    },
+    {
+      "endpoint": "POST /apis/v1/tavily/search",
+      "calls": 214,
+      "failed_calls": 0,
+      "mean_usd": 0.010093457943925235,
+      "min_usd": 0.008,
+      "max_usd": 0.016
+    },
+    {
+      "endpoint": "POST /v1/chat/completions",
+      "calls": 768,
+      "failed_calls": 0,
+      "mean_usd": 0.0006344479166666667,
+      "min_usd": 3e-06,
+      "max_usd": 0.0033
+    }
+  ],
+  "ledger_total_usd": 5.848816,
+  "runs": {
+    "search": 650,
+    "holdout": 138
+  },
+  "quotes": {
+    "quoted_at": "2026-11-28T11:03:12+00:00",
+    "quotes": [
+      {
+        "endpoint": "POST /apis/v1/brave/llm/context",
+        "status": 200,
+        "quoted_usd": 0.005,
+        "may_exceed_estimate": true,
+        "error": null
+      },
+      {
+        "endpoint": "POST /apis/v1/tavily/search (basic)",
+        "status": 200,
+        "quoted_usd": 0.016,
+        "may_exceed_estimate": true,
+        "error": null
+      },
+      {
+        "endpoint": "POST /apis/v1/tavily/search (advanced)",
+        "status": 200,
+        "quoted_usd": 0.016,
+        "may_exceed_estimate": true,
+        "error": null
+      },
+      {
+        "endpoint": "POST /apis/v1/exa/search",
+        "status": 200,
+        "quoted_usd": 0.097,
+        "may_exceed_estimate": true,
+        "error": null
+      },
+      {
+        "endpoint": "POST /apis/v1/querit/search",
+        "status": 200,
+        "quoted_usd": 0.0048,
+        "may_exceed_estimate": false,
+        "error": null
+      },
+      {
+        "endpoint": "GET /apis/v1/fred/series/observations",
+        "status": 200,
+        "quoted_usd": 1e-05,
+        "may_exceed_estimate": false,
+        "error": null
+      },
+      {
+        "endpoint": "GET /apis/v1/financial/financials/income-statements",
+        "status": 200,
+        "quoted_usd": 0.02,
+        "may_exceed_estimate": true,
+        "error": null
+      },
+      {
+        "endpoint": "POST /apis/v1/perplexity/sonar",
+        "status": 200,
+        "quoted_usd": 0.12783,
+        "may_exceed_estimate": true,
+        "error": null
+      },
+      {
+        "endpoint": "POST /apis/v1/exa/answer",
+        "status": 200,
+        "quoted_usd": 0.005,
+        "may_exceed_estimate": true,
+        "error": null
+      },
+      {
+        "endpoint": "POST /v1/chat/completions (qwen-flash)",
+        "status": 200,
+        "quoted_usd": 8.8e-05,
+        "may_exceed_estimate": true,
+        "error": null
+      },
+      {
+        "endpoint": "POST /v1/chat/completions (qwen3.7-flash)",
+        "status": 200,
+        "quoted_usd": 0.000293,
+        "may_exceed_estimate": true,
+        "error": null
+      }
+    ]
+  }
+}

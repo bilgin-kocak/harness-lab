@@ -330,3 +330,8 @@ No deviation.
   README. The record was published without the description, keywords, language, the MIT license,
   copyright and related works; the owner is to add them by editing the record's metadata, which
   does not change the files or the DOI.
+- **2026-12-14. Zenodo metadata added after publication** (record revision 4, same DOI and files).
+  Read back from the record's API: the description's text equals the approved one (ignoring markup
+  and spacing; six paragraphs); licenses CC BY 4.0 and MIT; copyright "Copyright (C) 2026 Bilgin
+  Kocak"; language English; the four related works as in the template; 9 of the 10 keywords
+  ("Claude Haiku 5.5" missing, the owner was told).

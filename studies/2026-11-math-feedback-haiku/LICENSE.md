@@ -3,7 +3,9 @@
 Chosen by the owner on 2026-12-14.
 
 - **Code: MIT.** The `*.py` and `*.sh` files of this directory (including `release/`) and the
-  harness under `src/` are under the MIT license in the repository's root `LICENSE`.
+  harness under `src/` are under the MIT license in the repository's root `LICENSE`, except the
+  bundled htmx library, which keeps its own Zero-Clause BSD license
+  (`src/harnesslab/web/static/htmx.LICENSE`).
 - **Everything else of this study: Creative Commons Attribution 4.0 International (CC BY 4.0),**
   https://creativecommons.org/licenses/by/4.0/. Copyright (c) 2026 Bilgin Kocak. This covers the
   records and reservations, the configuration, split and freeze, the analysis output, the reports,

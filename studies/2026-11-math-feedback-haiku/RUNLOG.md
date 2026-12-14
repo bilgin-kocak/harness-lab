@@ -322,3 +322,11 @@ No deviation.
   it came from Orcid").** The Zenodo record keeps the creator as filled from ORCID, "Koçak,
   Bilgin"; the paper, the record's README citation and `LICENSE.md` keep "Kocak". The same ORCID iD
   links both. Nothing is rebuilt; the owner removes the affiliation in the form.
+- **2026-12-14. Published on Zenodo (owner: "I have published").** https://doi.org/10.5281/zenodo.25195432
+  resolves (doi.org 302 to the record); the record's API reports status published, version 1.0,
+  publication date 2026-12-14, creator "Koçak, Bilgin" with the ORCID iD and no affiliation,
+  license CC BY 4.0, and the four files with the MD5 sums of the built package. The files were
+  downloaded again from the record and `sha256sum -c SHA256SUMS` passed for both archives and the
+  README. The record was published without the description, keywords, language, the MIT license,
+  copyright and related works; the owner is to add them by editing the record's metadata, which
+  does not change the files or the DOI.

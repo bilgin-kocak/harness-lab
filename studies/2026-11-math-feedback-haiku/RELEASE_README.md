@@ -1,6 +1,12 @@
 # Release package: the Haiku feedback study (`2026-11-math-feedback-haiku`)
 
-**Draft, not released. The owner has not approved release.**
+**Draft. No formal release (no DOI, no announcement), and the owner has not approved one.** The
+repository is public, so every file of this package that git tracks is already readable on the
+branch `claude/bold-goldberg-ir2hpm`: the records, reservations, analysis, code, reports and paper
+drafts, and since 2026-12-14 also this README and `provenance/`. Software Heritage keeps a permanent
+copy of the repository as it stood on 2026-12-14 before these were added (snapshot
+`swh:1:snp:d5eb2fa0be344897deb6ec9d1caa5327f1bfbcf1`): the records, the analysis and the v2 paper.
+The transcripts archive (section 2.1) is not public anywhere.
 
 - Written 2026-12-14. Every count, size and hash below was measured on that day on the files named,
   unless it says it was taken from another file.
@@ -70,9 +76,9 @@ Git ignores `artifacts/` (`.gitignore`), so the transcripts are packaged in one 
     before compiling it (F `amc12a_2021_p25` rep 0, F `amc12a_2020_p25` rep 3, P `amc12a_2021_p12`
     rep 2).
   - The smoke test's 12 cells hold the same 4 files each: 12 transcripts, 20 calls.
-- **[Owner: the archive's DOI or URL, once it is uploaded.]** When this draft was written, the
-  archive was not uploaded anywhere, and its only known copy sat in a temporary working folder
-  that a restart can clear. Keep a durable copy.
+- **[Owner: the archive's DOI or URL, once it is uploaded.]** The archive is not uploaded anywhere. Its known copies are the one sent to the owner on
+  2026-12-09 and one in the preparing session's temporary folder, which a restart can clear. Keep a
+  durable copy.
 
 ### 2.2 Records (in git)
 
@@ -143,9 +149,9 @@ output is `analysis.json`.
 `paper/drafts/PAPER_v1.md` (71,258 bytes), `paper/figures/*.svg` (3 figures),
 `paper/make_figures.py` and `paper/build.py` (5,708 bytes).
 
-**Note on sizes.** When this draft was written, `RESULTS.md`, `d1_report.md`, `paper/PAPER.md`,
-`paper/OUTLINE.md`, two figures and `paper/make_figures.py` had uncommitted edits, so their sizes
-are not given. At commit `0a37ae2` they were: `RESULTS.md` 29,632 bytes, `d1_report.md` 12,920,
+**Note on sizes.** `RESULTS.md`, `d1_report.md`, `paper/PAPER.md`, `paper/OUTLINE.md`, two figures
+and `paper/make_figures.py` were revised for paper v2.1 on 2026-12-14 and change with each
+revision, so their sizes are not given. At commit `0a37ae2` they were: `RESULTS.md` 29,632 bytes, `d1_report.md` 12,920,
 `paper/PAPER.md` 63,380, `paper/OUTLINE.md` 19,170, `paper/make_figures.py` 12,153.
 
 ### 2.7 Code
@@ -164,8 +170,7 @@ are not given. At commit `0a37ae2` they were: `RESULTS.md` 29,632 bytes, `d1_rep
 - `__pycache__/` and `.lock`: local files, ignored by git.
 - `dev/artifacts/`: 151 empty folders and no files (section 5). Git does not track empty folders.
 - `provenance/`: saved GitHub API responses that record the registration's push, and Software
-  Heritage records of the repository's archiving (`provenance/README.md`). When this draft was
-  written the folder was untracked and still being prepared. If it is released, see section 10.
+  Heritage records of the repository's archiving (`provenance/README.md`). Added on 2026-12-14; see section 10 for what it names.
 
 ## 3. How the records map to arms
 
@@ -201,8 +206,9 @@ Every record names its arm twice: `config_label` and `config_hash`. The hashes a
   - Why: with `feedback_knob: true`, the adapter's baseline configuration includes
     `feedback_content: "lean"` (`adapter.py` line 382). R4 is built on the baseline (`study.yaml`:
     `base: baseline, set: {retries: 4}`), so it inherits the value.
-  - It has no effect for them. The value is read in one place (`prover.py` lines 324-328), to word
-    the note for the next round of the same try. With `feedback_rounds: 0` a try has one round, and
+  - It has no effect for them. The value changes a prompt in one place only (`prover.py` lines
+    324-328), where it words the note for the next round of the same try. Elsewhere it is only
+    validated (line 141) and copied into `details.config` (line 679). With `feedback_rounds: 0` a try has one round, and
     the notes start empty at each new try (line 304). So B's and R4's prompts never show Lean's
     report.
   - Checked in the transcripts: every one of R4's 1,389 held-out requests is identical to the first
@@ -298,8 +304,12 @@ re-run's calls.
     77,820,656 bytes in all: 77,583,560 of the 97,467,738 bytes of held-out transcripts (80%), and
     237,096 of the 325,164 bytes of smoke transcripts.
 - **So the transcripts hold the prompts, the replies' text and the token counts, not the model's
-  reasoning.** Nothing in the code or the transcripts says why the API returned empty thinking
-  text.
+  reasoning.** The requests set no `display` option, and Anthropic's documentation says that for Claude Haiku
+  5.5 the default is "omitted": thinking blocks come back with an empty `thinking` field and the
+  encrypted thinking in `signature`, and the thinking tokens are still billed
+  (https://platform.claude.com/docs/en/build-with-claude/thinking, "Controlling thinking display",
+  read 2026-12-14). The model can also skip thinking, which is why 440 held-out calls have no
+  thinking block.
 - No thinking block is sent back in a later request. Every one of the 5,187 requests is a single
   user message of plain text, with no tools (each round is a fresh request).
 
@@ -317,8 +327,11 @@ cmp /tmp/analysis.json studies/2026-11-math-feedback-haiku/analysis.json && echo
   `python studies/2026-11-math-feedback-haiku/analyze.py`. Without `--out` it overwrites the
   study's `analysis.json`, so use `--out` to compare.
 - **What it reads:** `held_out/attempts.jsonl.gz` (read directly; the harness refuses if an
-  uncompressed `attempts.jsonl` also exists), `freeze.json` and `split.json`. It needs no
-  transcripts, no Lean, no network and no API key. It prints a summary and writes one JSON file.
+  uncompressed `attempts.jsonl` also exists), `freeze.json` and `split.json`. The two spend totals in its cost section also need
+  `smoke/attempts.jsonl.gz` and `dev/attempts.jsonl.gz` (together $0.324713), and each phase's
+  `reservations.jsonl.gz` (the 4 held-out reservations with no record add $3.20384). A missing file
+  is read as empty and raises no error, so all of these must be present for the output to match
+  `analysis.json`. It needs no transcripts, no Lean, no network and no API key. It prints a summary and writes one JSON file.
 - **Compare against `analysis.json`,** the registered result, and the printed summary against
   `analysis_stdout.txt`.
 - **Checked on 2026-12-14** (Python 3.12.3, pydantic 2.13.5, about 70 s), with the output written
@@ -372,7 +385,11 @@ addresses, local paths (`/home/`, `/root/`, `/tmp/`) and request ids (`req_…`)
 |---|---|---|---|---|
 | The archive's 15,846 files (`held_out/artifacts`, `smoke/artifacts`; 105,778,308 bytes) | 0 | 0 | `/home/` 0, `/root/` 0, `/tmp/` 6,949 in 3,892 files, all `verify/lean.jsonl` | 5,187 (one per call) |
 | The 55 files of this directory tracked by git, `.gz` decompressed (54,915,474 bytes) | 0 | 1: `noreply@anthropic.com` | `/home/` 1, `/tmp/` 15 in 2 files | 10,198 in the 4 record files |
-| `provenance/` (untracked, 6 files) | 0 | 5, all `noreply@anthropic.com` | 0 | 0 |
+| `provenance/` (6 files) | 0 | 5, all `noreply@anthropic.com` | 0 | 0 |
+
+Claude session links (`claude.ai/code/session_`) were counted separately: 0 in the archive, 1 in
+the tracked files (`snapshot_heldout.sh` line 31, the trailer it writes) and 1 in `provenance/`
+(the commit message saved in `swh_revision_64abcd7.json`).
 
 **What remains, on purpose or for the owner to decide:**
 
@@ -383,8 +400,11 @@ addresses, local paths (`/home/`, `/root/`, `/tmp/`) and request ids (`req_…`)
 - **Request ids** (`req_…`) of every call, in the records and transcripts.
 - **`noreply@anthropic.com`** in the `Co-Authored-By` trailer that `snapshot_heldout.sh` writes. All
   204 commits on the branch carry that trailer, and 179 a `Claude-Session:` link.
-- **Git history** (if the repository is released with it): commit author emails. Of the 204
-  commits, 154 are authored as `noreply@anthropic.com` and 50 with a `gmail.com` address.
+- **Git history: already public, and cannot be withdrawn.** The repository and its history are
+  public on GitHub, and Software Heritage archived them on 2026-12-14. Of the 204 commits on this
+  branch, 50 have a `gmail.com` author address: the owner's own commits on `main`. The other 154,
+  this study's commits, are authored as `noreply@anthropic.com`. A scan before release can still
+  keep findings out of the transcripts archive and out of later commits, not out of this history.
 - **`provenance/`** saves GitHub API responses that name the repository's owner account.
 
 **The scan must be re-run on the exact archive and the exact commit before release.** These counts
@@ -412,9 +432,9 @@ describe the files on 2026-12-14, and several files were still being edited.
   transcript, so whether more was billed is not known. Spend: $17.334865 in the records (smoke
   $0.054594, setup check $0.270119, held-out $17.010152), $20.538705 with the $3.20384.
 - **Documents under revision.** `RESULTS.md`, `d1_report.md`, `paper/PAPER.md`, `paper/OUTLINE.md`,
-  two figures and `paper/make_figures.py` had uncommitted edits when this was written. The records,
+  two figures and `paper/make_figures.py` were revised for paper v2.1 on 2026-12-14. The records,
   transcripts, analysis and evidence files did not change.
-- **The archive has one known copy,** in a temporary folder (section 2.1).
+- **The archive is not uploaded anywhere** (section 2.1): keep a durable copy.
 
 ## 12. Before release (for the owner)
 
@@ -424,6 +444,11 @@ describe the files on 2026-12-14, and several files were still being edited.
 4. Upload the archive to a long-term host and put its DOI or URL in section 2.1 and in
    `paper/PAPER.md` section 9.
 5. Commit this README with the release, and name the release commit here.
+6. Before about 2027-02-23, when GitHub's event list drops the registration's push: take the
+   Wayback Machine snapshots and push the tag `prereg-math-feedback-haiku`
+   (`provenance/README.md`).
+7. Keep the release commit reachable from `main` with a merge commit (no squash, no rebase), or at
+   least with a tag, so that the commits named in the paper stay in the history.
 
 ## Appendix A. miniF2F-lean4's license (MIT), as in its `LICENSE` at `5746b7d`
 

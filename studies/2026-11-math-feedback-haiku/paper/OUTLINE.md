@@ -2,8 +2,8 @@
 
 - **Status: draft for the owner, 2026-11-26. Not published, not submitted.** Every claim below
   needs the owner's approval before it leaves this repository.
-- **Superseded in part by the full draft, `PAPER.md`** (v2, a fresh redraft to about eight pages,
-  2026-11-27; v1 as reviewed is in `drafts/PAPER_v1.md`). Where they differ (the abstract's wording,
+- **Superseded in part by the full draft, `PAPER.md`** (v2.1 of 2026-12-14; v2 was a fresh redraft
+  to about eight pages, 2026-11-27; v1 as reviewed is in `drafts/PAPER_v1.md`). Where they differ (the abstract's wording,
   the related work after each citation was checked, `REFERENCES_CHECK.md`), `PAPER.md` is current.
 - **Sources:** `../RESULTS.md` (the results draft), `../analysis.json` (the registered output),
   `../d1_report.md`, `../REGISTRATION.md`, `../DEVIATIONS.md`, `../RELATED_WORK.md`, the pilot
@@ -116,7 +116,8 @@ Trim to the venue's limit.
 - What was fixed before any paid call: hypotheses, estimand (mean per-problem difference in
   verified rate), the analysis script, the reading rules, the budget and stop rules. Evidence:
   registration commit `64abcd7`, pushed 2026-11-25 before any paid call, with the SHA-256 of
-  `REGISTRATION.md` and of every registered file; [whether it was lodged on OSF: owner].
+  `REGISTRATION.md` and of every registered file. It was not lodged with a registry: GitHub's push
+  record and a Software Heritage archive of the commit (`provenance/`) stand in for one.
 - Tests: two-sided paired sign-flip test, exact on the 1/60 lattice; 10,000-resample percentile
   bootstrap; three-way reading with a ±3-point margin (the 90% interval for H1; Holm and the 95%
   interval for H2-H3); the attribution rule.
@@ -223,7 +224,8 @@ Trim to the venue's limit.
 
 ### 9. Reproducibility and release (0.25 page)
 - Released with the paper: code, the registration and its hashes, every record, transcripts of
-  prompts and outputs (now in `held_out/artifacts/`, which git ignores: they must be packaged),
+  prompts and outputs (git ignores them; packaged in one archive, described in
+  `../RELEASE_README.md`),
   kernel logs, the analysis and re-check scripts.
 - Spend at list prices $17.33 from the records, plus $0.035 for the 8 calls the 4 interrupted cells
   recorded only in their transcripts; $20.54 in the harness's budget, which counted those cells at

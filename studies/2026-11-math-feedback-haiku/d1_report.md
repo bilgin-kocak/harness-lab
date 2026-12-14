@@ -60,8 +60,8 @@ no 6.5 count.
 
 ## 3. Interrupted cells
 
-The kernel killed the held-out process at 01:23:33Z. The 4 cells in progress had no record and
-were charged their full reservation, $0.80096 each ($3.20 in all). They ran again first on
+The kernel killed the held-out process at 01:23:33Z. The 4 cells in progress had no record. The harness's budget counted each at its worst-case limit,
+$0.80096 ($3.20 in all); at list prices the 8 calls their transcripts record cost $0.035. They ran again first on
 resuming.
 
 | Arm | Problem | Repetition | Reserved | Re-run outcome |

@@ -302,7 +302,7 @@ records where D1's expectations were wrong.
   |---|---|---|---|---|---|
   | Without `mathd_numbertheory_451` | 203 | +1.38 | +0.30 to +2.66 | 0.093 | no difference of 3 points or more |
   | Without the 476 (problem, repetition) pairs with a cell that started while a cell of `mathd_numbertheory_451` was running | 197 | +1.61 | +0.08 to +3.34 | 0.117 | inconclusive |
-  | Without the 8 pairs with a memory-matched check (added after the phase) | 203 | +1.48 | +0.39 to +2.76 | 0.062 | no difference of 3 points or more |
+  | Without the 8 pairs with a check ending within 2 s of a kill (the 7 with a killed check and F's `aime_1990_p15` rep 3; added after the phase) | 203 | +1.48 | +0.39 to +2.76 | 0.062 | no difference of 3 points or more |
 
   H2 and H3 without `mathd_numbertheory_451`: +1.38 (Holm p 0.125) and 0.00 (p 1). The second row
   drops 47% of the data, which is why its interval reaches past +3 points.
@@ -316,8 +316,7 @@ records where D1's expectations were wrong.
 
 ## 8. Verification after the run (exploratory checks, not registered)
 
-- **Independent recomputation.** An independent reviewer rebuilt every statistic of 6.1-6.7 from
-  the raw records with their own code: 346 comparisons with `analysis.json`, all equal. The
+- **Independent recomputation.** A separate Claude agent rebuilt every statistic of 6.1-6.7 from the raw records with its own code: 346 comparisons with `analysis.json`, all equal. The
   sign-flip p-values match exactly (H1 = 95/1024), and every bootstrap interval reproduces with
   seed 20261125. Across 150 other seeds, H1's 90% upper bound stays at +2.65 to +2.75 points, so
   the reading does not depend on the seed.

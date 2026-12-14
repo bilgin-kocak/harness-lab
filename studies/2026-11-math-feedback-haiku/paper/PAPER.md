@@ -17,25 +17,25 @@
 
 ## Abstract
 
-Repair loops that show a language model its failed proof and the checker's errors are common in LLM
-theorem proving, but their gain is not always separated from that of simply trying again. In a
-pre-registered study, Claude Haiku 5.5 attempted 204 miniF2F problems in Lean 4, five times each, in
-four interleaved arms with the same first request: one call (B); up to four calls showing the
-attempt's earlier failed proofs with Lean's report (F); up to four fresh tries (R4); and a placebo
-like F with Lean's report replaced by a fixed sentence (P). F verified 93.43% of attempts and R4
-92.06%: +1.4 points (90% CI +0.20 to +2.65; sign-flip p = 0.093), which the registered rule reads as
-no difference of 3 points or more in the overall verified rate; F − P (+1.4, Holm p = 0.125) and
-P − R4 (0.0) read the same way, so nothing is attributed to Lean's report. Because R4 left only 7.9%
-of attempts unverified, that margin is wide: descriptively, F's unverified share was about 17%
-smaller than R4's (95% CI 1% to 38%; not a test). Fresh tries gave most of a four-call loop's gain
-over one call (+8.2 of F's +9.6 points; descriptive). Our 90% interval excludes an exploratory
-pilot's +5.8 points for F over R4 and the +4.1 the study was powered for. Out-of-memory events ended
-the final checks of 19 of the 4,080 attempts, 17 on one problem no arm proved; the run resumed under
-a deviation committed mid-run. Every registered reading stands, but the F − R4 result is close to
-the line: in exploratory recounts it would read "difference (positive)" if two of F's memory-ended
-checks had passed, one whose proof passes when re-checked and one killed proof that exploratory
-re-checks indicate very likely could not pass within 300 s. Without the 47% of (problem, repetition)
-pairs exposed to the events, F − R4 reads "inconclusive" at +1.6.
+Repair loops that show a model its failed proof with the checker's errors are common in LLM theorem
+proving, but their gain is not always separated from that of trying again. In a pre-registered
+study, Claude Haiku 5.5 attempted 204 miniF2F problems in Lean 4, five times each, in four
+interleaved arms with the same first request: one call (B); up to four calls showing the attempt's
+earlier failed proofs with Lean's report (F); up to four fresh tries (R4); and a placebo like F with
+Lean's report replaced by a fixed sentence (P). F verified 93.43% of attempts and R4 92.06%: +1.4
+points (90% CI +0.20 to +2.65; sign-flip p = 0.093), which the registered rule reads as no
+difference of 3 points or more in the overall verified rate; F − P (+1.4, Holm p = 0.125) and P − R4
+(0.0) read the same way, so nothing is attributed to Lean's report. As R4 left only 7.9% unverified,
+that margin is wide: descriptively, F's unverified share was 17% smaller than R4's (95% CI 1% to
+38%; not a test). Fresh tries gave most of a four-call loop's gain over one call (+8.2 of F's +9.6
+points; descriptive). Our 90% interval excludes an exploratory pilot's +5.8 points for F over R4 and
+the +4.1 the study was powered for. Out-of-memory events ended the final checks of 19 of the 4,080
+attempts, 17 on one problem no arm proved; the run resumed under a deviation committed mid-run.
+Every registered reading stands, but the F − R4 result is close to the line: in exploratory recounts
+it would read "difference (positive)" if two of F's memory-ended checks had passed, one whose proof
+passes when re-checked and one killed proof that exploratory re-checks indicate very likely could
+not pass within 300 s. Without the 47% of (problem, repetition) pairs run alongside that problem
+(exploratory), F − R4 reads "inconclusive" at +1.6, on 53% of the data.
 Code, records, transcripts and analysis will be released with the paper.
 
 ## 1. Introduction
@@ -205,8 +205,10 @@ placebo sentence. It was not lodged with a registry, so the order rests on GitHu
 push, not on a registry's timestamp; commit times are set by the committer and prove nothing on
 their own. On 2026-12-14 that record could be read without an account in two places: the
 repository's activity log (push 51783145684, 07:22:22Z) and its public event list (event
-28335764507, 07:22:23Z), which GitHub keeps for 90 days. We saved both responses
-(`provenance/`). Software Heritage archived the repository on 2026-12-14, the registration commit
+28335764507, 07:22:23Z). GitHub keeps the event list for at most 90 days (so until about
+2027-02-23) and does not say how long it keeps the activity log. We saved both responses
+(`provenance/`), but these are our own copies, not a third party's record. [Owner: add the Wayback
+Machine snapshot URLs of both requests once taken, as `provenance/README.md` asks.] Software Heritage archived the repository on 2026-12-14, the registration commit
 included (`swh:1:rev:64abcd7d920bb8f702f42db50a726fd8b899943d`); that keeps the commit for good but
 does not date it. A smoke test (3 problems × 4 arms, checking
 from transcripts that each arm sent the registered requests) and a setup check (30 problems × 4
@@ -500,8 +502,9 @@ own code, not by people. [Funding and affiliations: owner to fill in.]
 
 ## References
 
-- Anthropic (2026a). Models overview. https://platform.claude.com/docs/en/models/overview (read
-  2026-12-14; the table gives `claude-haiku-5-5` a training data cutoff of June 2026).
+- Anthropic (2026a). Models overview.
+  https://platform.claude.com/docs/en/about-claude/models/overview (read 2026-11-24, `RELATED_WORK.md`,
+  and again 2026-12-14; the table gives `claude-haiku-5-5` a training data cutoff of June 2026).
 - Anthropic (2026b). Building with extended thinking: controlling thinking display.
   https://platform.claude.com/docs/en/build-with-claude/thinking (read 2026-12-14).
 - Bertinetto, L., Henriques, J. F., Albanie, S., Paganini, M., and Varol, G. (2021). Preface. In
@@ -590,7 +593,8 @@ In brief, the note records that:
 
 Three notes on the reproduced texts, which are left as they were committed. The registration's
 Authors and Funding fields were blank when it was committed, and filling them in is, by its own
-words, not a deviation; they are answered in Section 10. The registration allowed the owner to
+words, not a deviation; they are left for the owner to fill in, at the head of this paper (authors)
+and in Section 10 (funding). The registration allowed the owner to
 lodge it on OSF before the held-out phase; that was not done (Section 4). D1 calls the three reviews
 made before the resume "independent"; like every review in this study, they were done by separate
 Claude agents, not by people (Appendix E).
@@ -806,8 +810,10 @@ the same second as a cell of that problem starts or ends counts as exposed); the
 was running; every final check that waited more than 60 s for a Lean slot was among them. Without
 the 476 (problem, repetition) pairs that had such a cell in any arm, H1 reads "inconclusive" under
 the registered rule, on 53% of the data, which is why its interval reaches past +3 points.
-Dropping only the 8 pairs with a check matched to a kernel kill (a row added after the phase, which
-D1 did not name) keeps the registered reading.
+Dropping only the 8 pairs with a check that ended within 2 s of a kernel kill (D1's time rule; a
+row added after the phase, which D1 did not name) keeps the registered reading. Seven of those pairs
+had a killed check (the table above); the eighth is F's `aime_1990_p15` repetition 3, whose check
+was not killed, and it alone moves H1 from +1.38 (p = 0.093, the first row) to +1.48 (p = 0.062).
 
 | Analysis | Problems | Estimate | 95% interval | 90% interval | Higher / lower / equal | p | Reading under the registered rule |
 |---|---|---|---|---|---|---|---|
@@ -815,7 +821,7 @@ D1 did not name) keeps the registered reading.
 | H2 without it (Holm p 0.125) | 203 | +1.38 | +0.20 to +2.76 | +0.30 to +2.56 | 11 / 4 / 188 | 0.062 | no difference of 3 points or more |
 | H3 without it (Holm p 1) | 203 | 0.00 | −1.18 to +1.28 | −0.99 to +1.08 | 7 / 9 / 187 | 1.000 | no difference of 3 points or more |
 | H1 without the 476 exposed (problem, repetition) pairs | 197 | +1.61 | −0.17 to +3.72 | +0.08 to +3.34 | 7 / 3 / 187 | 0.117 | inconclusive |
-| H1 without the 8 (problem, repetition) pairs with a kernel-matched check (added after the phase; D1 did not name it) | 203 | +1.48 | +0.20 to +3.05 | +0.39 to +2.76 | 8 / 3 / 192 | 0.062 | no difference of 3 points or more |
+| H1 without the 8 (problem, repetition) pairs with a check ending within 2 s of a kill (the 7 with a killed check and F's `aime_1990_p15` repetition 3; added after the phase; D1 did not name it) | 203 | +1.48 | +0.20 to +3.05 | +0.39 to +2.76 | 8 / 3 / 192 | 0.062 | no difference of 3 points or more |
 
 **Bounds on the mean differences** (counting every memory-ended "not verified" final check: F 6,
 R4 4, P 3, B 6):

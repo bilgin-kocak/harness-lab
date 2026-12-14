@@ -195,3 +195,30 @@ No deviation.
   compression had dropped; all are applied (1f40800, 9014ff3, 8a42f64). Two also corrected the
   wording of `RESULTS.md` and `d1_report.md` (the 82 earlier checks include 33 ended by the memory
   events). Final v2 main-text prose: 5,830 words, against v1's 7,710.
+- **2026-12-09 to 2026-12-14. Paper v2.1, after an outside reader's comments.** The owner shared an
+  outside reader's review of the v2 PDF (author unknown). Its 15 claims were checked against the
+  files by agents with a refuter each: mostly accurate, with three errors worth noting (it called
+  the registered reading "no significant difference"; it read the D1 exclusion as dropping the
+  affected records and missed that the recounts tip toward a positive difference; it assumed the
+  draft was private, but the repository is public).
+  - **Transcripts backup (2026-12-09).** `held_out/artifacts` and `smoke/artifacts` (git-ignored, the
+    only copy) packed into `math-feedback-haiku_transcripts_2026-12-09.tar.gz`, 64,702,265 bytes,
+    SHA-256 `88a87fe4015a2b6ff1c23038fccb41b53684ff44bb01f78c242c0a85e42a0beb`, with a manifest of
+    15,846 files (all verified after extraction); sent to the owner. Not uploaded anywhere.
+  - **Registration record (2026-12-14; owner: not lodged on OSF; "archive and tag").** GitHub's
+    event list and activity log for the push saved in `provenance/`. Software Heritage archived the
+    repository (save request 2759763, snapshot `swh:1:snp:d5eb2fa0be344897deb6ec9d1caa5327f1bfbcf1`),
+    holding the registration commit and `REGISTRATION.md` with its registered SHA-256. The Wayback
+    Machine was not reachable from the session, and the git access refused to push the annotated tag
+    `prereg-math-feedback-haiku` (HTTP 403); both are left to the owner (`provenance/README.md`).
+    GH Archive's files for 07:00 and 08:00 UTC on 2026-11-25 hold no event of this repository.
+  - **Paper v2.1.** Abstract (close to the line in both directions; D1 committed mid-run; within
+    arXiv's 1,920 characters), Section 4 (not lodged; the GitHub records and Software Heritage), the
+    cost of the interrupted attempts ($3.20 was the budget's worst-case count; their 8 recorded
+    calls cost $0.035), thinking (the API's default omits the text; Anthropic references added),
+    Appendix A notes, Appendix D's row for the 8 time-matched pairs, figures stacked so their labels
+    print at 7.5 pt or more. `RELEASE_README.md` drafted for the release package (not released).
+    A review in three lenses, each finding checked by a refuter, confirmed 21 findings (10 refuted);
+    all are applied. `RESULTS.md`, `d1_report.md` and `OUTLINE.md` corrected in wording only; no
+    record or registered number changed. No model call was made; nothing was published beyond the
+    pushes to this public branch.

@@ -362,22 +362,17 @@ cmp /tmp/analysis.json studies/2026-11-math-feedback-haiku/analysis.json && echo
 - **Not checked here:** the port's README links to `openai/miniF2F`, `facebookresearch/miniF2F`
   and the miniF2F paper (arXiv 2109.00110). Their licenses were not read for this README.
 
-## 9. License (owner to choose)
+## 9. License
 
-The repository's `LICENSE` file, at its root, is the MIT License (`pyproject.toml` says
-`license = "MIT"`). The only other license file in the repository covers a bundled web library
-(`src/harnesslab/web/static/htmx.LICENSE`, Zero-Clause BSD). The study directory has no license
-file of its own. Options:
-
-- **MIT for everything** (code, records, transcripts, reports): keeps the repository's current
-  terms; MIT is written for software, so it fits data loosely.
-- **MIT for the code, CC BY 4.0 for the records, transcripts and reports:** anyone may reuse the
-  data with credit.
-- **MIT for the code, CC0 1.0 for the records and transcripts:** no conditions on the data, the
-  easiest for others to build on.
-
-Whichever is chosen, the miniF2F statements inside keep their own MIT notice (section 8). Not
-checked here: whether the model provider's terms say anything about publishing model outputs.
+**Chosen by the owner on 2026-12-14: MIT for the code, CC BY 4.0 for the rest.** `LICENSE.md` in
+this directory sets it out: the `*.py` and `*.sh` files and `src/` keep the repository's MIT
+`LICENSE` (`pyproject.toml` says `license = "MIT"`); the records, the transcripts archive, the
+reports and the paper's text are under Creative Commons Attribution 4.0 International. The
+miniF2F statements inside keep their own MIT notice (section 8), and the saved API responses in
+`provenance/` are not covered. Before `LICENSE.md` was added, the repository's only license file
+for these files was its root MIT `LICENSE`; the only other license file in the repository covers a
+bundled web library (`src/harnesslab/web/static/htmx.LICENSE`, Zero-Clause BSD). Not checked
+here: whether the model provider's terms say anything about publishing model outputs.
 
 ## 10. Privacy
 
@@ -446,7 +441,8 @@ describe the files on 2026-12-14, and several files were still being edited.
 1. Approve the release, and settle the documents' final text (`release/UPLOAD_STEPS.md`, steps 0
    and 3.1, list the draft labels and placeholders to change; its build lists those left in the
    files it checks).
-2. Choose a license (section 9). Add a short license note for the data, and the miniF2F notice.
+2. Choose a license (section 9). Done on 2026-12-14: MIT for the code, CC BY 4.0 for the rest
+   (`LICENSE.md`); the Zenodo record's README carries the miniF2F notice.
 3. Re-run the privacy scan on the exact archive and the exact commit (section 10).
 4. Upload the archive to a long-term host and put its DOI or URL in section 2.1 and in
    `paper/PAPER.md` section 9 (for Zenodo: `release/UPLOAD_STEPS.md`).

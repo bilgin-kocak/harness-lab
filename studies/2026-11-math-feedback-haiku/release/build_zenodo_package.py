@@ -56,10 +56,18 @@ ANALYSIS_SHA256 = "cab6a8170487696bc2ba000bf4573fa083e5150d27b860e8941f88190c83e
 # The owner sets these two before the release commit (UPLOAD_STEPS.md, steps 0.3 and 3.1). They go
 # into the record's README.md.
 LICENSE_NOTE = (
-    "OWNER: state the license chosen for the records, transcripts and reports (RELEASE_README.md,\n"
-    "section 9). The code in the snapshot keeps the repository's MIT license (`LICENSE`)."
+    "The code (the `*.py` and `*.sh` files and `src/`) is under the MIT license (`LICENSE` at the\n"
+    "repository's root). Everything else of this study, including the records, the transcripts\n"
+    "archive, the reports and the paper's text, is under Creative Commons Attribution 4.0\n"
+    "International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), except the saved API\n"
+    "responses in `provenance/`. `LICENSE.md` in the study folder gives the details."
 )
-CITATION_NOTE = "OWNER: this record's citation with its reserved DOI, and the paper's once it exists."
+CITATION_NOTE = (
+    "Kocak, Bilgin. Feedback or just another try? Records, transcripts and code of a pre-registered\n"
+    "test of Lean's error report against fresh tries (Claude Haiku 5.5, miniF2F) [Data set]. Zenodo.\n"
+    "OWNER: the year of publication and the reserved DOI (UPLOAD_STEPS.md, step 3), and the paper's\n"
+    "citation once it exists."
+)
 
 # Texts of the commit that must not go out as they are (UPLOAD_STEPS.md, step 3).
 BLOCKER_FILES = ("RELEASE_README.md", "paper/PAPER.md", "RESULTS.md", "paper/build.py")

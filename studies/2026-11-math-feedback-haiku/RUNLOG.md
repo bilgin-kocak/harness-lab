@@ -237,3 +237,8 @@ No deviation.
   now follows the paper's abstract, including the D1 deviation and which way the recounts point;
   the sandbox rehearsal must not publish, because published sandbox records are public. No model
   call was made and nothing was sent to Zenodo.
+- **2026-12-14. License and creator (owner: "Lisans CC-BY-4.0 olsun, yazar olarak beni ekle").**
+  `LICENSE.md` added to this directory: MIT for the code (`*.py`, `*.sh`, `src/`), CC BY 4.0 for
+  the records, transcripts, reports and paper text; the miniF2F statements keep their MIT notice
+  and the saved API responses in `provenance/` are not covered. The Zenodo template's creator is
+  "Kocak, Bilgin" and its license `cc-by-4.0`; the ORCID iD and affiliation are still to come.

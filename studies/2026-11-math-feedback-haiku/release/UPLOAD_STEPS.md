@@ -11,13 +11,16 @@ step that sends something to Zenodo is the owner's.
    `zenodo_metadata.template.json`) states the result in the words of the paper's abstract. It
    must change if the abstract does.
 2. **Creators.** Name, affiliation and ORCID iD for each author, in citation order. Put them in
-   the template, not only in the web form, so the record's text is in git.
-3. **License** for the records, transcripts and reports (`RELEASE_README.md`, section 9). Put
-   its id in the template's `license`, and the license text in `LICENSE_NOTE` at the top of
-   `build_zenodo_package.py`, which writes it into the record's `README.md`. The web form
-   accepts more than one license, and Zenodo's help gives this very case (software under MIT,
-   documentation under CC-BY): declare the data license and MIT for the code. The API's
-   `license` field takes one id, so add the second license in the web form before publishing.
+   the template, not only in the web form, so the record's text is in git. Set on 2026-12-14:
+   Kocak, Bilgin, the only creator; the ORCID iD and affiliation are still to be added.
+3. **License.** Chosen on 2026-12-14: MIT for the code, CC BY 4.0 for the records,
+   transcripts, reports and the paper's text (`LICENSE.md` in the study folder;
+   `RELEASE_README.md`, section 9). The template's `license` is `cc-by-4.0` and `LICENSE_NOTE` in
+   `build_zenodo_package.py` writes the same into the record's `README.md`. The web form accepts
+   more than one license, and Zenodo's help gives this very case (software under MIT,
+   documentation under CC-BY): declare both, *Creative Commons Attribution 4.0 International* and
+   *MIT License*. The API's `license` field takes one id, so add MIT in the web form before
+   publishing.
 4. **Citation:** decide the citation text for the record's `README.md`. Its DOI exists only
    after step 2, so it goes into `CITATION_NOTE` in step 3.1.
 5. **Relabel the drafts** once their text is approved, because the snapshot carries them:
@@ -83,8 +86,8 @@ tokens, test DOIs that do not resolve. Do steps 2 and 4 there with the rehearsal
    (opening list), "a draft for the owner" (the `RESULTS.md` row of 2.5), "(the draft)" (2.6),
    "Nothing has been uploaded" (2.1), and the heading "Documents under revision" (section 11). In
    `provenance/README.md`: replace the "Not yet done" paragraph with the two Wayback snapshot URLs.
-4. Set `CITATION_NOTE` in `build_zenodo_package.py` to the record's citation with the reserved
-   DOI (and the paper's, once it exists), and `LICENSE_NOTE` if not done in step 0, so that the
+4. In `CITATION_NOTE` in `build_zenodo_package.py`, replace the `OWNER:` line with the year of
+   publication and the reserved DOI (and add the paper's citation, once it exists), so that the
    release commit holds the record's text.
 5. Commit and push. This commit is the release commit. Push the registration tag if it is still
    only local (`provenance/README.md`).

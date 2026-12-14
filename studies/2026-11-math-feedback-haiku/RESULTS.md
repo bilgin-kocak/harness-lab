@@ -327,7 +327,7 @@ records where D1's expectations were wrong.
   interrupted cells. The per-attempt cost limit differs by arm only because it follows each arm's
   call cap (B $0.20, others $0.80); it never bound.
 - **Registration review.** The readings and the attribution follow 6.2-6.3 exactly. The review
-  found the problems corrected in this draft: D1's wrong expectation, the description of the
+  found the problems corrected in this report: D1's wrong expectation, the description of the
   `aime_1990_p15` check, the drift and post-first-call wording, and missing items now in
   `d1_report.md`.
 - **Lean re-checks of recorded proofs** (`recheck.py`; the registered verifier, no model call):
@@ -408,5 +408,5 @@ records where D1's expectations were wrong.
 - Funding: none.
 - Competing interests: the author is building Annealab, a commercial service for tuning the
   configuration of AI agents, on Harness Lab, the open-source software used in this study.
-- If the results are released, all code, records, transcripts of prompts and outputs, and the
-  analysis are released with them, whatever they show.
+- As registered, all code, records, transcripts of prompts and outputs, and the analysis are
+  released with the results, whatever they show (`RELEASE_README.md`).

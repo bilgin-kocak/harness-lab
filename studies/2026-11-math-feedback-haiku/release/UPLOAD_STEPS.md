@@ -1,6 +1,6 @@
 # Putting the study on Zenodo: steps for the owner
 
-Nothing here has been uploaded. `build_zenodo_package.py` only builds files on this machine. A
+The scripts in this folder only build and check files on this machine; they upload nothing. A
 published Zenodo record is public at once, gets a registered DOI and makes the transcripts public
 for the first time; treat publishing as permanent (step 5 says what can still be undone). So every
 step that sends something to Zenodo is the owner's.
@@ -31,23 +31,36 @@ step that sends something to Zenodo is the owner's.
    `CITATION_NOTE`) and `[Owner: publication year]` (`CITATION_NOTE`); `set_doi.py` fills both.
 6. **Timing.** Publish the record before, or together with, the paper, so that the paper can
    cite its DOI. A reserved DOI (step 2) lets the paper cite it before publication.
+7. **The draft package.** Steps 1 and 2 upload a package built from the current commit without
+   `--release`; step 3 replaces it with the release build. From the repository root, into a new
+   empty folder outside the repository (same environment as in step 3.6):
+
+```bash
+uv run python studies/2026-11-math-feedback-haiku/release/build_zenodo_package.py --version draft --transcripts <path to math-feedback-haiku_transcripts_2026-12-09.tar.gz> --out <new empty folder outside the repository> --verify
+```
+
+   Its `CHECKS.txt` lists the DOI and year placeholders as release blockers; that is expected until
+   step 3. Every other check in step 3.7 should already hold.
 
 The build lists as "release blockers" in `CHECKS.txt` the placeholders and draft labels it finds
 in `RELEASE_README.md`, `paper/PAPER.md`, `RESULTS.md`, `paper/build.py`, `LICENSE_NOTE`,
 `CITATION_NOTE` and the metadata template. With `--release` it checks them before anything else
 and writes nothing while one is left. It does not check other files: `REGISTRATION.md` (frozen by
-its hash), `RUNLOG.md`, `paper/OUTLINE.md` and `paper/drafts/PAPER_v1.md` keep their labels as
-records of their time, unless the owner decides otherwise.
+its hash), `RUNLOG.md`, `paper/OUTLINE.md`, `paper/drafts/PAPER_v1.md` and the pilot's
+`studies/2026-11-math-pilot/REPORT.md` keep their labels as records of their time. The pilot
+report's "not for quoting" label predates the owner's approval of the paper, which quotes its
+estimates as exploratory.
 
 ## 1. Rehearse on the Zenodo sandbox (optional, recommended)
 
 https://sandbox.zenodo.org is a separate copy of Zenodo for tests: its own account, its own
-tokens, test DOIs that do not resolve. Do steps 2 and 4 there with the rehearsal package as built
+tokens, test DOIs that do not resolve. Do steps 2 and 4 there with the draft package (step 0.7)
 (in step 4, delete the four files and upload the same ones again), and check the draft in
 **Preview** (title, creators, description, files, related works). Then delete the sandbox draft.
 
 - **Do not press Publish on the sandbox.** Published sandbox records are public: anyone can list
-  them and download their files, and the transcripts are not public anywhere yet. To rehearse
+  them and download their files, and until the real record is published the transcripts are not
+  public. To rehearse
   publishing, use a sandbox draft without the transcripts archive.
 - **Skip step 3 on the sandbox:** never commit or push a DOI from the sandbox, and do not copy any
   DOI it shows (the API's `prereserve_doi` prints a real-looking `10.5281` prefix even on the
@@ -56,7 +69,7 @@ tokens, test DOIs that do not resolve. Do steps 2 and 4 there with the rehearsal
 ## 2. Create a draft and reserve the DOI (web interface)
 
 1. On https://zenodo.org, log in, then choose **New upload**.
-2. **Files:** upload the four upload files of the package: `harness-lab-<commit>.tar.gz`,
+2. **Files:** upload the four upload files of the draft package (step 0.7): `harness-lab-<commit>.tar.gz`,
    `math-feedback-haiku_transcripts_2026-12-09.tar.gz`, `README.md` and `SHA256SUMS`. Do not
    upload `zenodo_metadata.json`, `UPLOAD_STEPS.md` or `CHECKS.txt`.
 3. **Digital Object Identifier:** answer that you do not have one yet, then **Get a DOI now!**
@@ -77,9 +90,11 @@ tokens, test DOIs that do not resolve. Do steps 2 and 4 there with the rehearsal
 
 ## 3. Put the DOI into the repository, then rebuild the package
 
-1. From the repository root, write the reserved DOI into the files (it refuses a sandbox DOI and
-   anything that is not `10.5281/zenodo.<number>`; `--year` is the year you will publish, by
-   default the current one; try `--dry-run` first if you like):
+1. From the repository root, write the reserved DOI into the files. It refuses the sandbox's
+   `10.5072` test prefix and anything that is not `10.5281/zenodo.<number>`, but it cannot tell a
+   sandbox DOI printed with `10.5281` from a real one: copy the DOI only from the draft on
+   zenodo.org. `--year` is the year you will publish, by default the current one; try `--dry-run`
+   first if you like:
 
 ```bash
 python studies/2026-11-math-feedback-haiku/release/set_doi.py 10.5281/zenodo.<number>
@@ -89,7 +104,9 @@ python studies/2026-11-math-feedback-haiku/release/set_doi.py 10.5281/zenodo.<nu
    `RELEASE_README.md` (the opening paragraph and section 2.1) and `CITATION_NOTE`, with the year.
 3. Rebuild the paper's PDF, so that the copy for arXiv carries the DOI:
    `python studies/2026-11-math-feedback-haiku/paper/build.py` (writes `paper/build/PAPER_full.pdf`,
-   which git ignores).
+   which git ignores). Then run
+   `python studies/2026-11-math-feedback-haiku/release/arxiv_metadata.py`: it must end with
+   "All checks passed." (`ARXIV_SUBMISSION.md`).
 4. (Optional, before about 2027-02-23.) If you took the Wayback Machine snapshots of the two
    GitHub API requests, put their URLs in `provenance/README.md` in place of the "Not yet done"
    paragraph, and push the registration tag if it is still only local.
@@ -121,7 +138,7 @@ uv run python studies/2026-11-math-feedback-haiku/release/build_zenodo_package.p
 
 Keep the draft itself: it holds the reserved DOI. In it:
 
-1. delete the four rehearsal files, and upload the four rebuilt ones;
+1. delete the four files of the draft package, and upload the four rebuilt ones;
 2. copy again, from the rebuilt `zenodo_metadata.json`, every field that names the commit or the
    archive: the description (it names `harness-lab-<commit>.tar.gz` and the full commit hash), the
    version, and the GitHub link in Related works;
@@ -148,8 +165,9 @@ metadata (description, related works) can be edited at any time without a new ve
 2. Download the files from the record and run `sha256sum -c SHA256SUMS` on them.
 3. Submit the paper to arXiv: `ARXIV_SUBMISSION.md` in this folder.
 4. When the paper has an arXiv id, edit the record's metadata: add a related work with relation
-   *Is supplement to*, type *Preprint*, and the arXiv id, and update the notes. This changes the
-   metadata only, not the files, and keeps the DOI.
+   *Is supplement to*, type *Preprint*, and the arXiv id; if the record has the template's notes
+   (the API path sets them), update them too. This changes the metadata only, not the files, and
+   keeps the DOI.
 
 ## Alternative: the deposit API instead of the web interface
 
@@ -182,9 +200,9 @@ curl -sS -H "Authorization: Bearer $ZENODO_TOKEN" -H "Content-Type: application/
 python3 -c "import json; d=json.load(open('deposition.json')); print(d['id'], d['links']['bucket'], d['metadata']['prereserve_doi'])"
 ```
 
-Send the metadata (`ID` is the first value printed above). `zenodo_metadata.json` has no
-`_comment` key and no owner text: use the one built with `--release` (step 3), whose
-`CHECKS.txt` says "release blockers: 0". Add `"publication_date": "YYYY-MM-DD"` (the
+Send the metadata (`ID` is the first value printed above). In step 2, use the draft package's
+`zenodo_metadata.json` (the template has no owner text and the file no `_comment` key); in step 4,
+send the one built with `--release` (step 3), whose `CHECKS.txt` says "release blockers: 0". Add `"publication_date": "YYYY-MM-DD"` (the
 day you will publish) to its `metadata`, or set it in the form before publishing.
 
 ```bash
@@ -197,7 +215,7 @@ Upload each of the four upload files to the bucket printed above (`BUCKET`):
 for f in harness-lab-*.tar.gz math-feedback-haiku_transcripts_2026-12-09.tar.gz README.md SHA256SUMS; do curl -sS -H "Authorization: Bearer $ZENODO_TOKEN" --upload-file "$f" "BUCKET/$f"; echo; done
 ```
 
-For step 4, list the draft's files, delete the rehearsal archive (a file with a new name does
+For step 4, list the draft's files, delete the draft package's snapshot archive (a file with a new name does
 not replace it; `README.md` and `SHA256SUMS` are overwritten by the upload above), send the
 rebuilt `zenodo_metadata.json` again with the same PUT, and upload from the rebuilt folder:
 

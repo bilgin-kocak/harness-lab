@@ -71,6 +71,8 @@ def main() -> int:
         problems.append("the paper has no Zenodo DOI yet (run release/set_doi.py first)")
 
     pages = "?"
+    if PDF.is_file():
+        print(f"PDF: {PDF.stat().st_size:,} bytes")
     if not PDF.is_file():
         problems.append(f"no PDF at {PDF.relative_to(STUDY)}: run paper/build.py")
     else:
@@ -87,7 +89,7 @@ def main() -> int:
             type3 = [r.split()[0] for r in rows if "Type 3" in r]
             not_embedded = [r.split()[0] for r in rows if len(r.split()) >= 7 and r.split()[-5] != "yes"]
             if type3:
-                problems.append(f"the PDF uses Type 3 (bitmap) fonts: {type3}")
+                problems.append(f"the PDF uses Type 3 fonts (arXiv asks for outline fonts): {type3}")
             if not_embedded:
                 problems.append(f"fonts not embedded in the PDF: {not_embedded}")
             print(f"PDF fonts: {len(rows)}; Type 3: {len(type3)}; not embedded: {len(not_embedded)}")
@@ -98,7 +100,7 @@ def main() -> int:
             problems.append("the PDF contains JavaScript")
         if doi and shutil.which("pdftotext"):
             text = subprocess.run(["pdftotext", str(PDF), "-"], capture_output=True, text=True).stdout
-            if doi not in text.replace("\n", ""):
+            if not re.search(re.escape(doi) + r"(?![0-9])", text.replace("\n", "")):
                 problems.append("the PDF does not show the DOI: rebuild it with paper/build.py")
 
     comments = (f"{pages} pages, {figures} figures. Pre-registered study; records, transcripts and "

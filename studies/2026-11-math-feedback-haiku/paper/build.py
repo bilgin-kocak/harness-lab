@@ -1,4 +1,4 @@
-"""Assemble the full paper draft: PAPER.md with Appendix A's documents inlined verbatim.
+"""Assemble the full paper: PAPER.md with Appendix A's documents inlined verbatim.
 
 Appendix A reproduces the registration exactly as registered (`REGISTRATION.md` at commit
 64abcd7, read from git, its SHA-256 checked against the registered value) and the deviation
@@ -102,6 +102,7 @@ code{font-size:90%}
   p{margin:.45em 0;orphans:3;widows:3}
   table{font-size:8.3pt;margin:.6em 0;break-inside:auto}
   tr,img,figure{break-inside:avoid}
+  p:has(> img){break-after:avoid-page}
   th,td{padding:2px 4px;border-bottom:.5px solid #bbb}
   code{font-family:'DejaVu Sans Mono',monospace;font-size:8.6pt}
   table code{font-size:7.4pt}

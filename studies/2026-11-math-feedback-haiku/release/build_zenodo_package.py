@@ -24,7 +24,8 @@ It writes into --out:
 the files named in ``BLOCKER_FILES`` and in the record's own text (``LICENSE_NOTE``,
 ``CITATION_NOTE`` and the metadata template). With --release the script checks them first and
 writes nothing if there are any. Other files (``REGISTRATION.md``, which is frozen, ``RUNLOG.md``,
-``paper/OUTLINE.md``, ``paper/drafts/``) are not checked; they keep their labels as records.
+``paper/OUTLINE.md``, ``paper/drafts/``, the pilot's ``REPORT.md``) are not checked; they keep their
+labels as records.
 
 With --verify it also extracts both archives into a temporary folder, scans them for key-like
 strings, emails and session links, checks the transcripts' ``MANIFEST.sha256``, checks that the

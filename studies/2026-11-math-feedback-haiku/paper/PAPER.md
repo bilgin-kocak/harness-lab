@@ -196,9 +196,10 @@ their own. On 2026-12-14 that record could be read without an account in two pla
 repository's activity log (push 51783145684, 07:22:22Z) and its public event list (event
 28335764507, 07:22:23Z). GitHub keeps the event list for at most 90 days (so until about
 2027-02-23) and does not say how long it keeps the activity log. We saved both responses
-(`provenance/`), but these are our own copies, not a third party's record: the Wayback Machine could not be reached from
-our environment on 2026-12-14, so no third-party copy was made. Software Heritage archived the repository on 2026-12-14, the registration commit
-included (`swh:1:rev:64abcd7d920bb8f702f42db50a726fd8b899943d`); that keeps the commit for good but
+(`provenance/`), but these are our own copies, not a third party's record: the Wayback Machine
+could not be reached from our environment on 2026-12-14, so we made no third-party copy of the two
+responses then (`provenance/README.md` lists any taken later). Software Heritage archived the
+repository on 2026-12-14, the registration commit included (`swh:1:rev:64abcd7d920bb8f702f42db50a726fd8b899943d`); that keeps the commit for good but
 does not date it. A smoke test (3 problems × 4 arms, checking
 from transcripts that each arm sent the registered requests) and a setup check (30 problems × 4
 arms) ran first on the earlier study's development problems, from miniF2F's validation split;
@@ -483,13 +484,18 @@ have been billed); the harness's budget, which counted
 the 4 interrupted attempts at their worst-case limit of $0.80 each, reached $20.54 against a cap of
 $35.
 
-Every number in this paper comes from `analysis.json` (the registered output), `RESULTS.md`,
-`d1_report.md` and `d1_report.json`, the re-check files named in the text, the pilot's report and the
-earlier report (Harness Lab, 2026). Everything not produced by `analyze.py` run unchanged is marked
-*exploratory (not registered)*; none of it changes a registered reading. Every citation was checked
-against its source by two agents (`paper/REFERENCES_CHECK.md`); two were not read in full: Holm
-(1979), checked against catalog records only, and Efron and Tibshirani (1993), against publisher and
-library records and its table of contents.
+The study's numbers come from `analysis.json` (the registered output), `RESULTS.md`, `d1_report.md`
+and `d1_report.json`, the re-check files named in the text, the records (Figure 2 and the per-call
+counts of Section 5.3, computed by `paper/make_figures.py`), `RELEASE_README.md` (the transcripts
+and the archive), `provenance/` and `RUNLOG.md` (the registration's push and the run's times), the
+pilot's report (`studies/2026-11-math-pilot/REPORT.md` in the released snapshot) and the earlier
+report (Harness Lab, 2026); numbers about other work come from the works cited. Everything not
+produced by `analyze.py` run unchanged is marked *exploratory (not registered)*; none of it changes
+a registered reading. Every other citation was checked against its source by two agents
+(`paper/REFERENCES_CHECK.md`); the exceptions are Anthropic (2026a, 2026b), read by us on the dates
+given, and our own earlier report (Harness Lab, 2026). Two of the checked sources could not be
+opened: Holm (1979), checked against catalog records only, and Efron and Tibshirani (1993), against
+publisher and library records and its table of contents.
 
 ## 10. Disclosures
 

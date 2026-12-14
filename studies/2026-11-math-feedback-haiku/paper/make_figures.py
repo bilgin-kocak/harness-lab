@@ -25,7 +25,7 @@ STUDY = HERE.parent
 OUT = HERE / "figures"
 
 # Liberation Sans first: it is TrueType, which Chromium embeds as outlines (the OpenType CFF Inter
-# printed as Type 3 bitmap fonts, which arXiv may reject); Arial has the same metrics.
+# printed as Type 3 fonts, which arXiv may reject); Arial has the same metrics.
 FONT = "'Liberation Sans', Arial, Helvetica, 'DejaVu Sans', sans-serif"
 TEXT = "#191919"
 TEXT2 = "#666666"

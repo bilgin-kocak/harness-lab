@@ -40,7 +40,7 @@ python studies/2026-11-math-feedback-haiku/release/arxiv_metadata.py
 |---|---|
 | License | **CC BY 4.0** (Creative Commons Attribution). It matches `LICENSE.md`. arXiv: "The license chosen is irrevocable and cannot be changed" for that version. |
 | Primary category | **cs.LG** (Machine Learning): "Papers on all aspects of machine learning research ... including also robustness, explanation, fairness, and methodology." The paper is an evaluation, by a registered method, of a learned model's repair loop. |
-| Cross-lists | **cs.AI** (Artificial Intelligence) and **cs.LO** (Logic in Computer Science, which "covers ... program verification"; the proofs are checked by Lean). arXiv's moderators may move a paper to another category. |
+| Cross-lists | **cs.AI** (Artificial Intelligence) and **cs.LO** (Logic in Computer Science, which "Covers all aspects of logic in computer science"; the proofs are machine-checked in the Lean proof assistant). arXiv's moderators may move a paper to another category. |
 | Upload | One file: `paper/build/PAPER_full.pdf` (the paper with Appendix A). It is made from Markdown with pandoc and printed by Chromium, not from TeX. arXiv's PDF page says that "a PDF file created from a TeX/LaTeX file will typically be rejected" and asks for one PDF with all fonts embedded as outline (not Type 3) fonts and no JavaScript, which `arxiv_metadata.py` checks. Its text is real text, not images (`pdftotext` reads it). |
 | Title | As printed by `arxiv_metadata.py` (the paper's title, ASCII). |
 | Authors | `Bilgin Kocak`. arXiv: "Generative AI language tools should not be listed as an author." |
@@ -66,7 +66,8 @@ feedback on the submission".
 ## Not checked here
 
 arXiv's size limits (`help/sizes.html`) and its format requirements page
-(`help/policies/format_requirements.html`) were not read; the PDF is 0.45 MB. Whether moderators
+(`help/policies/format_requirements.html`) were not read; the PDF is about 0.32 MB on 2026-12-14
+(`arxiv_metadata.py` prints its size). Whether moderators
 accept a browser-printed PDF is for them to decide: the PDF page says only that PDFs made from TeX
 are typically rejected.
 

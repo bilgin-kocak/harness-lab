@@ -276,3 +276,20 @@ No deviation.
   figures printed as Type 3 fonts (the OpenType CFF Inter, and the stroked label halo); they now
   use Liberation Sans and a background box behind each value label. `make_figures.py` printed the
   same numbers before and after. The PDF has 29 pages and 10 fonts, all embedded TrueType.
+- **2026-12-14. Review of `3ff486c` and an end-to-end test.** Four reviewers, each with a refuter:
+  28 findings, 26 confirmed or partly and 2 refuted (several repeat one another). Applied: the
+  paper's sources sentence no longer says "every number" comes from the listed files (it now also
+  names the records, `RELEASE_README.md`, `provenance/`, `RUNLOG.md` and the pilot report's path);
+  the citation-check sentence names the three references not in `paper/REFERENCES_CHECK.md`
+  (Anthropic 2026a and 2026b, our earlier report); the Wayback sentence says no third-party copy
+  was made *then* and points to `provenance/README.md`; `set_doi.py` compares whole DOIs (a DOI
+  that was a prefix of a wrongly written one passed as present) and fills a year left alone;
+  the upload steps gain step 0.7 (build the draft package without `--release`, which steps 1 and
+  2 need) and say which metadata file the API path sends in steps 2 and 4; Figure 1's caption is
+  kept on its figure's page; "bitmap" is dropped (Chromium's Type 3 glyphs were vector outlines);
+  the PDF size is about 0.32 MB, not 0.45. Correction to the entry above: `set_doi.py` refuses
+  the sandbox's `10.5072` prefix and malformed DOIs; it cannot tell a sandbox DOI printed with
+  `10.5281` from a real one. End-to-end test in a throwaway detached worktree (never pushed,
+  removed): `set_doi.py` with the fake DOI `10.5281/zenodo.0000000`, then
+  `build_zenodo_package.py --verify --release` gave "release blockers: 0" and every check passed,
+  and `arxiv_metadata.py` printed "All checks passed." after the PDF rebuild.

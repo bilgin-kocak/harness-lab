@@ -174,8 +174,17 @@ labels for release the same day, so their sizes are not given. At commit `0a37ae
 - `paper/build/`: generated HTML and PDF, ignored by git; rebuilt by `paper/build.py`.
 - `__pycache__/` and `.lock`: local files, ignored by git.
 - `dev/artifacts/`: 151 empty folders and no files (section 5). Git does not track empty folders.
+
+### 2.9 Provenance, license and release files (in git)
+
 - `provenance/`: saved GitHub API responses that record the registration's push, and Software
-  Heritage records of the repository's archiving (`provenance/README.md`). Added on 2026-12-14; see section 10 for what it names.
+  Heritage records of the repository's archiving (`provenance/README.md`). Added on 2026-12-14;
+  see section 10 for what it names.
+- `LICENSE.md`: the license of this directory's files (section 9).
+- `release/`: `build_zenodo_package.py` (builds and checks the Zenodo record's files),
+  `zenodo_metadata.template.json`, `set_doi.py` (writes the reserved DOI into the files),
+  `UPLOAD_STEPS.md`, `arxiv_metadata.py` (prints and checks the arXiv metadata and the PDF) and
+  `ARXIV_SUBMISSION.md`.
 
 ## 3. How the records map to arms
 
@@ -408,9 +417,11 @@ the tracked files (`snapshot_heldout.sh` line 31, the trailer it writes) and 1 i
   keep findings out of the transcripts archive and out of later commits, not out of this history.
 - **`provenance/`** saves GitHub API responses that name the repository's owner account.
 
-**The scan is re-run on the exact archive and the exact release commit** by
-`release/build_zenodo_package.py --verify` (its `CHECKS.txt`, `release/UPLOAD_STEPS.md` step 3).
-The counts above describe the files on 2026-12-14, while several files were still being edited.
+**A scan for key-like strings (the token formats above), email domains and session links is
+re-run on the exact archive and the exact release commit** by
+`release/build_zenodo_package.py --verify` (its `CHECKS.txt`, `release/UPLOAD_STEPS.md` step 3);
+local paths and request ids, which remain on purpose, are not re-counted. The counts above describe
+the files on 2026-12-14, while several files were still being edited.
 
 ## 11. Known issues
 
@@ -446,8 +457,8 @@ The counts above describe the files on 2026-12-14, while several files were stil
    file that needs it at once.
 2. **License: done on 2026-12-14** (section 9): MIT for the code, CC BY 4.0 for the rest
    (`LICENSE.md`); the Zenodo record's README carries the miniF2F notice.
-3. **Privacy scan** on the exact archive and the exact release commit: run by
-   `release/build_zenodo_package.py --verify` (section 10).
+3. **Privacy scan** on the exact archive and the exact release commit: key-like strings, email
+   domains and session links, by `release/build_zenodo_package.py --verify` (section 10).
 4. **Zenodo (the owner's account):** reserve the DOI, run `release/set_doi.py`, commit and push
    (the release commit), build with `--verify --release`, upload and publish
    (`release/UPLOAD_STEPS.md`, steps 2 to 6). The record names the release commit: the snapshot's
@@ -455,7 +466,8 @@ The counts above describe the files on 2026-12-14, while several files were stil
 5. **arXiv (the owner's account), after the Zenodo record:** `release/ARXIV_SUBMISSION.md`.
 6. Before about 2027-02-23, when GitHub's event list drops the registration's push: take the
    Wayback Machine snapshots and push the tag `prereg-math-feedback-haiku`
-   (`provenance/README.md`). Optional for the paper, which says no third-party copy was made.
+   (`provenance/README.md`). Optional: the paper says none was made on 2026-12-14 and points to
+   `provenance/README.md` for any taken later.
 7. Keep the release commit reachable from `main` with a merge commit (no squash, no rebase), or at
    least with a tag, so that the commits named in the paper stay in the history.
 

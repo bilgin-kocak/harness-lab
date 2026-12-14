@@ -72,13 +72,19 @@ def main() -> int:
             total[token] += text.count(token)
         texts[rel] = text
 
-    if total[DOI_TOKEN] == 0:
-        already = [rel for rel, t in texts.items() if doi in t]
-        if already:
-            print(f"nothing to do: no placeholder left, and {doi} is already in {', '.join(already)}")
+    # Whole DOIs, not substrings: 10.5281/zenodo.123 must not match 10.5281/zenodo.1234.
+    found = {rel: set(DOI_RE.findall(t)) for rel, t in texts.items()}
+    other = {rel: sorted(d - {doi}) for rel, d in found.items() if d - {doi}}
+    if other:
+        sys.exit(f"refused: the files already hold a different DOI {other}; nothing was written. "
+                 "Check them with git diff and restore the placeholders first.")
+    if total[DOI_TOKEN] == 0 and total[YEAR_TOKEN] == 0:
+        missing = [rel for rel, d in found.items() if doi not in d]
+        if not missing:
+            print(f"nothing to do: no placeholder left, and {doi} is already in every file")
             return 0
-        sys.exit("refused: no DOI placeholder found; was a different DOI written already? "
-                 "Check the files with git diff before going on.")
+        sys.exit(f"refused: no placeholder left, but {doi} is missing from {missing}. "
+                 "Check the files with git diff.")
 
     for rel, text in texts.items():
         new = text.replace(DOI_TOKEN, doi).replace(YEAR_TOKEN, str(args.year))

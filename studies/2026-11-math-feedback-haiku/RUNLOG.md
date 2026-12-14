@@ -313,3 +313,8 @@ No deviation.
   test tokens); emails only `anthropic.com`, `example.invalid`, `example.com`; session links only in
   the two files `RELEASE_README.md` names. The four upload files and the description were sent to
   the owner for the Zenodo draft (DOI 10.5281/zenodo.25195432). Nothing was uploaded from here.
+- **2026-12-14. Zenodo draft checked against the package.** The owner uploaded the four files to the
+  draft; the MD5 sums Zenodo shows match the built files (snapshot `5dfcc413…`, transcripts
+  `0530fb57…`, README `49e04556…`, SHA256SUMS `c81b5263…`). The form had filled the creator from
+  ORCID as "Koçak, Bilgin" with an affiliation; the owner chose "Kocak" (as in the paper and files)
+  and no affiliation, so the creator is edited in the form and nothing is rebuilt.

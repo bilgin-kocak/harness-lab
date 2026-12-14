@@ -5,7 +5,8 @@ Usage (from anywhere inside the repository):
 
     python3 studies/2026-11-math-feedback-haiku/release/build_zenodo_package.py \
         --transcripts PATH/math-feedback-haiku_transcripts_2026-12-09.tar.gz \
-        --out NEW_EMPTY_FOLDER [--commit COMMIT] [--version VERSION] [--verify]
+        --out NEW_EMPTY_FOLDER_OUTSIDE_THE_REPOSITORY \
+        [--commit COMMIT] [--version VERSION] [--verify] [--release]
 
 It writes into --out:
 
@@ -13,21 +14,25 @@ It writes into --out:
   HEAD), under the prefix ``harness-lab-<short commit>/``. Only committed files; no git history.
 - the transcripts archive, copied after its SHA-256 is checked against the value recorded in
   ``RELEASE_README.md`` (git ignores the transcripts, so they are not in the snapshot);
-- ``README.md`` for the record: the files, their sizes and SHA-256, how to verify them and how to
-  recompute the registered analysis;
+- ``README.md`` for the record: the files, their sizes and SHA-256, how to verify them, how to
+  recompute the registered analysis, and the miniF2F license notice;
 - ``SHA256SUMS`` for the files to upload;
-- outside the upload set: ``zenodo_metadata.json`` (filled from ``zenodo_metadata.template.json``)
-  and ``UPLOAD_STEPS.md``.
+- outside the upload set: ``zenodo_metadata.json`` (filled from ``zenodo_metadata.template.json``,
+  ready for the deposit API), ``UPLOAD_STEPS.md`` and ``CHECKS.txt``.
 
-With --verify it also extracts both archives into a temporary folder, checks the transcripts'
-``MANIFEST.sha256``, runs the registered analysis from the extracted snapshot alone and compares
-its output with the snapshot's ``analysis.json`` byte for byte, scans the snapshot and the
-transcripts for key-like strings, and writes ``CHECKS.txt`` (not for upload).
+``CHECKS.txt`` lists the release blockers: owner placeholders and draft labels still in the
+commit's texts or in the record's text. With --release the script stops if there are any.
+
+With --verify it also extracts both archives into a temporary folder, scans them for key-like
+strings, emails and session links, checks the transcripts' ``MANIFEST.sha256``, checks that the
+snapshot's ``analysis.json`` is the registered output, and runs the registered analysis from the
+extracted snapshot alone and compares its output with that file byte for byte.
 """
 
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import re
@@ -39,12 +44,28 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STUDY = HERE.parent
 STUDY_REL = "studies/2026-11-math-feedback-haiku"
 TRANSCRIPTS_NAME = "math-feedback-haiku_transcripts_2026-12-09.tar.gz"
 TRANSCRIPTS_SHA256 = "88a87fe4015a2b6ff1c23038fccb41b53684ff44bb01f78c242c0a85e42a0beb"
 REGISTRATION_SHA256 = "6a9a3ed682b77ad4861ec2c453e2ff044c022b6de6802508d157a058cbd754b0"
-UPLOAD_FILES_ORDER = ("README.md", "SHA256SUMS")  # plus the two archives, listed first
+ANALYSIS_SHA256 = "cab6a8170487696bc2ba000bf4573fa083e5150d27b860e8941f88190c83e0af"
+
+# The owner sets these two before the release build (UPLOAD_STEPS.md, step 0). They go into the
+# record's README.md.
+LICENSE_NOTE = (
+    "OWNER: state the license chosen for the records, transcripts and reports (RELEASE_README.md,\n"
+    "section 9). The code in the snapshot keeps the repository's MIT license (`LICENSE`)."
+)
+CITATION_NOTE = "OWNER: the paper's citation, once it exists, and this record's DOI."
+
+# Texts of the commit that must not go out as they are (UPLOAD_STEPS.md, step 3).
+BLOCKER_FILES = ("RELEASE_README.md", "paper/PAPER.md", "RESULTS.md", "paper/build.py")
+BLOCKER_PATTERNS = {
+    "owner placeholder": re.compile(r"\[owner:|owner to fill in", re.I),
+    "not for circulation": re.compile(r"not\s+for\s+circulation", re.I),
+    "draft status line": re.compile(r"status:\s*(?:\*\*)?\s*draft|^\*\*Draft\.", re.I | re.M),
+    "transcripts said to be unpublished": re.compile(r"not\s+(?:uploaded|public)\s+anywhere", re.I),
+}
 
 KEY_PATTERNS = {
     "sk-ant-": re.compile(rb"sk-ant-[A-Za-z0-9_-]{8,}"),
@@ -70,11 +91,23 @@ def git(*args: str, cwd: Path) -> str:
     return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
 
 
+def git_show(top: Path, commit: str, rel: str) -> bytes:
+    return subprocess.run(["git", "show", f"{commit}:{rel}"], cwd=top, check=True, capture_output=True).stdout
+
+
 def human(n: int) -> str:
     return f"{n:,} bytes ({n / 1e6:.1f} MB)"
 
 
-def readme_text(commit: str, short: str, version: str, files: list[tuple[str, int, str]]) -> str:
+def minif2f_notice(release_readme: str) -> str:
+    """The MIT notice of miniF2F-lean4, from RELEASE_README.md appendix A of the same commit."""
+    m = re.search(r"^## Appendix A\..*?^```text\n(.*?)^```", release_readme, re.S | re.M)
+    if not m or "MIT License" not in m.group(1):
+        raise SystemExit("RELEASE_README.md at this commit has no appendix A with the miniF2F MIT notice")
+    return m.group(1).rstrip("\n")
+
+
+def readme_text(commit: str, short: str, version: str, files: list[tuple[str, int, str]], notice: str) -> str:
     repo_dir = f"harness-lab-{short}"
     rows = "\n".join(f"| `{name}` | {size:,} | `{digest}` |" for name, size, digest in files)
     return f"""# Feedback or just another try? Data and code of a pre-registered study
@@ -91,15 +124,19 @@ https://github.com/bilgin-kocak/harness-lab.
 
 - **`{repo_dir}.tar.gz`**: the repository at commit `{short}` (committed files only, no git
   history). The study is `{repo_dir}/{STUDY_REL}/`: the registration (`REGISTRATION.md`), the
-  deviation (`DEVIATIONS.md`), one record per attempt for every phase (`*/attempts.jsonl.gz`), the
-  registered analysis (`analyze.py`) and its output (`analysis.json`), the reports, the paper's
-  sources (`paper/`), the evidence of when the registration was pushed (`provenance/`) and a
-  detailed guide to all of it (`RELEASE_README.md`). The harness code the analysis uses is in
-  `{repo_dir}/src/harnesslab/`.
-- **`{TRANSCRIPTS_NAME}`**: the transcript of every model call of the smoke test and the
-  held-out run, and Lean's output for each final check (`held_out/artifacts/`, `smoke/artifacts/`).
-  Git ignores these files, so they are not in the snapshot. `MANIFEST.sha256` inside lists the
-  SHA-256 of each of its other files.
+  deviation (`DEVIATIONS.md`), one record per attempt (`attempts.jsonl.gz` in `smoke/`, in `dev/`
+  for the setup check, and in `held_out/`; `held_out_snapshot/attempts.jsonl.gz` is a partial copy
+  of the held-out records saved before the run ended, not a separate phase), the registered
+  analysis (`analyze.py`) and its output (`analysis.json`), the reports, the paper's sources
+  (`paper/`), the authors' saved copies of GitHub's records of when the registration was pushed
+  (`provenance/`) and a detailed guide to all of it (`RELEASE_README.md`). The harness code the
+  analysis uses is in `{repo_dir}/src/harnesslab/`.
+- **`{TRANSCRIPTS_NAME}`**: the transcript of every model call that returned in the smoke test
+  and the held-out run, and Lean's output for each final check that ran Lean
+  (`held_out/artifacts/`, `smoke/artifacts/`). A call still running when the out-of-memory kill
+  stopped the run would have no transcript (`RELEASE_README.md`, section 11). Git ignores these
+  files, so they are not in the snapshot. `MANIFEST.sha256` inside lists the SHA-256 of each of
+  its other files.
 
 ## Verify the files
 
@@ -117,51 +154,80 @@ mkdir transcripts && tar -xzf {TRANSCRIPTS_NAME} -C transcripts
 
 ## Recompute the registered analysis
 
-It needs Python 3.12 or later and `pydantic` 2.7 or later; no transcripts, no Lean, no network
-and no API key.
+It needs Python 3.12 or later with `pydantic` 2.7 or later; no transcripts, no Lean, no network
+and no API key. In a virtual environment, for example:
+
+```bash
+python3 -m venv .venv && .venv/bin/python -m pip install 'pydantic>=2.7'
+```
 
 ```bash
 tar -xzf {repo_dir}.tar.gz
 ```
 
 ```bash
-python3 {repo_dir}/{STUDY_REL}/analyze.py --out analysis_recomputed.json
+.venv/bin/python {repo_dir}/{STUDY_REL}/analyze.py --out analysis_recomputed.json
 ```
 
 ```bash
 cmp analysis_recomputed.json {repo_dir}/{STUDY_REL}/analysis.json && echo identical
 ```
 
-Always pass `--out`: without it the script overwrites the study's `analysis.json`. The
-registered `REGISTRATION.md` has SHA-256 `{REGISTRATION_SHA256}`.
+It takes one to two minutes and prints nothing for about a minute partway through. Always pass
+`--out`: without it the script overwrites the study's `analysis.json`. The registered output
+`analysis.json` has SHA-256 `{ANALYSIS_SHA256}`, and the registration `REGISTRATION.md`
+`{REGISTRATION_SHA256}`.
 
 ## What the records are, and what they are not
 
 Model sampling cannot be seeded, so a new run gives different replies. The records and
 transcripts, not a rerun, are the reproducible object. `RELEASE_README.md` in the study folder
 explains how records map to arms, the 4 attempts interrupted by an out-of-memory kill (their
-transcripts begin with 8 calls that have no record), why the transcripts hold no thinking text,
-and what the privacy scan left in.
+transcripts begin with the interrupted attempts' calls, 8 in all, which have no record), why the
+transcripts hold no thinking text, and what the privacy scan left in.
 
 ## License
 
-OWNER: state the license chosen for the records, transcripts and reports, and keep the
-repository's MIT license for the code. The miniF2F statements keep their own MIT notice
-(`RELEASE_README.md`, appendix A).
+{LICENSE_NOTE}
+
+The miniF2F problem statements in both archives (the first request of every transcript, each
+`verify/candidate.lean`, and some recorded proofs) come from `yangky11/miniF2F-lean4` at commit
+`5746b7d6c47855ce1294bed87329618ff7f1bc31` and keep its license:
+
+```text
+{notice}
+```
 
 ## Citation
 
-OWNER: the paper's citation, once it exists.
+{CITATION_NOTE}
 """
 
 
-def fill_template(template: str, values: dict[str, str]) -> str:
+def fill_template(template: str, values: dict[str, str]) -> dict:
     for key, value in values.items():
         template = template.replace("{{" + key + "}}", value)
     left = re.findall(r"\{\{[a-z_]+\}\}", template)
     if left:
         raise SystemExit(f"unfilled template fields: {left}")
-    return template
+    data = json.loads(template)
+    data.pop("_comment", None)  # the template's note to the owner; the API rejects unknown keys
+    return data
+
+
+def release_blockers(top: Path, commit: str, generated: dict[str, str]) -> list[str]:
+    found: list[str] = []
+    for rel in BLOCKER_FILES:
+        text = git_show(top, commit, f"{STUDY_REL}/{rel}").decode("utf-8")
+        for label, pattern in BLOCKER_PATTERNS.items():
+            lines = sorted({text.count("\n", 0, m.start()) + 1 for m in pattern.finditer(text)})
+            if lines:
+                found.append(f"{STUDY_REL}/{rel}: {label}, line(s) {lines}")
+    for name, text in generated.items():
+        n = text.count("OWNER:")
+        if n:
+            found.append(f"{name} (generated): {n} 'OWNER:' text(s) left")
+    return found
 
 
 def scan(root: Path) -> dict[str, object]:
@@ -174,8 +240,6 @@ def scan(root: Path) -> dict[str, object]:
         files += 1
         data = path.read_bytes()
         if path.suffix == ".gz":
-            import gzip
-
             try:
                 data = gzip.decompress(data)
             except OSError:
@@ -190,16 +254,18 @@ def scan(root: Path) -> dict[str, object]:
             emails[domain] = emails.get(domain, 0) + 1
         if SESSION_LINK.search(data):
             session_files.append(str(path.relative_to(root)))
+    outside_tests = sorted(f for f in key_files if "tests" not in Path(f).parts[:2])
     return {
         "files": files,
         "key_patterns": counts,
         "key_pattern_files": sorted(key_files),
+        "key_pattern_files_outside_tests": outside_tests,
         "email_domains": emails,
         "session_link_files": session_files,
     }
 
 
-def verify(out: Path, repo_archive: Path, transcripts: Path, short: str) -> list[str]:
+def verify(repo_archive: Path, transcripts: Path, short: str) -> list[str]:
     lines: list[str] = []
     with tempfile.TemporaryDirectory(prefix="zenodo-verify-") as tmp:
         tmp_path = Path(tmp)
@@ -210,22 +276,42 @@ def verify(out: Path, repo_archive: Path, transcripts: Path, short: str) -> list
         root = tmp_path / "repo" / f"harness-lab-{short}"
         study = root / STUDY_REL
 
+        # scan first, so that nothing the checks below write is counted
+        for label, path in (("snapshot", tmp_path / "repo"), ("transcripts", tmp_path / "transcripts")):
+            result = scan(path)
+            lines.append(f"scan of the {label} ({result['files']} files, .gz decompressed): {json.dumps(result)}")
+
         reg = sha256(study / "REGISTRATION.md")
         lines.append(f"REGISTRATION.md SHA-256 {reg}: {'matches' if reg == REGISTRATION_SHA256 else 'DIFFERS'}")
+        registered = sha256(study / "analysis.json")
+        lines.append(
+            f"snapshot analysis.json SHA-256 {registered}: "
+            f"{'matches the registered output' if registered == ANALYSIS_SHA256 else 'DIFFERS from the registered output'}"
+        )
 
         manifest = tmp_path / "transcripts" / "MANIFEST.sha256"
+        listed: set[str] = set()
         bad = 0
-        listed = 0
         for line in manifest.read_text().splitlines():
             digest, name = line.split(None, 1)
-            listed += 1
-            if sha256(tmp_path / "transcripts" / name.lstrip("*")) != digest:
+            name = name.lstrip("*")
+            listed.add(name)
+            target = tmp_path / "transcripts" / name
+            if not target.is_file() or sha256(target) != digest:
                 bad += 1
-        lines.append(f"transcripts MANIFEST.sha256: {listed} files listed, {bad} mismatches")
+        present = {
+            str(p.relative_to(tmp_path / "transcripts"))
+            for p in (tmp_path / "transcripts").rglob("*")
+            if p.is_file() and p != manifest
+        }
+        lines.append(
+            f"transcripts MANIFEST.sha256: {len(listed)} files listed, {bad} missing or mismatched, "
+            f"{len(present - listed)} files in the archive not listed"
+        )
 
         recomputed = tmp_path / "analysis_recomputed.json"
         run = subprocess.run(
-            [sys.executable, str(study / "analyze.py"), "--out", str(recomputed)],
+            [sys.executable, "-B", str(study / "analyze.py"), "--out", str(recomputed)],
             cwd=tmp_path, capture_output=True, text=True,
         )
         if run.returncode != 0:
@@ -238,15 +324,11 @@ def verify(out: Path, repo_archive: Path, transcripts: Path, short: str) -> list
             )
             expected = (study / "analysis_stdout.txt").read_text().splitlines()
             got = run.stdout.splitlines()
-            differing = [i for i, (a, b) in enumerate(zip(expected, got)) if a != b]
+            differing = [i + 1 for i, (a, b) in enumerate(zip(expected, got)) if a != b]
             lines.append(
                 f"printed summary: {len(got)} lines against {len(expected)} in analysis_stdout.txt; "
-                f"lines that differ: {[i + 1 for i in differing]} (the last line names the output path)"
+                f"lines that differ: {differing} (the last line names the output path)"
             )
-
-        for label, path in (("snapshot", tmp_path / "repo"), ("transcripts", tmp_path / "transcripts")):
-            result = scan(path)
-            lines.append(f"scan of the {label} ({result['files']} files, .gz decompressed): {json.dumps(result)}")
     return lines
 
 
@@ -257,20 +339,23 @@ def main() -> int:
     ap.add_argument("--commit", default="HEAD")
     ap.add_argument("--version", default="draft")
     ap.add_argument("--verify", action="store_true")
+    ap.add_argument("--release", action="store_true", help="stop if any release blocker is left")
     args = ap.parse_args()
 
-    top = Path(git("rev-parse", "--show-toplevel", cwd=HERE))
+    top = Path(git("rev-parse", "--show-toplevel", cwd=HERE)).resolve()
+    out = args.out.resolve()
+    if out.is_relative_to(top):
+        raise SystemExit(f"--out must be outside the repository ({top}), so the transcripts cannot be committed")
     commit = git("rev-parse", "--verify", f"{args.commit}^{{commit}}", cwd=top)
     short = commit[:7]
-    registered = subprocess.run(
-        ["git", "show", f"{commit}:{STUDY_REL}/REGISTRATION.md"], cwd=top, check=True, capture_output=True
-    ).stdout
-    if hashlib.sha256(registered).hexdigest() != REGISTRATION_SHA256:
+    if hashlib.sha256(git_show(top, commit, f"{STUDY_REL}/REGISTRATION.md")).hexdigest() != REGISTRATION_SHA256:
         raise SystemExit(f"REGISTRATION.md at {short} does not have the registered SHA-256")
+    if hashlib.sha256(git_show(top, commit, f"{STUDY_REL}/analysis.json")).hexdigest() != ANALYSIS_SHA256:
+        raise SystemExit(f"analysis.json at {short} is not the registered output")
     if sha256(args.transcripts) != TRANSCRIPTS_SHA256:
         raise SystemExit(f"{args.transcripts} does not have the recorded SHA-256 {TRANSCRIPTS_SHA256}")
+    notice = minif2f_notice(git_show(top, commit, f"{STUDY_REL}/RELEASE_README.md").decode("utf-8"))
 
-    out = args.out
     if out.exists() and any(out.iterdir()):
         raise SystemExit(f"{out} is not empty")
     out.mkdir(parents=True, exist_ok=True)
@@ -284,29 +369,34 @@ def main() -> int:
     shutil.copyfile(args.transcripts, transcripts)
 
     archives = [(p.name, p.stat().st_size, sha256(p)) for p in (repo_archive, transcripts)]
-    (out / "README.md").write_text(readme_text(commit, short, args.version, archives), encoding="utf-8")
+    readme = readme_text(commit, short, args.version, archives, notice)
+    (out / "README.md").write_text(readme, encoding="utf-8")
 
-    upload = [repo_archive.name, transcripts.name, *UPLOAD_FILES_ORDER]
-    (out / "SHA256SUMS").write_text(
-        "".join(f"{sha256(out / name)}  {name}\n" for name in upload if name != "SHA256SUMS"), encoding="utf-8"
-    )
+    upload = [repo_archive.name, transcripts.name, "README.md"]
+    (out / "SHA256SUMS").write_text("".join(f"{sha256(out / name)}  {name}\n" for name in upload), encoding="utf-8")
+    upload.append("SHA256SUMS")
 
-    template = (HERE / "zenodo_metadata.template.json").read_text(encoding="utf-8")
-    filled = fill_template(
-        template,
+    metadata = fill_template(
+        (HERE / "zenodo_metadata.template.json").read_text(encoding="utf-8"),
         {"commit": commit, "repo_archive": repo_archive.name, "transcripts_archive": TRANSCRIPTS_NAME,
          "version": args.version},
     )
-    json.loads(filled)
-    (out / "zenodo_metadata.json").write_text(filled, encoding="utf-8")
+    metadata_text = json.dumps(metadata, indent=2, ensure_ascii=False) + "\n"
+    (out / "zenodo_metadata.json").write_text(metadata_text, encoding="utf-8")
     shutil.copyfile(HERE / "UPLOAD_STEPS.md", out / "UPLOAD_STEPS.md")
 
+    blockers = release_blockers(top, commit, {"README.md": readme, "zenodo_metadata.json": metadata_text})
     summary = [f"commit {commit}", f"version {args.version}"]
     summary += [f"upload: {name}  {human((out / name).stat().st_size)}  sha256 {sha256(out / name)}" for name in upload]
+    summary.append(f"release blockers: {len(blockers)}")
+    summary += [f"  - {b}" for b in blockers]
     if args.verify:
-        summary += verify(out, repo_archive, transcripts, short)
+        summary += verify(repo_archive, transcripts, short)
     (out / "CHECKS.txt").write_text("\n".join(summary) + "\n", encoding="utf-8")
     print("\n".join(summary))
+    if args.release and blockers:
+        print(f"--release: {len(blockers)} release blocker(s) left; do not upload these files", file=sys.stderr)
+        return 1
     return 0
 
 

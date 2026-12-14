@@ -78,7 +78,9 @@ Git ignores `artifacts/` (`.gitignore`), so the transcripts are packaged in one 
   - The smoke test's 12 cells hold the same 4 files each: 12 transcripts, 20 calls.
 - **[Owner: the archive's DOI or URL, once it is uploaded.]** The archive is not uploaded anywhere. Its known copies are the one sent to the owner on
   2026-12-09 and one in the preparing session's temporary folder, which a restart can clear. Keep a
-  durable copy.
+  durable copy. `release/build_zenodo_package.py` builds the files for a Zenodo record (the archive,
+  a snapshot of the repository, a README and checksums) and checks them; `release/UPLOAD_STEPS.md`
+  gives the steps. Nothing has been uploaded.
 
 ### 2.2 Records (in git)
 
@@ -118,7 +120,7 @@ those hashes.
 
 | File | Bytes | What it holds |
 |---|---|---|
-| `RUNLOG.md` | 15,022 | Every stage, approval and post-run step, with times |
+| `RUNLOG.md` | see the note on sizes | Every stage, approval and post-run step, with times |
 | `DEVIATIONS.md` | 11,938 | D1 (resuming after the kernel killed the run) and the note written after the phase |
 | `run_heldout.sh` | 4,569 | The held-out supervisor, as changed by D1 |
 | `snapshot_heldout.sh` | 1,944 | The hourly record snapshots |
@@ -149,9 +151,9 @@ output is `analysis.json`.
 `paper/drafts/PAPER_v1.md` (71,258 bytes), `paper/figures/*.svg` (3 figures),
 `paper/make_figures.py` and `paper/build.py` (5,708 bytes).
 
-**Note on sizes.** `RESULTS.md`, `d1_report.md`, `paper/PAPER.md`, `paper/OUTLINE.md`, two figures
+**Note on sizes.** `RUNLOG.md` (appended to at each step), `RESULTS.md`, `d1_report.md`, `paper/PAPER.md`, `paper/OUTLINE.md`, two figures
 and `paper/make_figures.py` were revised for paper v2.1 on 2026-12-14 and change with each
-revision, so their sizes are not given. At commit `0a37ae2` they were: `RESULTS.md` 29,632 bytes, `d1_report.md` 12,920,
+revision, so their sizes are not given. At commit `0a37ae2` they were: `RUNLOG.md` 15,022 bytes, `RESULTS.md` 29,632, `d1_report.md` 12,920,
 `paper/PAPER.md` 63,380, `paper/OUTLINE.md` 19,170, `paper/make_figures.py` 12,153.
 
 ### 2.7 Code
@@ -386,6 +388,7 @@ addresses, local paths (`/home/`, `/root/`, `/tmp/`) and request ids (`req_…`)
 | The archive's 15,846 files (`held_out/artifacts`, `smoke/artifacts`; 105,778,308 bytes) | 0 | 0 | `/home/` 0, `/root/` 0, `/tmp/` 6,949 in 3,892 files, all `verify/lean.jsonl` | 5,187 (one per call) |
 | The 55 files of this directory tracked by git, `.gz` decompressed (54,915,474 bytes) | 0 | 1: `noreply@anthropic.com` | `/home/` 1, `/tmp/` 15 in 2 files | 10,198 in the 4 record files |
 | `provenance/` (6 files) | 0 | 5, all `noreply@anthropic.com` | 0 | 0 |
+| The rest of the repository, which a snapshot of it also carries (473 tracked files outside this directory at commit `9858583`, `.gz` decompressed) | Only the fake tokens of the redaction and safety tests, in 9 files under `tests/` | 9: `noreply@anthropic.com` 1, `example.invalid` 6, `example.com` 2 | `/home/` 0, `/root/` 0, `/tmp/` 25 (in `docs/`, `tests/` and other studies), `/Users/alice` and `/Users/bob` 18 (fixtures in `tests/test_safety.py`) | 1,339, in other studies' records |
 
 Claude session links (`claude.ai/code/session_`) were counted separately: 0 in the archive, 1 in
 the tracked files (`snapshot_heldout.sh` line 31, the trailer it writes) and 1 in `provenance/`
@@ -438,11 +441,12 @@ describe the files on 2026-12-14, and several files were still being edited.
 
 ## 12. Before release (for the owner)
 
-1. Approve the release, and settle the documents' final text.
+1. Approve the release, and settle the documents' final text (`release/UPLOAD_STEPS.md`, steps 0
+   and 3.1, list the draft labels and placeholders to change; its build lists any left).
 2. Choose a license (section 9). Add a short license note for the data, and the miniF2F notice.
 3. Re-run the privacy scan on the exact archive and the exact commit (section 10).
 4. Upload the archive to a long-term host and put its DOI or URL in section 2.1 and in
-   `paper/PAPER.md` section 9.
+   `paper/PAPER.md` section 9 (for Zenodo: `release/UPLOAD_STEPS.md`).
 5. Commit this README with the release, and name the release commit here.
 6. Before about 2027-02-23, when GitHub's event list drops the registration's push: take the
    Wayback Machine snapshots and push the tag `prereg-math-feedback-haiku`

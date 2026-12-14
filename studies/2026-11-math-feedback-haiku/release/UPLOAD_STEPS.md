@@ -1,96 +1,149 @@
 # Putting the study on Zenodo: steps for the owner
 
 Nothing here has been uploaded. `build_zenodo_package.py` only builds files on this machine. A
-Zenodo record, once published, is public and permanent, and it makes the transcripts public for
-the first time. So every step that sends something to Zenodo is the owner's.
+published Zenodo record is public at once, gets a registered DOI and makes the transcripts public
+for the first time; treat publishing as permanent (step 5 says what can still be undone). So every
+step that sends something to Zenodo is the owner's.
 
 ## 0. Before anything goes to Zenodo (owner decisions)
 
-1. **Approve the claims.** The record's description (`zenodo_metadata.json`, `description`)
-   states the result. It repeats the paper's abstract in short form and must change if the paper
-   does.
-2. **Creators.** Name, affiliation and ORCID iD for each author. The order is the citation order.
-3. **License** for the records, transcripts and reports (`RELEASE_README.md`, section 9). Zenodo
-   takes one license per record. The code in the snapshot keeps its MIT `LICENSE` file whatever
-   the record's license is; say so in the description if the two differ.
-4. **Relabel "not for circulation"** in `paper/PAPER.md`, `RESULTS.md` and `paper/build.py`
-   once the text is approved, because the snapshot will carry those files.
-5. **Timing.** Publish the record before, or together with, the paper, so that the paper can
-   cite its DOI. A reserved DOI (step 2 below) lets the paper cite it before publication.
+1. **Approve the claims.** The record's description (`description` in
+   `zenodo_metadata.template.json`) states the result in the words of the paper's abstract. It
+   must change if the abstract does.
+2. **Creators.** Name, affiliation and ORCID iD for each author, in citation order. Put them in
+   the template, not only in the web form, so the record's text is in git.
+3. **License** for the records, transcripts and reports (`RELEASE_README.md`, section 9). Put
+   its id in the template's `license`, and the license text in `LICENSE_NOTE` at the top of
+   `build_zenodo_package.py`, which writes it into the record's `README.md`. The web form
+   accepts more than one license, and Zenodo's help gives this very case (software under MIT,
+   documentation under CC-BY): declare the data license and MIT for the code. The API's
+   `license` field takes one id, so add the second license in the web form before publishing.
+4. **Citation:** set `CITATION_NOTE` in `build_zenodo_package.py` (the paper, once it exists,
+   and this record's DOI from step 2).
+5. **Relabel the drafts** once their text is approved, because the snapshot carries them:
+   "not for circulation" and the draft status lines in `paper/PAPER.md`, `RESULTS.md` and
+   `paper/build.py`.
+6. **Timing.** Publish the record before, or together with, the paper, so that the paper can
+   cite its DOI. A reserved DOI (step 2) lets the paper cite it before publication.
+
+The build lists every placeholder and draft label still left as a "release blocker" in
+`CHECKS.txt`, and with `--release` it refuses to finish while one is left.
 
 ## 1. Rehearse on the Zenodo sandbox (optional, recommended)
 
 https://sandbox.zenodo.org is a separate copy of Zenodo for tests: its own account, its own
-tokens, DOIs that do not resolve, records that can be thrown away. Do steps 2 to 5 there first,
-and check the record page (title, creators, description, files, related links) before doing them
-on zenodo.org.
+tokens, test DOIs that do not resolve, records that can be thrown away. Do steps 2, 4 and 5 there
+with the rehearsal package as built, and check the record page (title, creators, description,
+files, related works). **Skip step 3 on the sandbox:** never commit or push a DOI from the
+sandbox, and do not copy any DOI it shows (the API's `prereserve_doi` prints a real-looking
+`10.5281` prefix even on the sandbox).
 
 ## 2. Create a draft and reserve the DOI (web interface)
 
 1. On https://zenodo.org, log in, then choose **New upload**.
-2. **Files:** upload the four files of the package: `harness-lab-<commit>.tar.gz`,
+2. **Files:** upload the four upload files of the package: `harness-lab-<commit>.tar.gz`,
    `math-feedback-haiku_transcripts_2026-12-09.tar.gz`, `README.md` and `SHA256SUMS`. Do not
    upload `zenodo_metadata.json`, `UPLOAD_STEPS.md` or `CHECKS.txt`.
 3. **Digital Object Identifier:** answer that you do not have one yet, then **Get a DOI now!**
-   (reserves it). Copy it.
+   (reserves it). Copy it. From here on, **do not delete this draft**: Zenodo says "If you delete
+   the draft upload, the reserved DOI will be lost", and step 3 writes this DOI into the
+   repository and the paper.
 4. **Basic information**, from `zenodo_metadata.json`: resource type *Dataset*, title, creators,
-   description, license, keywords, version, language *English*.
-5. **Related works**, from `related_identifiers` (the GitHub commit, the Software Heritage
-   revision, miniF2F-lean4, the miniF2F paper).
+   description, licenses, keywords, version, language *English*. The description is HTML: paste
+   it through the editor's source-code button (`<>`), not into the text area, then check the
+   paragraphs and code formatting in **Preview**.
+5. **Related works**, from `related_identifiers`: the GitHub commit; the Software Heritage
+   revision, as the URL
+   `https://archive.softwareheritage.org/swh:1:rev:64abcd7d920bb8f702f42db50a726fd8b899943d`
+   (Zenodo has no Software Heritage identifier scheme); miniF2F-lean4; the miniF2F paper
+   (arXiv:2109.00110).
 6. **Save draft.** Do not press **Publish**.
 
 ## 3. Put the DOI into the repository, then rebuild the package
 
-1. Fill the `[Owner: DOI/URL]` placeholders: `paper/PAPER.md` section 9 and
-   `RELEASE_README.md` section 2.1 (and `CITATION.cff` if the record should be cited there).
+1. Fill the DOI and URL placeholders: `paper/PAPER.md` section 9 and `RELEASE_README.md`
+   section 2.1 (and `CITATION.cff` if the record should be cited there). In `RELEASE_README.md`
+   also remove the Draft banner at the top, replace each statement that the transcripts archive
+   is not public or not uploaded (the end of the opening paragraph, the section 2.1 bullet and the
+   last bullet of section 11) with the record's DOI, and mark section 12 as done. Fill the other
+   `[Owner: ...]` placeholders of `paper/PAPER.md` (authors, funding, the Wayback URLs, the
+   earlier report's name).
 2. Commit and push. This commit is the release commit. Push the registration tag if it is still
    only local (`provenance/README.md`).
-3. Rebuild the package at that commit, into a new empty folder:
+3. Rebuild the package at that commit, into a new empty folder **outside the repository** (the
+   script refuses a folder inside it, so the transcripts cannot be committed by accident):
 
 ```bash
-python3 studies/2026-11-math-feedback-haiku/release/build_zenodo_package.py --commit <release commit> --version 1.0 --transcripts <path to math-feedback-haiku_transcripts_2026-12-09.tar.gz> --out <new empty folder> --verify
+python3 studies/2026-11-math-feedback-haiku/release/build_zenodo_package.py --commit <release commit> --version 1.0 --transcripts <path to math-feedback-haiku_transcripts_2026-12-09.tar.gz> --out <new empty folder outside the repository> --verify --release
 ```
 
-4. Read `CHECKS.txt` in that folder: the registration hash matches, the manifest has 0
-   mismatches, the analysis recomputed from the snapshot is byte-identical, and the scan found
-   no keys. Stop if any of these fails.
+4. Read `CHECKS.txt` in that folder. Stop unless all of these hold:
+   - "release blockers: 0";
+   - the registration's SHA-256 matches, and the snapshot's `analysis.json` matches the
+     registered output;
+   - the manifest line says 0 missing or mismatched and 0 files not listed;
+   - the analysis recomputed from the snapshot alone is byte-identical;
+   - the scan found no key-like string in the transcripts, and in the snapshot only under
+     `tests/` (`key_pattern_files_outside_tests` is empty; the matches are the fake tokens of the
+     redaction and safety tests, 22 at commit 3d437df);
+   - the email domains are only `anthropic.com` (`noreply@anthropic.com`), `example.invalid` and
+     `example.com`, and the session-link files are the two that `RELEASE_README.md` section 10
+     names.
 
 ## 4. Replace the draft's files and metadata
 
-In the draft: delete the four rehearsal files, upload the four rebuilt ones, and update the
-version and the GitHub link (`related_identifiers`) to the release commit.
+Keep the draft itself: it holds the reserved DOI. In it:
 
-## 5. Publish (irreversible)
+1. delete the four rehearsal files, and upload the four rebuilt ones;
+2. copy again, from the rebuilt `zenodo_metadata.json`, every field that names the commit or the
+   archive: the description (it names `harness-lab-<commit>.tar.gz` and the full commit hash), the
+   version, and the GitHub link in Related works;
+3. check the creators, licenses and description against what the owner approved.
 
-Press **Publish** only after the owner has approved the text. After that the files of this
-version cannot be changed or removed by you: a fix means a new version with a new DOI, and the
-old version stays public. The metadata (description, related works) can still be edited.
+## 5. Publish (treat as irreversible)
+
+Press **Publish** only after the owner has approved the text. Before that, set **Publication
+date** to the day you publish: Zenodo pre-fills the day the draft was created, and the citation
+shows that date.
+
+Once published, the record and its files are public and the DOI is registered. Zenodo's help
+pages say the owner can still delete the record within 30 days of publication (a tombstone page
+with the citation stays) and can restrict access to its files at any time; after 30 days,
+deletion needs a justified request to Zenodo support (for example, exposure of personal data).
+Its pages disagree on whether you can change the files yourself after publication, so plan on a
+new version with a new DOI for any fix to the files; the earlier version stays listed. The
+metadata (description, related works) can be edited at any time without a new version.
 
 ## 6. After publishing
 
 1. Check that `https://doi.org/<DOI>` opens the record and that the files download.
 2. Download the files from the record and run `sha256sum -c SHA256SUMS` on them.
 3. When the paper has an arXiv id, edit the record's metadata: add a related work with relation
-   *Is supplement to*, type *Preprint*, and the arXiv id. This changes the metadata only, not the
-   files.
+   *Is supplement to*, type *Preprint*, and the arXiv id, and update the notes. This changes the
+   metadata only, not the files, and keeps the DOI.
 
 ## Alternative: the deposit API instead of the web interface
 
-The same steps can be done with Zenodo's REST API. Make a personal access token (account
-settings, *Applications*) with the scopes `deposit:write` and `deposit:actions`, and keep it in
-an environment variable, never in a file in the repository and never in the shell history:
+Steps 2 and 4 can also be done with Zenodo's REST API. Make a personal access token (account
+settings, *Applications*) with the scope `deposit:write`, which can create drafts, set metadata
+and upload but cannot publish; add `deposit:actions` only to publish through the API. Keep the
+token in an environment variable, never in a file in the repository and never in the shell
+history:
 
 ```bash
 read -rs ZENODO_TOKEN && export ZENODO_TOKEN
 ```
 
-Use `https://sandbox.zenodo.org/api` with a sandbox token to rehearse, and
-`https://zenodo.org/api` for the real record. The requests below create a draft, add the
-metadata and upload the files. None of them publishes.
+Use `https://sandbox.zenodo.org/api` with a sandbox token to rehearse (a separate account and
+token), and `https://zenodo.org/api` for the real record. The requests below create a draft, set
+the metadata and upload the files. None of them publishes.
 
 ```bash
 API=https://sandbox.zenodo.org/api
 ```
+
+Create the draft once (step 2). Its ID stays the same for step 4: do not create a new draft
+then, because a new draft reserves a different DOI.
 
 ```bash
 curl -sS -H "Authorization: Bearer $ZENODO_TOKEN" -H "Content-Type: application/json" -X POST "$API/deposit/depositions" -d '{}' > deposition.json
@@ -100,21 +153,35 @@ curl -sS -H "Authorization: Bearer $ZENODO_TOKEN" -H "Content-Type: application/
 python3 -c "import json; d=json.load(open('deposition.json')); print(d['id'], d['links']['bucket'], d['metadata']['prereserve_doi'])"
 ```
 
-Remove the `_comment` key from `zenodo_metadata.json` and replace every `OWNER:` value first;
-then send it (`ID` is the first number printed above):
+Send the metadata (`ID` is the first value printed above). `zenodo_metadata.json` has no
+`_comment` key; resolve every `OWNER:` text in the template and rebuild first, so that
+`grep -c 'OWNER:' zenodo_metadata.json` prints 0. Add `"publication_date": "YYYY-MM-DD"` (the
+day you will publish) to its `metadata`, or set it in the form before publishing.
 
 ```bash
 curl -sS -H "Authorization: Bearer $ZENODO_TOKEN" -H "Content-Type: application/json" -X PUT "$API/deposit/depositions/ID" --data @zenodo_metadata.json
 ```
 
-Upload each of the four files to the bucket printed above (`BUCKET`):
+Upload each of the four upload files to the bucket printed above (`BUCKET`):
 
 ```bash
 for f in harness-lab-*.tar.gz math-feedback-haiku_transcripts_2026-12-09.tar.gz README.md SHA256SUMS; do curl -sS -H "Authorization: Bearer $ZENODO_TOKEN" --upload-file "$f" "BUCKET/$f"; echo; done
 ```
 
-Then open the draft in the web interface, check it, and publish there when it is approved. The
-API's publish action (`POST .../actions/publish`) does the same and is just as irreversible.
+For step 4, list the draft's files, delete the rehearsal archive (a file with a new name does
+not replace it; `README.md` and `SHA256SUMS` are overwritten by the upload above), send the
+rebuilt `zenodo_metadata.json` again with the same PUT, and upload from the rebuilt folder:
+
+```bash
+curl -sS -H "Authorization: Bearer $ZENODO_TOKEN" "$API/deposit/depositions/ID/files"
+```
+
+```bash
+curl -sS -H "Authorization: Bearer $ZENODO_TOKEN" -X DELETE "$API/deposit/depositions/ID/files/FILE_ID"
+```
+
+The API's `license` takes one id: add the code's MIT license in the web form. Then open the
+draft in the web interface, check it, and publish there when it is approved.
 
 ## Why not GitHub's Zenodo integration
 

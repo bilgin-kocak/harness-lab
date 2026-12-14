@@ -124,6 +124,11 @@ def forest(svg: Svg, x0, y0, w, rows, lo, hi, step, title, band=None, label_w=15
     return top + plot_h + 60
 
 
+def forest_height(rows) -> int:
+    """Height that forest() uses for these rows (it returns y0 plus this)."""
+    return 44 + 34 * len(rows) + 60
+
+
 def pts(x):
     return [100 * v for v in x]
 
@@ -146,11 +151,15 @@ def figure1(a: dict) -> dict:
              ci95=pts(vb[name]["ci95"]), color=TEXT2)
         for name in ("R4 - baseline", "F - baseline", "P - baseline")
     ]
-    svg = Svg(900, 230, "Figure 1. Registered contrasts and contrasts with one call",
-              "Left: H1-H3 with the 3-point margin. Right: descriptive contrasts with B.")
-    forest(svg, 10, 6, 470, rows_a, -4, 4, 1, "(a) Registered contrasts (H1–H3)", band=3, label_w=165,
-           note="Readings: no difference of 3 points or more (all three).")
-    forest(svg, 500, 6, 390, rows_b, 0, 14, 2, "(b) Against one call (descriptive)", label_w=110,
+    # Panels are stacked, not side by side, so the figure prints near its natural width (620 px
+    # against a text width of about 657 px) and its labels print at 7.5 pt or more.
+    w = 620
+    h = 6 + forest_height(rows_a) + 8 + forest_height(rows_b)
+    svg = Svg(w, h, "Figure 1. Registered contrasts and contrasts with one call",
+              "Top: H1-H3 with the 3-point margin. Bottom: descriptive contrasts with B.")
+    y = forest(svg, 10, 6, w - 20, rows_a, -4, 4, 1, "(a) Registered contrasts (H1–H3)", band=3,
+               label_w=165, note="Readings: no difference of 3 points or more (all three).")
+    forest(svg, 10, y + 8, w - 20, rows_b, 0, 14, 2, "(b) Against one call (descriptive)", label_w=165,
            note="Arms capped at 4 calls against B (1 call).")
     svg.save(OUT / "fig1_contrasts.svg")
     return {"a": rows_a, "b": rows_b}
@@ -179,10 +188,12 @@ def figure2(a: dict) -> dict:
              ci95=pts(vb[n]["ci95"]), color=SERIES[0], bold=True)
         for n in ("F - baseline", "R4 - baseline", "P - baseline")
     ]
-    svg = Svg(940, 360, "Figure 3. The pilot and the earlier study against this study",
+    w = 620  # stacked panels, as in Figure 1
+    h = 6 + forest_height(rows_a) + 8 + forest_height(rows_b)
+    svg = Svg(w, h, "Figure 3. The pilot and the earlier study against this study",
               "Estimates with 95% bootstrap intervals. No p-values, no pooled estimate.")
-    forest(svg, 10, 6, 470, rows_a, -2, 14, 2, "(a) F − R4", label_w=215)
-    forest(svg, 490, 6, 445, rows_b, 0, 24, 4, "(b) Gain over one call (B)", label_w=190)
+    y = forest(svg, 10, 6, w - 20, rows_a, -2, 14, 2, "(a) F − R4", label_w=215)
+    forest(svg, 10, y + 8, w - 20, rows_b, 0, 24, 4, "(b) Gain over one call (B)", label_w=215)
     svg.save(OUT / "fig3_pilot_and_earlier.svg")
     return {"a": rows_a, "b": rows_b}
 

@@ -2,9 +2,11 @@
 
 **[Authors and affiliations: owner to fill in]**
 
-> **Status: draft v2 for the owner, 2026-11-27. Not published, not submitted, not for circulation.**
-> A fresh redraft of v1 (kept in `drafts/PAPER_v1.md`), written to about eight pages plus
-> appendices. Every claim needs the owner's approval before it leaves this repository (see "Claims
+> **Status: draft v2.1 for the owner, 2026-12-14. Not published, not submitted, not for circulation.**
+> v2 (2026-11-27) was a fresh redraft of v1 (kept in `drafts/PAPER_v1.md`), written to about eight
+> pages plus appendices; v2.1 corrects it after an outside reader's comments (abstract, Section 4's
+> registration record, the cost of the interrupted attempts, thinking in the transcripts, figure
+> layout, notes in Appendices A and D). Every claim needs the owner's approval before it leaves this repository (see "Claims
 > the owner must approve" in `OUTLINE.md`). Numbers come from `../analysis.json` (the registered
 > output), `../RESULTS.md`, `../d1_report.md` and `../d1_report.json`, the re-check files named in
 > the text, the pilot's report and the earlier study's report. Everything not produced by
@@ -15,10 +17,10 @@
 
 ## Abstract
 
-Repair loops that show a language model its failed proof and the proof checker's errors are common
-in LLM theorem proving, but their gain is not always separated from that of simply trying again. In
-a pre-registered study, Claude Haiku 5.5 attempted 204 miniF2F problems in Lean 4, five times each,
-in four interleaved arms with the same first request: one call (B); up to four calls showing the
+Repair loops that show a language model its failed proof and the checker's errors are common in LLM
+theorem proving, but their gain is not always separated from that of simply trying again. In a
+pre-registered study, Claude Haiku 5.5 attempted 204 miniF2F problems in Lean 4, five times each, in
+four interleaved arms with the same first request: one call (B); up to four calls showing the
 attempt's earlier failed proofs with Lean's report (F); up to four fresh tries (R4); and a placebo
 like F with Lean's report replaced by a fixed sentence (P). F verified 93.43% of attempts and R4
 92.06%: +1.4 points (90% CI +0.20 to +2.65; sign-flip p = 0.093), which the registered rule reads as
@@ -26,13 +28,14 @@ no difference of 3 points or more in the overall verified rate; F − P (+1.4, H
 P − R4 (0.0) read the same way, so nothing is attributed to Lean's report. Because R4 left only 7.9%
 of attempts unverified, that margin is wide: descriptively, F's unverified share was about 17%
 smaller than R4's (95% CI 1% to 38%; not a test). Fresh tries gave most of a four-call loop's gain
-over one call (+8.2 of F's +9.6 points; descriptive). An exploratory pilot's +5.8 points for F over
-R4 lies outside our 90% interval, as does the +4.1 the study was powered for. Out-of-memory events
-ended the final checks of 19 of the 4,080 attempts, 17 on one problem no arm proved; every
-registered reading stands. In exploratory recounts that count these checks as passes, a reading
-changes only if they include at least one of F's killed proofs of that problem, and exploratory
-re-checks indicate that very likely none of those could have passed within the registered 300 s
-limit, even with enough memory.
+over one call (+8.2 of F's +9.6 points; descriptive). Our 90% interval excludes an exploratory
+pilot's +5.8 points for F over R4 and the +4.1 the study was powered for. Out-of-memory events ended
+the final checks of 19 of the 4,080 attempts, 17 on one problem no arm proved; the run resumed under
+a deviation committed mid-run. Every registered reading stands, but the F − R4 result is close to
+the line: in exploratory recounts it would read "difference (positive)" if two of F's memory-ended
+checks had passed, one whose proof passes when re-checked and one killed proof that exploratory
+re-checks indicate very likely could not pass within 300 s. Without the 47% of (problem, repetition)
+pairs exposed to the events, F − R4 reads "inconclusive" at +1.6.
 Code, records, transcripts and analysis will be released with the paper.
 
 ## 1. Introduction
@@ -61,8 +64,9 @@ registration committed before any paid call. Our contributions:
 1. **The answer for this setup:** "no difference of 3 points or more in the overall verified rate"
    between feedback and fresh tries, with a small positive estimate (+1.4 points); nothing is
    attributed to Lean's report, and the placebo reads the same against fresh tries.
-2. **A pre-registered, placebo-controlled design in Lean** at a matched cap, with exact paired tests
-   and a reading rule fixed in advance (4,080 attempts).
+2. **A design that combines,** in Lean, a registration pushed before any paid call, a placebo arm, a
+   matched cap and interleaved arms, with exact paired tests and a reading rule fixed in advance
+   (4,080 attempts); none of these parts is new on its own (Section 2).
 3. **A worked case of an estimate that shrank,** from an exploratory pilot's +5.8 points on 40 reused
    problems with arms in separate time blocks, to +1.4 on 204 new problems with arms interleaved.
 4. **An account of out-of-memory kills on the checking machine,** handled under rules fixed before
@@ -144,14 +148,19 @@ latest round that gave one; it gets the final check described under Verifier, ev
 the loop, and the attempt is *verified* if that check accepts it. An attempt with no proof is not
 verified.
 
-**Model and settings.** Every call went to `claude-haiku-5-5` through the Anthropic Messages API
-with effort `medium`, adaptive thinking, `max_tokens` 32,000, automatic prompt caching and no
-fallback model; no sampling parameter was sent, so calls used the API's default sampling, which
-cannot be seeded. Each round is a fresh request (R4's later tries resend the first request
-unchanged), and thinking never carries across rounds. A prompt cap of 12,000 tokens, above which the
-oldest earlier rounds would be left out, never bound. The model had no tools and no planning step.
-All 5,159 calls in the records, and the 8 further calls that the 4 interrupted attempts wrote to
-their transcripts (Section 6), were served by Claude Haiku 5.5, and none was refused.
+**Model and settings.** Every call went to `claude-haiku-5-5` (Anthropic, 2026a) through the
+Anthropic Messages API with effort `medium`, adaptive thinking, `max_tokens` 32,000, automatic
+prompt caching and no fallback model; no sampling parameter was sent, so calls used the API's
+default sampling, which cannot be seeded. Each round is a fresh request (R4's later tries resend the
+first request unchanged), and thinking never carries across rounds. The requests set no display
+option for thinking, and for this model the default omits the thinking text (Anthropic, 2026b):
+4,727 of the 5,167 held-out calls returned a thinking block, each with empty text and an opaque
+signature, and the other 440 returned none. The transcripts therefore hold the prompts, the replies
+and the token counts, not the model's reasoning; thinking tokens were billed in full. A prompt cap
+of 12,000 tokens, above which the oldest earlier rounds would be left out, never bound. The model
+had no tools and no planning step. All 5,159 calls in the records, and the 8 further calls that the
+4 interrupted attempts wrote to their transcripts (Section 6), were served by Claude Haiku 5.5, and
+none was refused.
 
 **Problems.** The 204 miniF2F test problems (Zheng et al., 2022) our earlier studies had not run
 (ranks 41 to 244 of a seeded hash ranking of the 244 test problems), from the Lean 4 port (Yang,
@@ -192,10 +201,14 @@ the study's GitHub repository (`REGISTRATION.md`, commit `64abcd7`, committed 20
 and pushed 07:22:23Z, 76 minutes before the first paid call). It fixes the hypotheses, estimand,
 reading rules, power analysis, budget and stop rules, and records the SHA-256 of 17 files (among
 them `analyze.py` and the code it and the prover depend on), the 204 problem IDs, the prompts and the
-placebo sentence. [Owner, one of: "It was also lodged on OSF on [date, time], which dates it
-independently of our repository." / "It was not lodged with a registry, so the order rests on the
-commit and push times in our repository and on GitHub's record of the push [say whether that record
-is publicly visible], not on a registry's timestamp."] A smoke test (3 problems × 4 arms, checking
+placebo sentence. It was not lodged with a registry, so the order rests on GitHub's record of the
+push, not on a registry's timestamp; commit times are set by the committer and prove nothing on
+their own. On 2026-12-14 that record could be read without an account in two places: the
+repository's activity log (push 51783145684, 07:22:22Z) and its public event list (event
+28335764507, 07:22:23Z), which GitHub keeps for 90 days. We saved both responses
+(`provenance/`). Software Heritage archived the repository on 2026-12-14, the registration commit
+included (`swh:1:rev:64abcd7d920bb8f702f42db50a726fd8b899943d`); that keeps the commit for good but
+does not date it. A smoke test (3 problems × 4 arms, checking
 from transcripts that each arm sent the registered requests) and a setup check (30 problems × 4
 arms) ran first on the earlier study's development problems, from miniF2F's validation split;
 nothing was selected on them. The held-out phase (the 4,080 cells on the 204 problems, run from 2026-11-25
@@ -362,8 +375,9 @@ re-checks were added after the phase, with the outcomes by arm known.
 `decide +kernel` over all m below 2020 (below 2019 in two of them), and its checks outgrew the 14.3 GB memory limit the study's
 processes shared: the kernel's out-of-memory killer ended 17 of its 20 final checks, in all four
 arms (F 5, R4 4, P 3, B 5), and once also the process that ran the attempts, stopping the run after
-2,202 records; the 4 attempts then in progress had no record, were charged in full ($3.20) and ran
-again on resuming. No arm proved the problem. The same events ended two final checks on other
+2,202 records; the 4 attempts then in progress had no record; the harness's budget counted them at their
+worst-case limit ($3.20 in all; the 8 calls their transcripts record cost $0.035 at list prices),
+and they ran again on resuming. No arm proved the problem. The same events ended two final checks on other
 problems whose proofs pass when re-checked alone (F's `aime_1990_p15`, which had passed in the loop
 in 18.5 s, and B's `imo_2019_p1`), and while the process that times the checks stalled, the
 registered 300 s timeout fired late in 3 final checks (487, 572 and 721 s); none of them passed.
@@ -448,8 +462,7 @@ do not re-estimate the earlier result.
 
 - **One setup:** one model, effort level, prompt and cap, with arms matched on the cap, not on calls
   made, tokens or cost; long agent loops with tools are out of scope.
-- **Public problems.** miniF2F has been public since 2021 and the model's training data runs to June
-  2026. Contamination may interact with the arms: Lean's report can help repair a memorized proof
+- **Public problems.** miniF2F has been public since 2021 and the model's training data runs to June 2026 (Anthropic, 2026a). Contamination may interact with the arms: Lean's report can help repair a memorized proof
   written for an older Lean or Mathlib, which fresh tries cannot. "Unknown name" failures were 16 of
   F's 185 failed first calls (F rescued 11; R4 6 of its 12).
 - **The placebo is one sentence,** and it replaces only Lean's report: F and P, unlike R4, also say
@@ -469,12 +482,14 @@ do not re-estimate the earlier result.
 Model sampling cannot be seeded, so the released records and transcripts, not a rerun, are the
 reproducible object. Registration section 12 commits us to releasing the code, records, transcripts
 and analysis with the results, whatever they show; we also release the kernel's out-of-memory logs
-and the re-check scripts. [Owner: the transcripts are in `held_out/artifacts/`, which git ignores,
-and must be packaged for release. The transcript files of the 4 interrupted cells begin with the
-interrupted attempt's calls (8 in all), which have no record, followed by the re-run's calls;
-`RUNLOG.md` gives the byte offset where each first attempt ends. Say so in the release notes.] The
-study's total spend was $17.33 from the records, $20.54 including the $3.20 charged for the 4
-interrupted attempts, against a cap of $35.
+and the re-check scripts. The transcripts, which git ignores, are packaged in one archive (64.7 MB, SHA-256
+`88a87fe4015a2b6ff1c23038fccb41b53684ff44bb01f78c242c0a85e42a0beb`), described with the records in
+`RELEASE_README.md`; the transcripts of the 4 interrupted cells begin with the interrupted
+attempt's calls (8 in all), which have no record. [Owner: give the archive's DOI or URL here once it
+is released.] At list prices the study cost $17.33 from the records and $0.035 for those 8 calls
+(calls still running at the stop may also have been billed); the harness's budget, which counted
+the 4 interrupted attempts at their worst-case limit of $0.80 each, reached $20.54 against a cap of
+$35.
 
 ## 10. Disclosures
 
@@ -485,6 +500,10 @@ own code, not by people. [Funding and affiliations: owner to fill in.]
 
 ## References
 
+- Anthropic (2026a). Models overview. https://platform.claude.com/docs/en/models/overview (read
+  2026-12-14; the table gives `claude-haiku-5-5` a training data cutoff of June 2026).
+- Anthropic (2026b). Building with extended thinking: controlling thinking display.
+  https://platform.claude.com/docs/en/build-with-claude/thinking (read 2026-12-14).
 - Bertinetto, L., Henriques, J. F., Albanie, S., Paganini, M., and Varol, G. (2021). Preface. In
   *NeurIPS 2020 Workshop on Pre-registration in Machine Learning*, PMLR 148.
   https://proceedings.mlr.press/v148/bertinetto21a.html
@@ -568,6 +587,13 @@ In brief, the note records that:
   `mathd_numbertheory_451` cell as a new attempt; all four were new attempts (F's re-run cell of
   `aime_1999_p11` was verified, and that problem is one of F's 8 wins in H1: Appendix B);
 - the registered 300 s timeout fired late in 3 final checks.
+
+Three notes on the reproduced texts, which are left as they were committed. The registration's
+Authors and Funding fields were blank when it was committed, and filling them in is, by its own
+words, not a deviation; they are answered in Section 10. The registration allowed the owner to
+lodge it on OSF before the held-out phase; that was not done (Section 4). D1 calls the three reviews
+made before the resume "independent"; like every review in this study, they were done by separate
+Claude agents, not by people (Appendix E).
 
 ## Appendix B. Further tables
 
@@ -656,8 +682,10 @@ coincide with a memory event (B 2, F 1, R4 1).
 | Output tokens (total) | 4.69 M | 9.09 M | 9.80 M | 9.28 M |
 
 Total spend across all phases: $17.33 from the records (smoke test $0.05, setup check $0.27,
-held-out $17.01), $20.54 with the 4 interrupted cells. The registration projected about $14 ($5 to
-$27) for the held-out phase, which cost $17.01 ($20.21 with the interrupted cells); the cap for all
+held-out $17.01), plus $0.035 for the 8 calls recorded only in the interrupted cells' transcripts;
+$20.54 in the harness's budget, which counted the 4 interrupted cells at their worst-case limit
+($3.20). The registration projected about $14 ($5 to $27) for the held-out phase, which cost $17.01
+from the records ($20.21 in the budget); the cap for all
 phases was $35.
 
 ## Appendix C. Prompts
@@ -749,7 +777,8 @@ Not killed but ended by a memory event: F's final check of `aime_1990_p15` (repe
 a late timeout after 571.8 s; the same proof had passed in the loop in 18.5 s, and the other 19 final
 checks of that problem took 5.6 to 8.0 s.
 
-**Interrupted cells** (charged $0.80096 each, run again first on resuming):
+**Interrupted cells** (each counted in the budget at its worst-case limit of $0.80096; run again
+first on resuming):
 
 | Arm | Problem | Repetition | Re-run outcome |
 |---|---|---|---|
@@ -777,6 +806,8 @@ the same second as a cell of that problem starts or ends counts as exposed); the
 was running; every final check that waited more than 60 s for a Lean slot was among them. Without
 the 476 (problem, repetition) pairs that had such a cell in any arm, H1 reads "inconclusive" under
 the registered rule, on 53% of the data, which is why its interval reaches past +3 points.
+Dropping only the 8 pairs with a check matched to a kernel kill (a row added after the phase, which
+D1 did not name) keeps the registered reading.
 
 | Analysis | Problems | Estimate | 95% interval | 90% interval | Higher / lower / equal | p | Reading under the registered rule |
 |---|---|---|---|---|---|---|---|
@@ -784,6 +815,7 @@ the registered rule, on 53% of the data, which is why its interval reaches past 
 | H2 without it (Holm p 0.125) | 203 | +1.38 | +0.20 to +2.76 | +0.30 to +2.56 | 11 / 4 / 188 | 0.062 | no difference of 3 points or more |
 | H3 without it (Holm p 1) | 203 | 0.00 | −1.18 to +1.28 | −0.99 to +1.08 | 7 / 9 / 187 | 1.000 | no difference of 3 points or more |
 | H1 without the 476 exposed (problem, repetition) pairs | 197 | +1.61 | −0.17 to +3.72 | +0.08 to +3.34 | 7 / 3 / 187 | 0.117 | inconclusive |
+| H1 without the 8 (problem, repetition) pairs with a kernel-matched check (added after the phase; D1 did not name it) | 203 | +1.48 | +0.20 to +3.05 | +0.39 to +2.76 | 8 / 3 / 192 | 0.062 | no difference of 3 points or more |
 
 **Bounds on the mean differences** (counting every memory-ended "not verified" final check: F 6,
 R4 4, P 3, B 6):

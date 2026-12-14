@@ -6,7 +6,8 @@
 - **Sources:** `d1_report.py`, which writes `d1_report.json`; the kernel's reports in
   `held_out_snapshot/kernel_oom_boot_2026-11-25T17-15-47.txt` (excerpts and notes in
   `oom_kernel_log.txt`); and the Lean re-checks in `recheck_killed.json`.
-- **Independent audit.** An independent recomputation (own code, from the raw files) reproduced
+- **Independent audit.** An independent recomputation by a separate Claude agent (own code, from
+  the raw files) reproduced
   every number in `d1_report.json`, the kills and their sizes, the matches, the exposure table, the
   exploratory contrasts and the bounds.
 

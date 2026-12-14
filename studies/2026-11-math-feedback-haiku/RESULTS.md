@@ -55,8 +55,9 @@
   exactly. Lean re-checked 619 recorded proofs after the run and all 619 gave the same verdict; of
   the 19 checks the memory problem touched, 2 now pass (the artifacts above), 16 were killed for
   memory again and 1 timed out.
-- **Spend:** $17.33 in records across all phases; $20.54 with the 4 cells interrupted by the crash;
-  cap $35.
+- **Spend:** $17.33 in records across all phases, plus $0.035 for the 8 calls the 4 interrupted
+  cells recorded only in their transcripts; $20.54 in the harness's budget, which counted those
+  cells at their worst-case limit; cap $35.
 
 ## 2. What ran
 
@@ -225,8 +226,9 @@ The 5 problems with a verifier timeout: `aime_1990_p15`,
 - **F/R4 cost per verified proof:** 0.93 (95% interval 0.86 to 0.99; 10,000 of 10,000 resamples).
   F's total cost was 0.94 of R4's and it verified 14 more attempts. The arms were matched on the
   call cap, not on cost.
-- **Total spend:** $17.33 from the records (smoke $0.05, setup check $0.27, held-out $17.01), and
-  $20.54 with the 4 cells interrupted by the crash ($0.80 each, charged in full). The projection at
+- **Total spend:** $17.33 from the records (smoke $0.05, setup check $0.27, held-out $17.01), plus $0.035 for the 8 calls the 4 cells interrupted by the crash recorded only in their
+  transcripts. The harness's budget counted those 4 cells at their worst-case limit ($0.80 each),
+  so it reached $20.54; calls in flight at the stop may also have been billed. The projection at
   registration was about $14 ($5-27); the cap was $35.
 
 ## 7. The deviation, and what the memory problem did
@@ -243,8 +245,8 @@ records where D1's expectations were wrong.
   with `decide +kernel` over all m < 2020 (m < 2019 in two of them). Its Lean checks grew to
   13.2-13.9 GB, against the 14.3 GB memory limit the study's processes share.
 - **What the kernel did** (`d1_report.md`): 18 out-of-memory events, killing 21 Lean processes and,
-  once (01:23:33), the held-out process, which interrupted 4 cells; those had no record, were
-  charged in full, and ran again on resuming.
+  once (01:23:33), the held-out process, which interrupted 4 cells; those had no record, were counted in the budget at their worst-case limit, and ran again on
+  resuming.
 - **Verdicts the memory problem set:**
   - 17 of the 20 final checks of `mathd_numbertheory_451` (F 5, R4 4, P 3, B 5): killed, or timed
     out just after a kill. The other 3 ended by an ordinary timeout or a Lean error.

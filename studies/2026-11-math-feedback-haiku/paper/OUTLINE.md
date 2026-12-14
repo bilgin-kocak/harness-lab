@@ -91,9 +91,10 @@ Trim to the venue's limit.
   natural baseline (e.g. Brown et al., "Large Language Monkeys"); provers using compiler feedback
   (e.g. DeepSeek-Prover-V1.5); equivalence testing (Lakens 2017), since the three-way reading is
   close to one; pre-registration in ML.
-- What is new here: pre-registration, a multi-round cap of 4 calls, 5 repetitions on each of 204
-  problems, and a current API model. We found no study with all of these, but our search was not
-  systematic.
+- What is new here: the combination, not any one part (pre-registration and a placebo arm are not
+  new: Li and Li; Verma; İşcan): a multi-round cap of 4 calls, a placebo, 5 repetitions on each of
+  204 problems, a current API model and arms interleaved in time. We found no study with all of
+  these, but our search was not systematic.
 
 ### 3. Setup (1 page)
 - Model and settings: `claude-haiku-5-5`, effort medium, adaptive thinking, 32,000 max tokens, no
@@ -153,7 +154,8 @@ Trim to the venue's limit.
 - Every final proof of one problem (`decide +kernel` over m below 2020) needed more than the
   14.3 GB available: checked alone, they were killed at 14.0 GB. The Linux out-of-memory killer
   ended 17 of their 20 final checks, in all four arms, and once the whole run (4 cells
-  interrupted, re-run on resuming; $3.20 charged).
+  interrupted, re-run on resuming; the budget counted them at their worst-case limit, $3.20; their
+  8 recorded calls cost $0.035).
 - Two other final checks were ended by the same events; re-checked alone, both proofs pass (F's
   `aime_1990_p15` in 9.1 s, B's `imo_2019_p1` in 8.5 s). One in-loop check was killed; its cell
   was verified anyway. The registered 300 s timeout fired late in 3 checks during memory stalls.
@@ -223,8 +225,9 @@ Trim to the venue's limit.
 - Released with the paper: code, the registration and its hashes, every record, transcripts of
   prompts and outputs (now in `held_out/artifacts/`, which git ignores: they must be packaged),
   kernel logs, the analysis and re-check scripts.
-- Total spend $17.33 from the records, $20.54 including the $3.20 charged for the 4 cells the crash
-  interrupted (cap $35).
+- Spend at list prices $17.33 from the records, plus $0.035 for the 8 calls the 4 interrupted cells
+  recorded only in their transcripts; $20.54 in the harness's budget, which counted those cells at
+  their worst-case limit of $0.80 each (cap $35).
 
 ### 10. Disclosures
 - This study was designed, coded, run and analysed, and this paper drafted, with the help of Claude

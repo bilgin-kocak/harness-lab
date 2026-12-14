@@ -1,6 +1,6 @@
 # Feedback or just another try? A pre-registered test of Lean's error report against fresh tries, with Claude Haiku 5.5 on miniF2F
 
-**[Authors and affiliations: owner to fill in]**
+**Bilgin Kocak** (ORCID [0000-0002-8240-5604](https://orcid.org/0000-0002-8240-5604))
 
 > **Status: draft v2.1 for the owner, 2026-12-14. Not published, not submitted, not for circulation.**
 > v2 (2026-11-27) was a fresh redraft of v1 (kept in `drafts/PAPER_v1.md`), written to about eight
@@ -593,8 +593,8 @@ In brief, the note records that:
 
 Three notes on the reproduced texts, which are left as they were committed. The registration's
 Authors and Funding fields were blank when it was committed, and filling them in is, by its own
-words, not a deviation; they are left for the owner to fill in, at the head of this paper (authors)
-and in Section 10 (funding). The registration allowed the owner to
+words, not a deviation; the author is given at the head of this paper, and funding is left for the
+owner to fill in, in Section 10. The registration allowed the owner to
 lodge it on OSF before the held-out phase; that was not done (Section 4). D1 calls the three reviews
 made before the resume "independent"; like every review in this study, they were done by separate
 Claude agents, not by people (Appendix E).

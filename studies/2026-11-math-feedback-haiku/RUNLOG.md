@@ -247,3 +247,8 @@ No deviation.
   (quotations, model replies, Lean and kernel messages); the root `README.md` names the
   exception; the record's license note names the htmx library and the rest of the snapshot; the
   upload steps name MIT in step 2 and point to the right steps.
+- **2026-12-14. Author (owner: "Kod MIT kalsın, makaleye de adımı yaz", with the ORCID iD).** The
+  owner confirmed MIT for the code. The paper's author line is "Bilgin Kocak" with ORCID iD
+  0000-0002-8240-5604 (its check digit verified locally; nothing was looked up online), and the
+  Zenodo template's creator has the same iD. No affiliation was given, so the template has none
+  and the paper's "Funding and affiliations" placeholder stays for the owner.

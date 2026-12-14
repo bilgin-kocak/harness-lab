@@ -1,6 +1,6 @@
 # Licenses of this study's files
 
-Chosen by the owner on 2026-12-14.
+Chosen by the owner on 2026-12-14: CC BY 4.0 for the study's files, and MIT kept for the code.
 
 - **Code: MIT.** The `*.py` and `*.sh` files of this directory (including `release/`) and the
   harness under `src/` are under the MIT license in the repository's root `LICENSE`, except the

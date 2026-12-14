@@ -222,3 +222,18 @@ No deviation.
     all are applied. `RESULTS.md`, `d1_report.md` and `OUTLINE.md` corrected in wording only; no
     record or registered number changed. No model call was made; nothing was published beyond the
     pushes to this public branch.
+- **2026-12-14. Zenodo package, prepared and not uploaded (owner: "Zenodo paketini hazırla").**
+  `release/` holds `build_zenodo_package.py` (builds the record's files locally: a `git archive`
+  snapshot, the transcripts archive after its SHA-256 check, a README with the miniF2F notice, and
+  `SHA256SUMS`; with `--verify` it re-checks them from extracted copies), the metadata template and
+  `UPLOAD_STEPS.md` for the owner. Rehearsal builds at `3d437df` and `01c6f5c` passed every check:
+  `REGISTRATION.md` and `analysis.json` match their registered hashes; the transcripts manifest has
+  15,846 files, none missing, mismatched or unlisted; the analysis recomputed from the snapshot
+  alone is byte-identical; key-like strings appear only in the fake tokens under `tests/`. They
+  list 11 release blockers (owner placeholders and draft labels) for the owner. Two review rounds,
+  each finding checked by a refuter: round 1 had 30 findings, 27 confirmed or partly and 3 refuted
+  (Z11, K4, K5) (the subject of commit `01c6f5c`, "30 of 33", is wrong); round 2 had 21, 17
+  confirmed or partly and 4 refuted. All confirmed findings are applied. The record's description
+  now follows the paper's abstract, including the D1 deviation and which way the recounts point;
+  the sandbox rehearsal must not publish, because published sandbox records are public. No model
+  call was made and nothing was sent to Zenodo.

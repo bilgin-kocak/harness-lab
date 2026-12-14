@@ -18,7 +18,7 @@ The transcripts archive (section 2.1) is not public anywhere.
 This package is everything the registration promised to release (`REGISTRATION.md` section 12: "all
 code, records, transcripts of prompts and outputs, and the analysis ... whatever they show"). It
 holds the harness code, the frozen configuration, one record per attempt for every phase (smoke
-test, setup check, held-out run), the transcript of every model call of the smoke test and the
+test, setup check, held-out run), the transcript of every model call that returned in the smoke test and the
 held-out run, Lean's output for every final check that ran Lean, the run logs and kernel evidence
 of the out-of-memory events, the registered analysis script with its output, and the exploratory
 reports. The model was Claude Haiku 5.5 (`claude-haiku-5-5`). It attempted 204 miniF2F problems in
@@ -149,12 +149,14 @@ output is `analysis.json`.
 
 `paper/PAPER.md` (the draft), `paper/OUTLINE.md`, `paper/REFERENCES_CHECK.md` (70,596 bytes),
 `paper/drafts/PAPER_v1.md` (71,258 bytes), `paper/figures/*.svg` (3 figures),
-`paper/make_figures.py` and `paper/build.py` (5,708 bytes).
+`paper/make_figures.py` and `paper/build.py`.
 
-**Note on sizes.** `RUNLOG.md` (appended to at each step), `RESULTS.md`, `d1_report.md`, `paper/PAPER.md`, `paper/OUTLINE.md`, two figures
-and `paper/make_figures.py` were revised for paper v2.1 on 2026-12-14 and change with each
-revision, so their sizes are not given. At commit `0a37ae2` they were: `RUNLOG.md` 15,022 bytes, `RESULTS.md` 29,632, `d1_report.md` 12,920,
-`paper/PAPER.md` 63,380, `paper/OUTLINE.md` 19,170, `paper/make_figures.py` 12,153.
+**Note on sizes.** `RUNLOG.md` (appended to at each step), `RESULTS.md`, `d1_report.md`,
+`paper/PAPER.md`, `paper/OUTLINE.md`, two figures and `paper/make_figures.py` were revised for
+paper v2.1 on 2026-12-14 and change with each revision, and `paper/build.py` changes before
+release (its draft labels), so their sizes are not given. At commit `0a37ae2` they were:
+`RUNLOG.md` 15,022 bytes, `RESULTS.md` 29,632, `d1_report.md` 12,920, `paper/PAPER.md` 63,380,
+`paper/OUTLINE.md` 19,170, `paper/make_figures.py` 12,153, `paper/build.py` 5,708.
 
 ### 2.7 Code
 
@@ -442,7 +444,8 @@ describe the files on 2026-12-14, and several files were still being edited.
 ## 12. Before release (for the owner)
 
 1. Approve the release, and settle the documents' final text (`release/UPLOAD_STEPS.md`, steps 0
-   and 3.1, list the draft labels and placeholders to change; its build lists any left).
+   and 3.1, list the draft labels and placeholders to change; its build lists those left in the
+   files it checks).
 2. Choose a license (section 9). Add a short license note for the data, and the miniF2F notice.
 3. Re-run the privacy scan on the exact archive and the exact commit (section 10).
 4. Upload the archive to a long-term host and put its DOI or URL in section 2.1 and in

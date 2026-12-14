@@ -18,25 +18,34 @@ step that sends something to Zenodo is the owner's.
    accepts more than one license, and Zenodo's help gives this very case (software under MIT,
    documentation under CC-BY): declare the data license and MIT for the code. The API's
    `license` field takes one id, so add the second license in the web form before publishing.
-4. **Citation:** set `CITATION_NOTE` in `build_zenodo_package.py` (the paper, once it exists,
-   and this record's DOI from step 2).
+4. **Citation:** decide the citation text for the record's `README.md`. Its DOI exists only
+   after step 2, so it goes into `CITATION_NOTE` in step 3.1.
 5. **Relabel the drafts** once their text is approved, because the snapshot carries them:
    "not for circulation" and the draft status lines in `paper/PAPER.md`, `RESULTS.md` and
    `paper/build.py`.
 6. **Timing.** Publish the record before, or together with, the paper, so that the paper can
    cite its DOI. A reserved DOI (step 2) lets the paper cite it before publication.
 
-The build lists every placeholder and draft label still left as a "release blocker" in
-`CHECKS.txt`, and with `--release` it refuses to finish while one is left.
+The build lists as "release blockers" in `CHECKS.txt` the placeholders and draft labels it finds
+in `RELEASE_README.md`, `paper/PAPER.md`, `RESULTS.md`, `paper/build.py`, `LICENSE_NOTE`,
+`CITATION_NOTE` and the metadata template. With `--release` it checks them before anything else
+and writes nothing while one is left. It does not check other files: `REGISTRATION.md` (frozen by
+its hash), `RUNLOG.md`, `paper/OUTLINE.md` and `paper/drafts/PAPER_v1.md` keep their labels as
+records of their time, unless the owner decides otherwise.
 
 ## 1. Rehearse on the Zenodo sandbox (optional, recommended)
 
 https://sandbox.zenodo.org is a separate copy of Zenodo for tests: its own account, its own
-tokens, test DOIs that do not resolve, records that can be thrown away. Do steps 2, 4 and 5 there
-with the rehearsal package as built, and check the record page (title, creators, description,
-files, related works). **Skip step 3 on the sandbox:** never commit or push a DOI from the
-sandbox, and do not copy any DOI it shows (the API's `prereserve_doi` prints a real-looking
-`10.5281` prefix even on the sandbox).
+tokens, test DOIs that do not resolve. Do steps 2 and 4 there with the rehearsal package as built
+(in step 4, delete the four files and upload the same ones again), and check the draft in
+**Preview** (title, creators, description, files, related works). Then delete the sandbox draft.
+
+- **Do not press Publish on the sandbox.** Published sandbox records are public: anyone can list
+  them and download their files, and the transcripts are not public anywhere yet. To rehearse
+  publishing, use a sandbox draft without the transcripts archive.
+- **Skip step 3 on the sandbox:** never commit or push a DOI from the sandbox, and do not copy any
+  DOI it shows (the API's `prereserve_doi` prints a real-looking `10.5281` prefix even on the
+  sandbox).
 
 ## 2. Create a draft and reserve the DOI (web interface)
 
@@ -65,19 +74,31 @@ sandbox, and do not copy any DOI it shows (the API's `prereserve_doi` prints a r
    section 2.1 (and `CITATION.cff` if the record should be cited there). In `RELEASE_README.md`
    also remove the Draft banner at the top, replace each statement that the transcripts archive
    is not public or not uploaded (the end of the opening paragraph, the section 2.1 bullet and the
-   last bullet of section 11) with the record's DOI, and mark section 12 as done. Fill the other
-   `[Owner: ...]` placeholders of `paper/PAPER.md` (authors, funding, the Wayback URLs, the
-   earlier report's name).
-2. Commit and push. This commit is the release commit. Push the registration tag if it is still
+   last bullet of section 11) with the record's DOI, and mark section 12 as done.
+2. Fill the other owner placeholders. In `paper/PAPER.md`: authors, funding, the Wayback URLs,
+   the earlier report's name, and Appendix A's note that the authors and funding are "left for
+   the owner to fill in" (say where they now are). In `RESULTS.md`: "Funding and affiliations:
+   [owner to fill in]". In `RELEASE_README.md`: the license (section 9, "owner to choose").
+3. Update the text that is true only before release. In `RELEASE_README.md`: "paper draft in"
+   (opening list), "a draft for the owner" (the `RESULTS.md` row of 2.5), "(the draft)" (2.6),
+   "Nothing has been uploaded" (2.1), and the heading "Documents under revision" (section 11). In
+   `provenance/README.md`: replace the "Not yet done" paragraph with the two Wayback snapshot URLs.
+4. Set `CITATION_NOTE` in `build_zenodo_package.py` to the record's citation with the reserved
+   DOI (and the paper's, once it exists), and `LICENSE_NOTE` if not done in step 0, so that the
+   release commit holds the record's text.
+5. Commit and push. This commit is the release commit. Push the registration tag if it is still
    only local (`provenance/README.md`).
-3. Rebuild the package at that commit, into a new empty folder **outside the repository** (the
-   script refuses a folder inside it, so the transcripts cannot be committed by accident):
+6. Rebuild the package at that commit, into a new empty folder **outside the repository** (the
+   script refuses a folder inside any working tree of the repository, so the transcripts are not
+   committed by accident). Run it with the project's environment (Python 3.12 or later with
+   pydantic 2.7 or later, as `uv sync` sets up), because `--verify` runs the registered analysis
+   with the same interpreter:
 
 ```bash
-python3 studies/2026-11-math-feedback-haiku/release/build_zenodo_package.py --commit <release commit> --version 1.0 --transcripts <path to math-feedback-haiku_transcripts_2026-12-09.tar.gz> --out <new empty folder outside the repository> --verify --release
+uv run python studies/2026-11-math-feedback-haiku/release/build_zenodo_package.py --commit <release commit> --version 1.0 --transcripts <path to math-feedback-haiku_transcripts_2026-12-09.tar.gz> --out <new empty folder outside the repository> --verify --release
 ```
 
-4. Read `CHECKS.txt` in that folder. Stop unless all of these hold:
+7. Read `CHECKS.txt` in that folder. Stop unless all of these hold:
    - "release blockers: 0";
    - the registration's SHA-256 matches, and the snapshot's `analysis.json` matches the
      registered output;
@@ -85,7 +106,7 @@ python3 studies/2026-11-math-feedback-haiku/release/build_zenodo_package.py --co
    - the analysis recomputed from the snapshot alone is byte-identical;
    - the scan found no key-like string in the transcripts, and in the snapshot only under
      `tests/` (`key_pattern_files_outside_tests` is empty; the matches are the fake tokens of the
-     redaction and safety tests, 22 at commit 3d437df);
+     redaction and safety tests, 22 in 9 files at commit 01c6f5c);
    - the email domains are only `anthropic.com` (`noreply@anthropic.com`), `example.invalid` and
      `example.com`, and the session-link files are the two that `RELEASE_README.md` section 10
      names.

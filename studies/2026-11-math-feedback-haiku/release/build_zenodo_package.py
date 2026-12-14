@@ -20,8 +20,11 @@ It writes into --out:
 - outside the upload set: ``zenodo_metadata.json`` (filled from ``zenodo_metadata.template.json``,
   ready for the deposit API), ``UPLOAD_STEPS.md`` and ``CHECKS.txt``.
 
-``CHECKS.txt`` lists the release blockers: owner placeholders and draft labels still in the
-commit's texts or in the record's text. With --release the script stops if there are any.
+``CHECKS.txt`` lists the release blockers: the owner placeholders and draft labels it finds in
+the files named in ``BLOCKER_FILES`` and in the record's own text (``LICENSE_NOTE``,
+``CITATION_NOTE`` and the metadata template). With --release the script checks them first and
+writes nothing if there are any. Other files (``REGISTRATION.md``, which is frozen, ``RUNLOG.md``,
+``paper/OUTLINE.md``, ``paper/drafts/``) are not checked; they keep their labels as records.
 
 With --verify it also extracts both archives into a temporary folder, scans them for key-like
 strings, emails and session links, checks the transcripts' ``MANIFEST.sha256``, checks that the
@@ -50,21 +53,23 @@ TRANSCRIPTS_SHA256 = "88a87fe4015a2b6ff1c23038fccb41b53684ff44bb01f78c242c0a85e4
 REGISTRATION_SHA256 = "6a9a3ed682b77ad4861ec2c453e2ff044c022b6de6802508d157a058cbd754b0"
 ANALYSIS_SHA256 = "cab6a8170487696bc2ba000bf4573fa083e5150d27b860e8941f88190c83e0af"
 
-# The owner sets these two before the release build (UPLOAD_STEPS.md, step 0). They go into the
-# record's README.md.
+# The owner sets these two before the release commit (UPLOAD_STEPS.md, steps 0.3 and 3.1). They go
+# into the record's README.md.
 LICENSE_NOTE = (
     "OWNER: state the license chosen for the records, transcripts and reports (RELEASE_README.md,\n"
     "section 9). The code in the snapshot keeps the repository's MIT license (`LICENSE`)."
 )
-CITATION_NOTE = "OWNER: the paper's citation, once it exists, and this record's DOI."
+CITATION_NOTE = "OWNER: this record's citation with its reserved DOI, and the paper's once it exists."
 
 # Texts of the commit that must not go out as they are (UPLOAD_STEPS.md, step 3).
 BLOCKER_FILES = ("RELEASE_README.md", "paper/PAPER.md", "RESULTS.md", "paper/build.py")
 BLOCKER_PATTERNS = {
-    "owner placeholder": re.compile(r"\[owner:|owner to fill in", re.I),
+    "owner placeholder": re.compile(r"\[owner:|owner to (?:fill in|choose)", re.I),
     "not for circulation": re.compile(r"not\s+for\s+circulation", re.I),
     "draft status line": re.compile(r"status:\s*(?:\*\*)?\s*draft|^\*\*Draft\.", re.I | re.M),
-    "transcripts said to be unpublished": re.compile(r"not\s+(?:uploaded|public)\s+anywhere", re.I),
+    "transcripts said to be unpublished": re.compile(
+        r"not\s+(?:uploaded|public)\s+anywhere|nothing\s+has\s+been\s+uploaded", re.I
+    ),
 }
 
 KEY_PATTERNS = {
@@ -226,7 +231,7 @@ def release_blockers(top: Path, commit: str, generated: dict[str, str]) -> list[
     for name, text in generated.items():
         n = text.count("OWNER:")
         if n:
-            found.append(f"{name} (generated): {n} 'OWNER:' text(s) left")
+            found.append(f"{name}: {n} 'OWNER:' text(s) left")
     return found
 
 
@@ -344,8 +349,17 @@ def main() -> int:
 
     top = Path(git("rev-parse", "--show-toplevel", cwd=HERE)).resolve()
     out = args.out.resolve()
-    if out.is_relative_to(top):
-        raise SystemExit(f"--out must be outside the repository ({top}), so the transcripts cannot be committed")
+    worktrees = [
+        Path(line[len("worktree "):]).resolve()
+        for line in git("worktree", "list", "--porcelain", cwd=top).splitlines()
+        if line.startswith("worktree ")
+    ]
+    inside = next((w for w in [top, *worktrees] if out.is_relative_to(w)), None)
+    if inside is not None:
+        raise SystemExit(
+            f"--out must be outside every working tree of the repository ({inside}), "
+            "so the transcripts cannot be committed"
+        )
     commit = git("rev-parse", "--verify", f"{args.commit}^{{commit}}", cwd=top)
     short = commit[:7]
     if hashlib.sha256(git_show(top, commit, f"{STUDY_REL}/REGISTRATION.md")).hexdigest() != REGISTRATION_SHA256:
@@ -355,6 +369,16 @@ def main() -> int:
     if sha256(args.transcripts) != TRANSCRIPTS_SHA256:
         raise SystemExit(f"{args.transcripts} does not have the recorded SHA-256 {TRANSCRIPTS_SHA256}")
     notice = minif2f_notice(git_show(top, commit, f"{STUDY_REL}/RELEASE_README.md").decode("utf-8"))
+    template = (HERE / "zenodo_metadata.template.json").read_text(encoding="utf-8")
+    template_body = json.dumps(json.loads(template)["metadata"], ensure_ascii=False)
+    blockers = release_blockers(
+        top, commit,
+        {"LICENSE_NOTE and CITATION_NOTE": LICENSE_NOTE + CITATION_NOTE, "zenodo_metadata.template.json": template_body},
+    )
+    if args.release and blockers:
+        print("\n".join(f"  - {b}" for b in blockers), file=sys.stderr)
+        print(f"--release: {len(blockers)} release blocker(s) left; nothing written", file=sys.stderr)
+        return 1
 
     if out.exists() and any(out.iterdir()):
         raise SystemExit(f"{out} is not empty")
@@ -377,7 +401,7 @@ def main() -> int:
     upload.append("SHA256SUMS")
 
     metadata = fill_template(
-        (HERE / "zenodo_metadata.template.json").read_text(encoding="utf-8"),
+        template,
         {"commit": commit, "repo_archive": repo_archive.name, "transcripts_archive": TRANSCRIPTS_NAME,
          "version": args.version},
     )
@@ -385,7 +409,6 @@ def main() -> int:
     (out / "zenodo_metadata.json").write_text(metadata_text, encoding="utf-8")
     shutil.copyfile(HERE / "UPLOAD_STEPS.md", out / "UPLOAD_STEPS.md")
 
-    blockers = release_blockers(top, commit, {"README.md": readme, "zenodo_metadata.json": metadata_text})
     summary = [f"commit {commit}", f"version {args.version}"]
     summary += [f"upload: {name}  {human((out / name).stat().st_size)}  sha256 {sha256(out / name)}" for name in upload]
     summary.append(f"release blockers: {len(blockers)}")
@@ -394,9 +417,6 @@ def main() -> int:
         summary += verify(repo_archive, transcripts, short)
     (out / "CHECKS.txt").write_text("\n".join(summary) + "\n", encoding="utf-8")
     print("\n".join(summary))
-    if args.release and blockers:
-        print(f"--release: {len(blockers)} release blocker(s) left; do not upload these files", file=sys.stderr)
-        return 1
     return 0
 
 

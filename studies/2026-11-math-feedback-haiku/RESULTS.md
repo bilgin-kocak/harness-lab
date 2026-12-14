@@ -1,7 +1,7 @@
 # Results: does showing a failed proof with Lean's report beat fresh tries? (Claude Haiku 5.5, miniF2F)
 
-- **Status: draft for the owner's review, 2026-11-26. Not published.** No claim from this file may
-  be made public until the owner approves it.
+- **Status: final, released with the paper (`paper/PAPER.md`).** Written 2026-11-26, revised for
+  paper v2.1 on 2026-12-14; the owner approved the release on 2026-12-14.
 - **Registration:** `REGISTRATION.md` (commit 64abcd7, 2026-11-25), before any paid call.
 - **Registered result:** `analysis.json` and `analysis_stdout.txt`, the output of `analyze.py`
   run unchanged. Every file of section 11 matches its registered SHA-256.

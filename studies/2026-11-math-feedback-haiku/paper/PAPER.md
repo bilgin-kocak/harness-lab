@@ -2,18 +2,7 @@
 
 **Bilgin Kocak** (ORCID [0000-0002-8240-5604](https://orcid.org/0000-0002-8240-5604))
 
-> **Status: draft v2.1 for the owner, 2026-12-14. Not published, not submitted, not for circulation.**
-> v2 (2026-11-27) was a fresh redraft of v1 (kept in `drafts/PAPER_v1.md`), written to about eight
-> pages plus appendices; v2.1 corrects it after an outside reader's comments (abstract, Section 4's
-> registration record, the cost of the interrupted attempts, thinking in the transcripts, figure
-> layout, notes in Appendices A and D). Every claim needs the owner's approval before it leaves this repository (see "Claims
-> the owner must approve" in `OUTLINE.md`). Numbers come from `../analysis.json` (the registered
-> output), `../RESULTS.md`, `../d1_report.md` and `../d1_report.json`, the re-check files named in
-> the text, the pilot's report and the earlier study's report. Everything not produced by
-> `analyze.py` run unchanged is marked *exploratory (not registered)*; none of it changes a
-> registered reading. Every citation was checked by two agents (`REFERENCES_CHECK.md`); two were not
-> read in full: Holm (1979), checked against catalog records only, and Efron and Tibshirani (1993),
-> against publisher and library records and its table of contents.
+December 2026
 
 ## Abstract
 
@@ -36,7 +25,7 @@ it would read "difference (positive)" if two of F's memory-ended checks had pass
 passes when re-checked and one killed proof that exploratory re-checks indicate very likely could
 not pass within 300 s. Without the 47% of (problem, repetition) pairs run alongside that problem
 (exploratory), F − R4 reads "inconclusive" at +1.6, on 53% of the data.
-Code, records, transcripts and analysis will be released with the paper.
+Code, records, transcripts and analysis are released with this paper.
 
 ## 1. Introduction
 
@@ -207,8 +196,8 @@ their own. On 2026-12-14 that record could be read without an account in two pla
 repository's activity log (push 51783145684, 07:22:22Z) and its public event list (event
 28335764507, 07:22:23Z). GitHub keeps the event list for at most 90 days (so until about
 2027-02-23) and does not say how long it keeps the activity log. We saved both responses
-(`provenance/`), but these are our own copies, not a third party's record. [Owner: add the Wayback
-Machine snapshot URLs of both requests once taken, as `provenance/README.md` asks.] Software Heritage archived the repository on 2026-12-14, the registration commit
+(`provenance/`), but these are our own copies, not a third party's record: the Wayback Machine could not be reached from
+our environment on 2026-12-14, so no third-party copy was made. Software Heritage archived the repository on 2026-12-14, the registration commit
 included (`swh:1:rev:64abcd7d920bb8f702f42db50a726fd8b899943d`); that keeps the commit for good but
 does not date it. A smoke test (3 problems × 4 arms, checking
 from transcripts that each arm sent the registered requests) and a setup check (30 problems × 4
@@ -487,11 +476,20 @@ and analysis with the results, whatever they show; we also release the kernel's 
 and the re-check scripts. The transcripts, which git ignores, are packaged in one archive (64.7 MB, SHA-256
 `88a87fe4015a2b6ff1c23038fccb41b53684ff44bb01f78c242c0a85e42a0beb`), described with the records in
 `RELEASE_README.md`; the transcripts of the 4 interrupted cells begin with the interrupted
-attempt's calls (8 in all), which have no record. [Owner: give the archive's DOI or URL here once it
-is released.] At list prices the study cost $17.33 from the records and $0.035 for those 8 calls
-(calls still running at the stop may also have been billed); the harness's budget, which counted
+attempt's calls (8 in all), which have no record. The archive, with a snapshot of the repository,
+is deposited on Zenodo: https://doi.org/[Owner: Zenodo DOI]. At list prices the study cost
+$17.33 from the records and $0.035 for those 8 calls (calls still running at the stop may also
+have been billed); the harness's budget, which counted
 the 4 interrupted attempts at their worst-case limit of $0.80 each, reached $20.54 against a cap of
 $35.
+
+Every number in this paper comes from `analysis.json` (the registered output), `RESULTS.md`,
+`d1_report.md` and `d1_report.json`, the re-check files named in the text, the pilot's report and the
+earlier report (Harness Lab, 2026). Everything not produced by `analyze.py` run unchanged is marked
+*exploratory (not registered)*; none of it changes a registered reading. Every citation was checked
+against its source by two agents (`paper/REFERENCES_CHECK.md`); two were not read in full: Holm
+(1979), checked against catalog records only, and Efron and Tibshirani (1993), against publisher and
+library records and its table of contents.
 
 ## 10. Disclosures
 
@@ -525,8 +523,8 @@ open-source software used in this study.
 - Fisher, R. A. (1935). *The Design of Experiments*. Oliver and Boyd. Section 21.
 - Forde, J. Z. and Paganini, M. (2019). The Scientific Method in the Science of Machine Learning.
   ICLR 2019 Debugging Machine Learning Models workshop. arXiv:1904.10922.
-- Harness Lab (2026). Lean 4 proving on a pinned miniF2F subset: held-out result. Released with this
-  paper (`docs/results/2026-11-23-math.md`). [Owner: name the report as it will be cited.]
+- Harness Lab (2026). Lean 4 proving on a pinned miniF2F subset: held-out result. Report in the
+  Harness Lab repository (`docs/results/2026-11-23-math.md`), in the snapshot released with this paper.
 - Hofman, J. M., Chatzimparmpas, A., Sharma, A., Watts, D. J., and Hullman, J. (2023).
   Pre-registration for Predictive Modeling. arXiv:2311.18807.
 - Holm, S. (1979). A Simple Sequentially Rejective Multiple Test Procedure. *Scandinavian Journal of
@@ -596,7 +594,7 @@ In brief, the note records that:
 Three notes on the reproduced texts, which are left as they were committed. The registration's
 Authors and Funding fields were blank when it was committed, and filling them in is, by its own
 words, not a deviation; the author is given at the head of this paper, and funding (none) in
-Section 10. The registration allowed the owner to
+Section 10. The registration allowed us to
 lodge it on OSF before the held-out phase; that was not done (Section 4). D1 calls the three reviews
 made before the resume "independent"; like every review in this study, they were done by separate
 Claude agents, not by people (Appendix E).

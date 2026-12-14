@@ -24,7 +24,9 @@ HERE = Path(__file__).resolve().parent
 STUDY = HERE.parent
 OUT = HERE / "figures"
 
-FONT = "Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif"
+# Liberation Sans first: it is TrueType, which Chromium embeds as outlines (the OpenType CFF Inter
+# printed as Type 3 bitmap fonts, which arXiv may reject); Arial has the same metrics.
+FONT = "'Liberation Sans', Arial, Helvetica, 'DejaVu Sans', sans-serif"
 TEXT = "#191919"
 TEXT2 = "#666666"
 GRID = "#e6e6e6"
@@ -67,6 +69,10 @@ class Svg:
     def save(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("\n".join(self.parts + ["</svg>"]) + "\n", encoding="utf-8")
+
+
+# Advance widths (em) of the label characters in Liberation Sans, whose metrics are Arial's.
+LABEL_EM = {"+": 0.584, "\u2212": 0.584, ".": 0.278}
 
 
 def fmt(v: float, digits: int = 1) -> str:
@@ -114,10 +120,18 @@ def forest(svg: Svg, x0, y0, w, rows, lo, hi, step, title, band=None, label_w=15
             f'<circle cx="{X(r["est"]):.1f}" cy="{cy:.1f}" r="5" fill="{c}" '
             f'stroke="{SURFACE}" stroke-width="2"/>'
         )
+        # The label sits on a box of the background's color, so that grid and zero lines do not run
+        # through it. (A halo, a stroke around the glyphs, prints as a Type 3 font.)
+        label = fmt(r["est"])
+        lw = 10.5 * sum(LABEL_EM.get(ch, 0.556) for ch in label) + 4
+        inside = band is not None and -band <= r["est"] <= band
+        svg.add(
+            f'<rect x="{X(r["est"]) - lw / 2:.1f}" y="{cy - 19:.1f}" width="{lw:.1f}" height="11" '
+            f'fill="{BAND if inside else SURFACE}"/>'
+        )
         svg.add(
             f'<text x="{X(r["est"]):.1f}" y="{cy - 10:.1f}" font-size="10.5" fill="{TEXT}" '
-            f'text-anchor="middle" paint-order="stroke" stroke="{SURFACE}" stroke-width="3" '
-            f'stroke-linejoin="round">{esc(fmt(r["est"]))}</text>'
+            f'text-anchor="middle">{esc(label)}</text>'
         )
     if note:
         svg.text(x0, top + plot_h + 52, note, size=10, color=TEXT2)

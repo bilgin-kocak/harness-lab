@@ -23,11 +23,12 @@ step that sends something to Zenodo is the owner's.
    documentation under CC-BY): declare both, *Creative Commons Attribution 4.0 International* and
    *MIT License*. The API's `license` field takes one id, so add MIT in the web form before
    publishing.
-4. **Citation:** decide the citation text for the record's `README.md`. Its DOI exists only
-   after step 2, so it goes into `CITATION_NOTE` in step 3.4.
-5. **Relabel the drafts** once their text is approved, because the snapshot carries them:
-   "not for circulation" and the draft status lines in `paper/PAPER.md`, `RESULTS.md` and
-   `paper/build.py`.
+4. **Citation:** set on 2026-12-14 in `CITATION_NOTE` (`build_zenodo_package.py`): creator, year,
+   title, *[Data set]*, Zenodo, DOI. The year and the DOI are placeholders until step 3.
+5. **Draft labels:** removed on 2026-12-14, after the owner approved the release, from
+   `paper/PAPER.md`, `RESULTS.md`, `paper/build.py` and `RELEASE_README.md`. The only placeholders
+   left are `[Owner: Zenodo DOI]` (the paper's section 9, `RELEASE_README.md` twice,
+   `CITATION_NOTE`) and `[Owner: publication year]` (`CITATION_NOTE`); `set_doi.py` fills both.
 6. **Timing.** Publish the record before, or together with, the paper, so that the paper can
    cite its DOI. A reserved DOI (step 2) lets the paper cite it before publication.
 
@@ -76,22 +77,23 @@ tokens, test DOIs that do not resolve. Do steps 2 and 4 there with the rehearsal
 
 ## 3. Put the DOI into the repository, then rebuild the package
 
-1. Fill the DOI and URL placeholders: `paper/PAPER.md` section 9 and `RELEASE_README.md`
-   section 2.1 (and `CITATION.cff` if the record should be cited there). In `RELEASE_README.md`
-   also remove the Draft banner at the top, replace each statement that the transcripts archive
-   is not public or not uploaded (the end of the opening paragraph, the section 2.1 bullet and the
-   last bullet of section 11) with the record's DOI, and mark section 12 as done.
-2. Fill the other owner placeholders in `paper/PAPER.md` (the author line, funding and
-   competing interests are filled): the Wayback URLs and the earlier report's name.
-3. Update the text that is true only before release. In `RELEASE_README.md`: "paper draft in"
-   (opening list), "a draft for the owner" (the `RESULTS.md` row of 2.5), "(the draft)" (2.6),
-   "Nothing has been uploaded" (2.1), and the heading "Documents under revision" (section 11). In
-   `provenance/README.md`: replace the "Not yet done" paragraph with the two Wayback snapshot URLs.
-4. In `CITATION_NOTE` in `build_zenodo_package.py`, replace the `OWNER:` line with the year of
-   publication and the reserved DOI (and add the paper's citation, once it exists), so that the
-   release commit holds the record's text.
-5. Commit and push. This commit is the release commit. Push the registration tag if it is still
-   only local (`provenance/README.md`).
+1. From the repository root, write the reserved DOI into the files (it refuses a sandbox DOI and
+   anything that is not `10.5281/zenodo.<number>`; `--year` is the year you will publish, by
+   default the current one; try `--dry-run` first if you like):
+
+```bash
+python studies/2026-11-math-feedback-haiku/release/set_doi.py 10.5281/zenodo.<number>
+```
+
+2. Check the change with `git diff`: the DOI appears in `paper/PAPER.md` (section 9),
+   `RELEASE_README.md` (the opening paragraph and section 2.1) and `CITATION_NOTE`, with the year.
+3. Rebuild the paper's PDF, so that the copy for arXiv carries the DOI:
+   `python studies/2026-11-math-feedback-haiku/paper/build.py` (writes `paper/build/PAPER_full.pdf`,
+   which git ignores).
+4. (Optional, before about 2027-02-23.) If you took the Wayback Machine snapshots of the two
+   GitHub API requests, put their URLs in `provenance/README.md` in place of the "Not yet done"
+   paragraph, and push the registration tag if it is still only local.
+5. Commit and push. This commit is the release commit.
 6. Rebuild the package at that commit, into a new empty folder **outside the repository** (the
    script refuses a folder inside any working tree of the repository, so the transcripts are not
    committed by accident). Run it with the project's environment (Python 3.12 or later with
@@ -127,8 +129,9 @@ Keep the draft itself: it holds the reserved DOI. In it:
 
 ## 5. Publish (treat as irreversible)
 
-Press **Publish** only after the owner has approved the text. Before that, set **Publication
-date** to the day you publish: Zenodo pre-fills the day the draft was created, and the citation
+The owner approved the release on 2026-12-14; pressing **Publish** is the owner's own action in
+the owner's account. Before that, set **Publication date** to the day you publish (in the year
+given to `set_doi.py`): Zenodo pre-fills the day the draft was created, and the citation
 shows that date.
 
 Once published, the record and its files are public and the DOI is registered. Zenodo's help
@@ -143,7 +146,8 @@ metadata (description, related works) can be edited at any time without a new ve
 
 1. Check that `https://doi.org/<DOI>` opens the record and that the files download.
 2. Download the files from the record and run `sha256sum -c SHA256SUMS` on them.
-3. When the paper has an arXiv id, edit the record's metadata: add a related work with relation
+3. Submit the paper to arXiv: `ARXIV_SUBMISSION.md` in this folder.
+4. When the paper has an arXiv id, edit the record's metadata: add a related work with relation
    *Is supplement to*, type *Preprint*, and the arXiv id, and update the notes. This changes the
    metadata only, not the files, and keeps the DOI.
 
@@ -179,8 +183,8 @@ python3 -c "import json; d=json.load(open('deposition.json')); print(d['id'], d[
 ```
 
 Send the metadata (`ID` is the first value printed above). `zenodo_metadata.json` has no
-`_comment` key; resolve every `OWNER:` text in the template and rebuild first, so that
-`grep -c 'OWNER:' zenodo_metadata.json` prints 0. Add `"publication_date": "YYYY-MM-DD"` (the
+`_comment` key and no owner text: use the one built with `--release` (step 3), whose
+`CHECKS.txt` says "release blockers: 0". Add `"publication_date": "YYYY-MM-DD"` (the
 day you will publish) to its `metadata`, or set it in the form before publishing.
 
 ```bash

@@ -1,16 +1,18 @@
 # Release package: the Haiku feedback study (`2026-11-math-feedback-haiku`)
 
-**Draft. No formal release (no DOI, no announcement), and the owner has not approved one.** The
-repository is public, so every file of this package that git tracks is already readable on the
-branch `claude/bold-goldberg-ir2hpm`: the records, reservations, analysis, code, reports and paper
-drafts, and since 2026-12-14 also this README and `provenance/`. Software Heritage keeps a permanent
+**Release approved by the owner on 2026-12-14.** The release is the Zenodo record
+https://doi.org/[Owner: Zenodo DOI]: the transcripts archive, a snapshot of the repository at the
+release commit, a README and checksums (`release/UPLOAD_STEPS.md`). The repository is public, so
+every file of this package that git tracks is also readable on the branch
+`claude/bold-goldberg-ir2hpm`: the records, reservations, analysis, code, reports and paper, and
+since 2026-12-14 also this README and `provenance/`. Software Heritage keeps a permanent
 copy of the repository as it stood on 2026-12-14 before these were added (snapshot
 `swh:1:snp:d5eb2fa0be344897deb6ec9d1caa5327f1bfbcf1`): the records, the analysis and the v2 paper.
-The transcripts archive (section 2.1) is not public anywhere.
+The transcripts archive (section 2.1) is not in git; it is published only in the Zenodo record.
 
 - Written 2026-12-14. Every count, size and hash below was measured on that day on the files named,
   unless it says it was taken from another file.
-- The study: `REGISTRATION.md` (registered 2026-11-25), results in `RESULTS.md`, paper draft in
+- The study: `REGISTRATION.md` (registered 2026-11-25), results in `RESULTS.md`, the paper in
   `paper/PAPER.md`.
 
 ## 1. What this package is, and what it is not
@@ -76,11 +78,10 @@ Git ignores `artifacts/` (`.gitignore`), so the transcripts are packaged in one 
     before compiling it (F `amc12a_2021_p25` rep 0, F `amc12a_2020_p25` rep 3, P `amc12a_2021_p12`
     rep 2).
   - The smoke test's 12 cells hold the same 4 files each: 12 transcripts, 20 calls.
-- **[Owner: the archive's DOI or URL, once it is uploaded.]** The archive is not uploaded anywhere. Its known copies are the one sent to the owner on
-  2026-12-09 and one in the preparing session's temporary folder, which a restart can clear. Keep a
-  durable copy. `release/build_zenodo_package.py` builds the files for a Zenodo record (the archive,
-  a snapshot of the repository, a README and checksums) and checks them; `release/UPLOAD_STEPS.md`
-  gives the steps. Nothing has been uploaded.
+- **Where it is:** the Zenodo record https://doi.org/[Owner: Zenodo DOI], with a snapshot of the
+  repository, a README and checksums. `release/build_zenodo_package.py` builds and checks those
+  files; `release/UPLOAD_STEPS.md` gives the steps. Before the upload its known copies were the one
+  sent to the owner on 2026-12-09 and one in the preparing session's temporary folder.
 
 ### 2.2 Records (in git)
 
@@ -140,21 +141,21 @@ those hashes.
 | `recheck.py`, `recheck_differing.json`, `recheck_sample.json`, `recheck_killed.json`, `recheck_kernel_oom.txt` | 8,578; 254,160; 154,232; 12,282; 75,872 | Lean re-checks of recorded proofs (exploratory) |
 | `recheck_heavy_cpu.py`, `recheck_heavy_cpu.json`, `recheck_heavy_cpu_450.json`, `recheck_heavy_cpu_v1_discarded.json` | 10,398; 9,317; 14,193; 2,931 | CPU-time measurements of F's proofs of `mathd_numbertheory_451` (exploratory) |
 | `recheck_speed.py`, `recheck_speed.json` | 6,081; 55,504 | Re-timing of 72 final checks (exploratory) |
-| `RESULTS.md` | see 2.6 | The results report, a draft for the owner |
+| `RESULTS.md` | see 2.6 | The results report |
 
 There is no `results.json` (the protocol's own descriptive report) in this directory. The registered
 output is `analysis.json`.
 
 ### 2.6 Paper
 
-`paper/PAPER.md` (the draft), `paper/OUTLINE.md`, `paper/REFERENCES_CHECK.md` (70,596 bytes),
+`paper/PAPER.md` (the paper), `paper/OUTLINE.md` (the outline, kept as written), `paper/REFERENCES_CHECK.md` (70,596 bytes),
 `paper/drafts/PAPER_v1.md` (71,258 bytes), `paper/figures/*.svg` (3 figures),
 `paper/make_figures.py` and `paper/build.py`.
 
 **Note on sizes.** `RUNLOG.md` (appended to at each step), `RESULTS.md`, `d1_report.md`,
-`paper/PAPER.md`, `paper/OUTLINE.md`, two figures and `paper/make_figures.py` were revised for
-paper v2.1 on 2026-12-14 and change with each revision, and `paper/build.py` changes before
-release (its draft labels), so their sizes are not given. At commit `0a37ae2` they were:
+`paper/PAPER.md`, `paper/OUTLINE.md`, the figures and `paper/make_figures.py` were revised on
+2026-12-14 (paper v2.1, then the figures' font for print) and change with each revision, and `paper/build.py` lost its draft
+labels for release the same day, so their sizes are not given. At commit `0a37ae2` they were:
 `RUNLOG.md` 15,022 bytes, `RESULTS.md` 29,632, `d1_report.md` 12,920, `paper/PAPER.md` 63,380,
 `paper/OUTLINE.md` 19,170, `paper/make_figures.py` 12,153, `paper/build.py` 5,708.
 
@@ -391,7 +392,7 @@ Claude session links (`claude.ai/code/session_`) were counted separately: 0 in t
 the tracked files (`snapshot_heldout.sh` line 31, the trailer it writes) and 1 in `provenance/`
 (the commit message saved in `swh_revision_64abcd7.json`).
 
-**What remains, on purpose or for the owner to decide:**
+**What remains, on purpose:**
 
 - **Container paths.** Lean's messages name its temporary check file
   (`/tmp/harnesslab-lean-<random>/Candidate.lean`). The last line of `analysis_stdout.txt` names
@@ -407,8 +408,9 @@ the tracked files (`snapshot_heldout.sh` line 31, the trailer it writes) and 1 i
   keep findings out of the transcripts archive and out of later commits, not out of this history.
 - **`provenance/`** saves GitHub API responses that name the repository's owner account.
 
-**The scan must be re-run on the exact archive and the exact commit before release.** These counts
-describe the files on 2026-12-14, and several files were still being edited.
+**The scan is re-run on the exact archive and the exact release commit** by
+`release/build_zenodo_package.py --verify` (its `CHECKS.txt`, `release/UPLOAD_STEPS.md` step 3).
+The counts above describe the files on 2026-12-14, while several files were still being edited.
 
 ## 11. Known issues
 
@@ -431,25 +433,29 @@ describe the files on 2026-12-14, and several files were still being edited.
   list prices (the sum of their `cost_usd`). A call still running at the kill would not be in the
   transcript, so whether more was billed is not known. Spend: $17.334865 in the records (smoke
   $0.054594, setup check $0.270119, held-out $17.010152), $20.538705 with the $3.20384.
-- **Documents under revision.** `RESULTS.md`, `d1_report.md`, `paper/PAPER.md`, `paper/OUTLINE.md`,
-  two figures and `paper/make_figures.py` were revised for paper v2.1 on 2026-12-14. The records,
-  transcripts, analysis and evidence files did not change.
-- **The archive is not uploaded anywhere** (section 2.1): keep a durable copy.
+- **Documents revised after the run.** `RESULTS.md`, `d1_report.md`, `paper/PAPER.md`,
+  `paper/OUTLINE.md`, the figures and `paper/make_figures.py` were revised on 2026-12-14 (paper
+  v2.1; then the figures' font, so that the PDF embeds outline fonts, with the same numbers), and the paper, `RESULTS.md`, `paper/build.py` and this README lost their draft labels
+  for release the same day. The records, transcripts, analysis and evidence files did not change.
 
-## 12. Before release (for the owner)
+## 12. Release steps
 
-1. Approve the release, and settle the documents' final text (`release/UPLOAD_STEPS.md`, steps 0
-   and 3.1, list the draft labels and placeholders to change; its build lists those left in the
-   files it checks).
-2. Choose a license (section 9). Done on 2026-12-14: MIT for the code, CC BY 4.0 for the rest
+1. **Final text: done on 2026-12-14.** The owner approved the release; the paper, `RESULTS.md`,
+   `paper/build.py` and this README lost their draft labels. The Zenodo DOI exists only once the
+   owner reserves it; `release/set_doi.py` writes it, with the year of publication, into every
+   file that needs it at once.
+2. **License: done on 2026-12-14** (section 9): MIT for the code, CC BY 4.0 for the rest
    (`LICENSE.md`); the Zenodo record's README carries the miniF2F notice.
-3. Re-run the privacy scan on the exact archive and the exact commit (section 10).
-4. Upload the archive to a long-term host and put its DOI or URL in section 2.1 and in
-   `paper/PAPER.md` section 9 (for Zenodo: `release/UPLOAD_STEPS.md`).
-5. Commit this README with the release, and name the release commit here.
+3. **Privacy scan** on the exact archive and the exact release commit: run by
+   `release/build_zenodo_package.py --verify` (section 10).
+4. **Zenodo (the owner's account):** reserve the DOI, run `release/set_doi.py`, commit and push
+   (the release commit), build with `--verify --release`, upload and publish
+   (`release/UPLOAD_STEPS.md`, steps 2 to 6). The record names the release commit: the snapshot's
+   folder name and the GitHub link in its metadata.
+5. **arXiv (the owner's account), after the Zenodo record:** `release/ARXIV_SUBMISSION.md`.
 6. Before about 2027-02-23, when GitHub's event list drops the registration's push: take the
    Wayback Machine snapshots and push the tag `prereg-math-feedback-haiku`
-   (`provenance/README.md`).
+   (`provenance/README.md`). Optional for the paper, which says no third-party copy was made.
 7. Keep the release commit reachable from `main` with a merge commit (no squash, no rebase), or at
    least with a tag, so that the commits named in the paper stay in the history.
 

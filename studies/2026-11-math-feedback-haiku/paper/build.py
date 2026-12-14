@@ -11,7 +11,7 @@ Usage (repository root; pandoc optional)::
 
 Writes `build/PAPER_full.md` and, if pandoc is installed, `build/PAPER_full.html` (standalone,
 figures embedded) next to this script; if node and playwright are also available, it prints that
-page to `build/PAPER_full.pdf` (A4, page numbers, a "draft, not for circulation" footer).
+page to `build/PAPER_full.pdf` (A4, page numbers in the footer).
 """
 
 from __future__ import annotations
@@ -72,7 +72,7 @@ def main() -> int:
         subprocess.run(
             [pandoc, "PAPER_full.md", "-f", "gfm", "-t", "html5", "--standalone", "--embed-resources",
              "--resource-path", str(HERE), "--include-in-header", "style.html",
-             "--metadata", "pagetitle=Paper draft (not for circulation)", "-o", "PAPER_full.html"],
+             "--metadata", "pagetitle=Feedback or just another try? (paper with Appendix A)", "-o", "PAPER_full.html"],
             cwd=out, check=True,
         )
         print(f"wrote {out / 'PAPER_full.html'}")
@@ -128,7 +128,7 @@ const path = require('path');
     displayHeaderFooter: true,
     headerTemplate: '<div></div>',
     footerTemplate: '<div style="font-size:8px;width:100%;text-align:center;color:#555;font-family:serif">' +
-      'Draft for the owner, not for circulation &middot; page <span class="pageNumber"></span> of ' +
+      'Page <span class="pageNumber"></span> of ' +
       '<span class="totalPages"></span></div>',
   });
   await browser.close();

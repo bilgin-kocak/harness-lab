@@ -53,8 +53,9 @@ TRANSCRIPTS_SHA256 = "88a87fe4015a2b6ff1c23038fccb41b53684ff44bb01f78c242c0a85e4
 REGISTRATION_SHA256 = "6a9a3ed682b77ad4861ec2c453e2ff044c022b6de6802508d157a058cbd754b0"
 ANALYSIS_SHA256 = "cab6a8170487696bc2ba000bf4573fa083e5150d27b860e8941f88190c83e0af"
 
-# LICENSE_NOTE states the owner's choice of 2026-12-14; the owner completes CITATION_NOTE before
-# the release commit (UPLOAD_STEPS.md, step 3.4). Both go into the record's README.md.
+# LICENSE_NOTE states the owner's choice of 2026-12-14. CITATION_NOTE's DOI and year are filled by
+# release/set_doi.py before the release commit (UPLOAD_STEPS.md, step 3). Both go into the record's
+# README.md.
 LICENSE_NOTE = (
     "The code (the `*.py` and `*.sh` files and `src/`) is under the MIT license (`LICENSE` at the\n"
     "repository's root), except the bundled htmx library (Zero-Clause BSD,\n"
@@ -65,10 +66,12 @@ LICENSE_NOTE = (
     "the repository's MIT `LICENSE`. `LICENSE.md` in the study folder gives the details."
 )
 CITATION_NOTE = (
-    "Kocak, Bilgin. Feedback or just another try? Records, transcripts and code of a pre-registered\n"
-    "test of Lean's error report against fresh tries (Claude Haiku 5.5, miniF2F) [Data set]. Zenodo.\n"
-    "OWNER: the year of publication and the reserved DOI (UPLOAD_STEPS.md, step 3), and the paper's\n"
-    "citation once it exists."
+    "Kocak, Bilgin ([Owner: publication year]). Feedback or just another try? Records, transcripts\n"
+    "and code of a pre-registered test of Lean's error report against fresh tries (Claude Haiku 5.5,\n"
+    "miniF2F) [Data set]. Zenodo. https://doi.org/[Owner: Zenodo DOI]\n"
+    "\n"
+    "The paper's sources are in the snapshot's `paper/` folder; its citation is added to this record\n"
+    "as a related work once the paper has an identifier."
 )
 
 # Texts of the commit that must not go out as they are (UPLOAD_STEPS.md, step 3).
@@ -239,9 +242,9 @@ def release_blockers(top: Path, commit: str, generated: dict[str, str]) -> list[
             if lines:
                 found.append(f"{STUDY_REL}/{rel}: {label}, line(s) {lines}")
     for name, text in generated.items():
-        n = text.count("OWNER:")
+        n = text.count("OWNER:") + len(re.findall(r"\[owner:", text, re.I))
         if n:
-            found.append(f"{name}: {n} 'OWNER:' text(s) left")
+            found.append(f"{name}: {n} owner placeholder(s) left")
     return found
 
 

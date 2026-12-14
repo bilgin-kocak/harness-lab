@@ -498,7 +498,8 @@ $35.
 This study was designed, coded, run and analysed, and this paper drafted, with the help of Claude, a
 model by Anthropic; the model under test, Claude Haiku 5.5, is also Anthropic's. The independent
 reviews and recomputations described in Appendix E were done by separate Claude agents with their
-own code, not by people. [Funding and affiliations: owner to fill in.]
+own code, not by people. No funding was received. [Owner: affiliation, or none, and any competing
+interests.]
 
 ## References
 
@@ -593,8 +594,8 @@ In brief, the note records that:
 
 Three notes on the reproduced texts, which are left as they were committed. The registration's
 Authors and Funding fields were blank when it was committed, and filling them in is, by its own
-words, not a deviation; the author is given at the head of this paper, and funding is left for the
-owner to fill in, in Section 10. The registration allowed the owner to
+words, not a deviation; the author is given at the head of this paper, and funding (none) in
+Section 10. The registration allowed the owner to
 lodge it on OSF before the held-out phase; that was not done (Section 4). D1 calls the three reviews
 made before the resume "independent"; like every review in this study, they were done by separate
 Claude agents, not by people (Appendix E).

@@ -9,7 +9,8 @@ step that sends something to Zenodo is the owner's.
 
 1. **Approve the claims.** The record's description (`description` in
    `zenodo_metadata.template.json`) states the result in the words of the paper's abstract. It
-   must change if the abstract does.
+   must change if the abstract does. Approved by the owner on 2026-12-14, as it stands at commit
+   `5331795`; any later change to it needs the owner's approval again.
 2. **Creators.** Name, affiliation and ORCID iD for each author, in citation order. Put them in
    the template, not only in the web form, so the record's text is in git. Set on 2026-12-14:
    Kocak, Bilgin, the only creator, ORCID iD 0000-0002-8240-5604; no affiliation was given (add an
@@ -80,10 +81,10 @@ tokens, test DOIs that do not resolve. Do steps 2 and 4 there with the rehearsal
    also remove the Draft banner at the top, replace each statement that the transcripts archive
    is not public or not uploaded (the end of the opening paragraph, the section 2.1 bullet and the
    last bullet of section 11) with the record's DOI, and mark section 12 as done.
-2. Fill the other owner placeholders. In `paper/PAPER.md` (the author line is filled): funding and
-   affiliations (Section 10), the Wayback URLs, the earlier report's name, and Appendix A's note
-   that funding is "left for the owner to fill in" (say where it now is). In `RESULTS.md`: "Funding and affiliations:
-   [owner to fill in]".
+2. Fill the other owner placeholders. In `paper/PAPER.md` (the author line and "no funding" are
+   filled): the affiliation and competing interests (Section 10), the Wayback URLs and the
+   earlier report's name. In `RESULTS.md`: "Affiliation and competing interests: [owner to fill
+   in]".
 3. Update the text that is true only before release. In `RELEASE_README.md`: "paper draft in"
    (opening list), "a draft for the owner" (the `RESULTS.md` row of 2.5), "(the draft)" (2.6),
    "Nothing has been uploaded" (2.1), and the heading "Documents under revision" (section 11). In

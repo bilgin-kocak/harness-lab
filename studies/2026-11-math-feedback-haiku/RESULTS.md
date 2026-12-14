@@ -405,6 +405,6 @@ records where D1's expectations were wrong.
 
 - This study was designed, coded, run and analysed with the help of Claude, a model by Anthropic;
   the model under test is also Anthropic's.
-- Funding and affiliations: [owner to fill in].
+- Funding: none. Affiliation and competing interests: [owner to fill in].
 - If the results are released, all code, records, transcripts of prompts and outputs, and the
   analysis are released with them, whatever they show.

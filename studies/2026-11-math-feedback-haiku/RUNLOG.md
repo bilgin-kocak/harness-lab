@@ -252,3 +252,8 @@ No deviation.
   0000-0002-8240-5604 (its check digit verified locally; nothing was looked up online), and the
   Zenodo template's creator has the same iD. No affiliation was given, so the template has none
   and the paper's "Funding and affiliations" placeholder stays for the owner.
+- **2026-12-14. Funding and the record's description (owner: "Fon yok, kurum da yok; açıklamayı
+  onaylıyorum").** The paper's Section 10 and `RESULTS.md` now say no funding was received. The
+  owner approved the Zenodo description as it stands at `5331795`. The affiliation is left open
+  while the owner considers naming Annealab; the paper and `RESULTS.md` keep a placeholder for the
+  affiliation and any competing interests.

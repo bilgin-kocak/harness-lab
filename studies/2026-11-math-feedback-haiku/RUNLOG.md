@@ -293,3 +293,11 @@ No deviation.
   removed): `set_doi.py` with the fake DOI `10.5281/zenodo.0000000`, then
   `build_zenodo_package.py --verify --release` gave "release blockers: 0" and every check passed,
   and `arxiv_metadata.py` printed "All checks passed." after the PDF rebuild.
+- **2026-12-14. Check of the fixes in `a6a4156`** (two checkers, each with a refuter): 3 findings,
+  all confirmed or partly, all applied. `set_doi.py` now checks, on every path and before writing,
+  that each file ends up holding the DOI as often as expected (the paper once, `RELEASE_README.md`
+  twice, `CITATION_NOTE` once), so a placeholder edited away by hand is caught; the paper's sources
+  sentence names `REGISTRATION.md` and `DEVIATIONS.md`; `RELEASE_README.md` section 10 names the
+  six token formats the release build re-scans and the two names it does not. The draft package
+  built at `a6a4156` as step 0.7 says passed every check, with only the DOI and year placeholders
+  as release blockers.

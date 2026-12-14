@@ -28,8 +28,10 @@ STUDY = Path(__file__).resolve().parent.parent
 DOI_TOKEN = "[Owner: Zenodo DOI]"
 YEAR_TOKEN = "[Owner: publication year]"
 
-# Files, relative to the study folder, that carry a placeholder.
-FILES = ("paper/PAPER.md", "RELEASE_README.md", "release/build_zenodo_package.py")
+# Files, relative to the study folder, that carry a placeholder, and how many times each must hold
+# the DOI once it is written.
+EXPECTED_DOIS = {"paper/PAPER.md": 1, "RELEASE_README.md": 2, "release/build_zenodo_package.py": 1}
+FILES = tuple(EXPECTED_DOIS)
 # In these, no "[Owner:" text of any kind may be left. (build_zenodo_package.py names the pattern
 # in its own code, so only its two tokens are checked.)
 NO_OWNER_TEXT = ("paper/PAPER.md", "RELEASE_README.md")
@@ -79,12 +81,13 @@ def main() -> int:
         sys.exit(f"refused: the files already hold a different DOI {other}; nothing was written. "
                  "Check them with git diff and restore the placeholders first.")
     if total[DOI_TOKEN] == 0 and total[YEAR_TOKEN] == 0:
-        missing = [rel for rel, d in found.items() if doi not in d]
-        if not missing:
+        wrong = {rel: DOI_RE.findall(t).count(doi) for rel, t in texts.items()
+                 if DOI_RE.findall(t).count(doi) != EXPECTED_DOIS[rel]}
+        if not wrong:
             print(f"nothing to do: no placeholder left, and {doi} is already in every file")
             return 0
-        sys.exit(f"refused: no placeholder left, but {doi} is missing from {missing}. "
-                 "Check the files with git diff.")
+        sys.exit(f"refused: no placeholder left, but {doi} appears {wrong} times instead of "
+                 f"{EXPECTED_DOIS}. Check the files with git diff.")
 
     for rel, text in texts.items():
         new = text.replace(DOI_TOKEN, doi).replace(YEAR_TOKEN, str(args.year))
@@ -98,12 +101,21 @@ def main() -> int:
             sys.exit(f"refused: {rel} would still hold {left}; nothing was written")
         texts[rel] = new
 
+    # Every file must end up with the DOI as often as expected, also when a placeholder was edited
+    # away by hand.
+    wrong = {rel: DOI_RE.findall(t).count(doi) for rel, t in texts.items()
+             if DOI_RE.findall(t).count(doi) != EXPECTED_DOIS[rel]}
+    if wrong:
+        sys.exit(f"refused: {doi} would appear {wrong} times instead of {EXPECTED_DOIS}; "
+                 "nothing was written. Check the files with git diff.")
+
     if args.dry_run:
         print("dry run: nothing written")
         return 0
     for rel, text in texts.items():
         (STUDY / rel).write_text(text, encoding="utf-8")
-    print(f"wrote DOI {doi} and year {args.year}; no placeholder left. Next: UPLOAD_STEPS.md, step 3.")
+    what = f"DOI {doi} and year {args.year}" if total[DOI_TOKEN] else f"year {args.year} (the DOI was there)"
+    print(f"wrote {what}; no placeholder left. Next: UPLOAD_STEPS.md, step 3.2.")
     return 0
 
 

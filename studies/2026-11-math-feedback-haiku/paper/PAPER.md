@@ -487,7 +487,8 @@ $35.
 The study's numbers come from `analysis.json` (the registered output), `RESULTS.md`, `d1_report.md`
 and `d1_report.json`, the re-check files named in the text, the records (Figure 2 and the per-call
 counts of Section 5.3, computed by `paper/make_figures.py`), `RELEASE_README.md` (the transcripts
-and the archive), `provenance/` and `RUNLOG.md` (the registration's push and the run's times), the
+and the archive), `provenance/` and `RUNLOG.md` (the registration's push and the run's times),
+`REGISTRATION.md` and `DEVIATIONS.md` (the design and the machine; both in Appendix A), the
 pilot's report (`studies/2026-11-math-pilot/REPORT.md` in the released snapshot) and the earlier
 report (Harness Lab, 2026); numbers about other work come from the works cited. Everything not
 produced by `analyze.py` run unchanged is marked *exploratory (not registered)*; none of it changes

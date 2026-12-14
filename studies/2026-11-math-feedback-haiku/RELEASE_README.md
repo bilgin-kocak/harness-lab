@@ -417,10 +417,11 @@ the tracked files (`snapshot_heldout.sh` line 31, the trailer it writes) and 1 i
   keep findings out of the transcripts archive and out of later commits, not out of this history.
 - **`provenance/`** saves GitHub API responses that name the repository's owner account.
 
-**A scan for key-like strings (the token formats above), email domains and session links is
-re-run on the exact archive and the exact release commit** by
-`release/build_zenodo_package.py --verify` (its `CHECKS.txt`, `release/UPLOAD_STEPS.md` step 3);
-local paths and request ids, which remain on purpose, are not re-counted. The counts above describe
+**A scan for key-like strings (`sk-ant-`, `sk-`, `api_key=`, `Bearer`, `ghp_`, `github_pat_`),
+email domains and session links is re-run on the exact archive and the exact release commit** by
+`release/build_zenodo_package.py --verify` (its `CHECKS.txt`, `release/UPLOAD_STEPS.md` step 3).
+Not re-counted: the names `x-api-key` and `ANTHROPIC_API_KEY` (a real key in either place starts
+with `sk-ant-`, which is counted), and local paths and request ids, which remain on purpose. The counts above describe
 the files on 2026-12-14, while several files were still being edited.
 
 ## 11. Known issues

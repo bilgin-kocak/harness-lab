@@ -355,3 +355,14 @@ No deviation.
   suggested changes to the abstract, Section 5.4, two worked examples, branding and affiliation, and
   the website title and post change claims or framing; they are drafted for the owner and not
   applied.
+- **2026-12-14. v2.2 fixes checked.** Two agents rebuilt the paper from a9a81b2 and compared old and new
+  PDFs word by word: every difference is one of the intended fixes, no number changed, 29 pages, no
+  table split, no math span, no stray list. Their findings are applied: Appendix E no longer calls
+  `recheck.py` the registered verifier (it is a script written after the run that runs the registered
+  verifier), says "own code" only for the recomputation and the first round of reviews, and drops a
+  repeated sentence; page 1 links the repository tree at 7a841b6 and names the study folder; the
+  Appendix A note says "every review described in Appendix E"; `set_doi.py`, `UPLOAD_STEPS.md`,
+  `RELEASE_README.md` and `ARXIV_SUBMISSION.md` note the second DOI on page 1 and v2.2. Open, for
+  the owner: commit 7a841b6 is held only by this branch; `ARXIV_SUBMISSION.md` step 1.4 asks the owner
+  to tag it or merge the branch without squashing before the arXiv submission (a tag push from here
+  was refused earlier).

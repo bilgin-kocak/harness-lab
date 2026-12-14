@@ -100,7 +100,8 @@ tokens, test DOIs that do not resolve. Do steps 2 and 4 there with the draft pac
 python studies/2026-11-math-feedback-haiku/release/set_doi.py 10.5281/zenodo.<number>
 ```
 
-2. Check the change with `git diff`: the DOI appears in `paper/PAPER.md` (section 9),
+2. Check the change with `git diff`: the DOI appears in `paper/PAPER.md` (section 9; since paper
+   v2.2 also on page 1, written by hand, so a new DOI must be edited there too),
    `RELEASE_README.md` (the opening paragraph and section 2.1) and `CITATION_NOTE`, with the year.
 3. Rebuild the paper's PDF, so that the copy for arXiv carries the DOI:
    `python studies/2026-11-math-feedback-haiku/paper/build.py` (writes `paper/build/PAPER_full.pdf`,

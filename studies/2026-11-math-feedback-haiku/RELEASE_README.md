@@ -154,7 +154,7 @@ output is `analysis.json`.
 
 **Note on sizes.** `RUNLOG.md` (appended to at each step), `RESULTS.md`, `d1_report.md`,
 `paper/PAPER.md`, `paper/OUTLINE.md`, the figures and `paper/make_figures.py` were revised on
-2026-12-14 (paper v2.1, then the figures' font for print) and change with each revision, and `paper/build.py` lost its draft
+2026-12-14 (paper v2.1, then the figures' font for print, then paper v2.2's presentation fixes) and change with each revision, and `paper/build.py` lost its draft
 labels for release the same day, so their sizes are not given. At commit `0a37ae2` they were:
 `RUNLOG.md` 15,022 bytes, `RESULTS.md` 29,632, `d1_report.md` 12,920, `paper/PAPER.md` 63,380,
 `paper/OUTLINE.md` 19,170, `paper/make_figures.py` 12,153, `paper/build.py` 5,708.

@@ -18,8 +18,9 @@ arXiv account; nothing here has been submitted. arXiv's rules below were read on
    their first paper to arXiv or a new category." If the account has never submitted to the chosen
    category, the form asks for an endorsement; the endorsement page says how to request one.
 2. **Rate limit.** "Each author may submit up to two new submissions per calendar month" (UTC).
-3. **Build and check.** From the repository root, at the release commit (the DOI filled in by
-   `set_doi.py`):
+3. **Build and check.** From the repository root, at the latest commit of the branch (paper v2.2:
+   presentation fixes after the release commit; the code and records it links are those of the
+   release commit `7a841b6`):
 
 ```bash
 python studies/2026-11-math-feedback-haiku/paper/build.py
@@ -33,6 +34,12 @@ python studies/2026-11-math-feedback-haiku/release/arxiv_metadata.py
    and the PDF; it must end with "All checks passed." On 2026-12-14, before the DOI existed, its
    only problem was the missing DOI: abstract 1,906 of 1,920 characters, ASCII after replacing the
    minus signs; PDF 29 pages, 10 fonts, all embedded TrueType, no Type 3, no JavaScript.
+
+4. **Keep the linked commit reachable.** Page 1 and the Zenodo record link the GitHub tree at
+   `7a841b6`, which today only the branch `claude/bold-goldberg-ir2hpm` holds. Before submitting,
+   the owner tags it (`git tag zenodo-25195432 7a841b6f2d1f1b8084ce73a16afacd91f4595742` and
+   `git push origin zenodo-25195432`; a tag push from the agent's session was refused) or merges the
+   branch into `main` without squashing or rebasing.
 
 ## 2. The form
 
@@ -59,7 +66,7 @@ By submitting, the owner takes that responsibility for the paper as it stands.
 
 ## 4. Preview and submit
 
-Check the preview: the PDF opens and shows the DOI in section 9; the abstract shows no stray
+Check the preview: the PDF opens and shows the DOI on page 1 and in section 9; the abstract shows no stray
 characters. Then submit. arXiv's moderation "is not peer review", and moderators "cannot give
 feedback on the submission".
 

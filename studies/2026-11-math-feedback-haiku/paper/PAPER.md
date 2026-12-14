@@ -5,7 +5,8 @@
 December 2026
 
 Records, transcripts and code: https://doi.org/10.5281/zenodo.25195432 (code and records also on GitHub:
-[github.com/bilgin-kocak/harness-lab, commit 7a841b6](https://github.com/bilgin-kocak/harness-lab/tree/7a841b6f2d1f1b8084ce73a16afacd91f4595742/studies/2026-11-math-feedback-haiku)).
+[github.com/bilgin-kocak/harness-lab at commit 7a841b6](https://github.com/bilgin-kocak/harness-lab/tree/7a841b6f2d1f1b8084ce73a16afacd91f4595742),
+with the study in `studies/2026-11-math-feedback-haiku/`).
 
 ## Abstract
 
@@ -606,8 +607,8 @@ Authors and Funding fields were blank when it was committed, and filling them in
 words, not a deviation; the author is given at the head of this paper, and funding (none) in
 Section 10. The registration allowed us to
 lodge it on OSF before the held-out phase; that was not done (Section 4). D1 calls the three reviews
-made before the resume "independent"; like every review in this study, they were done by separate
-Claude agents, not by people (Appendix E).
+made before the resume "independent"; like every review described in Appendix E, they were done by
+separate Claude agents, not by people.
 
 ## Appendix B. Further tables
 
@@ -914,8 +915,10 @@ them ended by the memory events (17 final, 16 re-checks) and 49 by a timeout (45
 ## Appendix E. Verification by separate Claude agents and Lean re-checks (exploratory, not registered)
 
 The recomputation, the record-integrity check and the reviews below were done by separate Claude
-agents (AI models by Anthropic; Section 10) with their own code, not by people. The Lean re-checks
-ran the study's registered verifier (`recheck.py`) again on the recorded proofs.
+agents (instances of Claude, Anthropic's model; Section 10), not by people; the recomputation and
+the first round of reviews used their own code. The Lean re-checks used `recheck.py`, a script
+written after the run (not registered), to run the study's registered verifier, with its 300 s
+timeout and no model call, again on the recorded proofs.
 
 - **Recomputation.** A separate agent rebuilt every registered statistic from the raw records with
   its own code: 346 comparisons with `analysis.json`, all equal. The sign-flip p-values match
@@ -930,5 +933,4 @@ ran the study's registered verifier (`recheck.py`) again on the recorded proofs.
   20261126): all 619 verdicts repeat.
 - **Reviews.** Separate agents reviewed the registration's application, the crash evidence, the
   record integrity and the written reports; each finding was checked by a second agent trying to
-  refute it, and the confirmed findings were corrected. These reviewers were Claude agents, not
-  people.
+  refute it, and the confirmed findings were corrected.

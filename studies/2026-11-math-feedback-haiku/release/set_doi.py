@@ -29,7 +29,8 @@ DOI_TOKEN = "[Owner: Zenodo DOI]"
 YEAR_TOKEN = "[Owner: publication year]"
 
 # Files, relative to the study folder, that carry a placeholder, and how many times each must hold
-# the DOI once it is written.
+# the DOI once it is written. PAPER.md holds it twice: section 9 (the placeholder) and page 1, which
+# was added by hand in paper v2.2 after the DOI was filled; a new DOI must also be edited there.
 EXPECTED_DOIS = {"paper/PAPER.md": 2, "RELEASE_README.md": 2, "release/build_zenodo_package.py": 1}
 FILES = tuple(EXPECTED_DOIS)
 # In these, no "[Owner:" text of any kind may be left. (build_zenodo_package.py names the pattern

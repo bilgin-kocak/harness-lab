@@ -301,3 +301,8 @@ No deviation.
   six token formats the release build re-scans and the two names it does not. The draft package
   built at `a6a4156` as step 0.7 says passed every check, with only the DOI and year placeholders
   as release blockers.
+- **2026-12-14. DOI reserved (owner: "here is the doi 10.5281/zenodo.25195432").** The owner reserved
+  the DOI in a Zenodo draft on zenodo.org. `set_doi.py 10.5281/zenodo.25195432 --year 2026` wrote it
+  into `paper/PAPER.md` (section 9), `RELEASE_README.md` (twice) and `CITATION_NOTE`, with the year
+  2026; `git diff` showed those five lines only. The PDF was rebuilt and `arxiv_metadata.py` passed.
+  The next commit is the release commit (`UPLOAD_STEPS.md`, step 3.5).

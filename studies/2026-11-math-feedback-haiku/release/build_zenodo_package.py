@@ -67,9 +67,9 @@ LICENSE_NOTE = (
     "the repository's MIT `LICENSE`. `LICENSE.md` in the study folder gives the details."
 )
 CITATION_NOTE = (
-    "Kocak, Bilgin ([Owner: publication year]). Feedback or just another try? Records, transcripts\n"
+    "Kocak, Bilgin (2026). Feedback or just another try? Records, transcripts\n"
     "and code of a pre-registered test of Lean's error report against fresh tries (Claude Haiku 5.5,\n"
-    "miniF2F) [Data set]. Zenodo. https://doi.org/[Owner: Zenodo DOI]\n"
+    "miniF2F) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25195432\n"
     "\n"
     "The paper's sources are in the snapshot's `paper/` folder; its citation is added to this record\n"
     "as a related work once the paper has an identifier."

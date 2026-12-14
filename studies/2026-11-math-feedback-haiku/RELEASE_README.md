@@ -1,7 +1,7 @@
 # Release package: the Haiku feedback study (`2026-11-math-feedback-haiku`)
 
 **Release approved by the owner on 2026-12-14.** The release is the Zenodo record
-https://doi.org/[Owner: Zenodo DOI]: the transcripts archive, a snapshot of the repository at the
+https://doi.org/10.5281/zenodo.25195432: the transcripts archive, a snapshot of the repository at the
 release commit, a README and checksums (`release/UPLOAD_STEPS.md`). The repository is public, so
 every file of this package that git tracks is also readable on the branch
 `claude/bold-goldberg-ir2hpm`: the records, reservations, analysis, code, reports and paper, and
@@ -78,7 +78,7 @@ Git ignores `artifacts/` (`.gitignore`), so the transcripts are packaged in one 
     before compiling it (F `amc12a_2021_p25` rep 0, F `amc12a_2020_p25` rep 3, P `amc12a_2021_p12`
     rep 2).
   - The smoke test's 12 cells hold the same 4 files each: 12 transcripts, 20 calls.
-- **Where it is:** the Zenodo record https://doi.org/[Owner: Zenodo DOI], with a snapshot of the
+- **Where it is:** the Zenodo record https://doi.org/10.5281/zenodo.25195432, with a snapshot of the
   repository, a README and checksums. `release/build_zenodo_package.py` builds and checks those
   files; `release/UPLOAD_STEPS.md` gives the steps. Before the upload its known copies were the one
   sent to the owner on 2026-12-09 and one in the preparing session's temporary folder.

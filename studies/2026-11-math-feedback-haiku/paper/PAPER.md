@@ -478,7 +478,7 @@ and the re-check scripts. The transcripts, which git ignores, are packaged in on
 `88a87fe4015a2b6ff1c23038fccb41b53684ff44bb01f78c242c0a85e42a0beb`), described with the records in
 `RELEASE_README.md`; the transcripts of the 4 interrupted cells begin with the interrupted
 attempt's calls (8 in all), which have no record. The archive, with a snapshot of the repository,
-is deposited on Zenodo: https://doi.org/[Owner: Zenodo DOI]. At list prices the study cost
+is deposited on Zenodo: https://doi.org/10.5281/zenodo.25195432. At list prices the study cost
 $17.33 from the records and $0.035 for those 8 calls (calls still running at the stop may also
 have been billed); the harness's budget, which counted
 the 4 interrupted attempts at their worst-case limit of $0.80 each, reached $20.54 against a cap of

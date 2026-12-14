@@ -4,6 +4,9 @@
 
 December 2026
 
+Records, transcripts and code: https://doi.org/10.5281/zenodo.25195432 (code and records also on GitHub:
+[github.com/bilgin-kocak/harness-lab, commit 7a841b6](https://github.com/bilgin-kocak/harness-lab/tree/7a841b6f2d1f1b8084ce73a16afacd91f4595742/studies/2026-11-math-feedback-haiku)).
+
 ## Abstract
 
 Repair loops that show a model its failed proof with the checker's errors are common in LLM theorem
@@ -368,7 +371,7 @@ re-checks were added after the phase, with the outcomes by arm known.
 processes shared: the kernel's out-of-memory killer ended 17 of its 20 final checks, in all four
 arms (F 5, R4 4, P 3, B 5), and once also the process that ran the attempts, stopping the run after
 2,202 records; the 4 attempts then in progress had no record; the harness's budget counted them at their
-worst-case limit ($3.20 in all; the 8 calls their transcripts record cost $0.035 at list prices),
+worst-case limit (\$3.20 in all; the 8 calls their transcripts record cost \$0.035 at list prices),
 and they ran again on resuming. No arm proved the problem. The same events ended two final checks on other
 problems whose proofs pass when re-checked alone (F's `aime_1990_p15`, which had passed in the loop
 in 18.5 s, and B's `imo_2019_p1`), and while the process that times the checks stalled, the
@@ -479,10 +482,10 @@ and the re-check scripts. The transcripts, which git ignores, are packaged in on
 `RELEASE_README.md`; the transcripts of the 4 interrupted cells begin with the interrupted
 attempt's calls (8 in all), which have no record. The archive, with a snapshot of the repository,
 is deposited on Zenodo: https://doi.org/10.5281/zenodo.25195432. At list prices the study cost
-$17.33 from the records and $0.035 for those 8 calls (calls still running at the stop may also
+\$17.33 from the records and \$0.035 for those 8 calls (calls still running at the stop may also
 have been billed); the harness's budget, which counted
-the 4 interrupted attempts at their worst-case limit of $0.80 each, reached $20.54 against a cap of
-$35.
+the 4 interrupted attempts at their worst-case limit of \$0.80 each, reached \$20.54 against a cap of
+\$35.
 
 The study's numbers come from `analysis.json` (the registered output), `RESULTS.md`, `d1_report.md`
 and `d1_report.json`, the re-check files named in the text, the records (Figure 2 and the per-call
@@ -669,7 +672,7 @@ time effect.
 | | B | F | R4 | P |
 |---|---|---|---|---|
 | Completed attempts | 1,020 | 1,020 | 1,020 | 1,020 |
-| Stopped by an in-loop pass / calls exhausted | 0 / 1,020 | 949 / 71 | 930 / 90 | 928 / 92 |
+| Stopped by an in-loop pass / calls exhausted | 0&nbsp;/&nbsp;1,020 | 949&nbsp;/&nbsp;71 | 930&nbsp;/&nbsp;90 | 928&nbsp;/&nbsp;92 |
 | Refusals, calls by another model, calls without response, harness errors, capped or errored attempts | 0 | 0 | 0 | 0 |
 | Calls stopped at the token limit | 44 | 155 | 161 | 137 |
 | Rounds with dropped context | 0 | 0 | 0 | 0 |
@@ -686,18 +689,18 @@ coincide with a memory event (B 2, F 1, R4 1).
 
 | | B | F | R4 | P |
 |---|---|---|---|---|
-| Total | $2.45 | $4.72 | $5.01 | $4.83 |
-| Per attempt | $0.00240 | $0.00463 | $0.00491 | $0.00473 |
-| Per verified proof | $0.00287 | $0.00495 | $0.00534 | $0.00514 |
+| Total | \$2.45 | \$4.72 | \$5.01 | \$4.83 |
+| Per attempt | \$0.00240 | \$0.00463 | \$0.00491 | \$0.00473 |
+| Per verified proof | \$0.00287 | \$0.00495 | \$0.00534 | \$0.00514 |
 | Calls per attempt | 1.00 | 1.33 | 1.36 | 1.36 |
 | Output tokens (total) | 4.69 M | 9.09 M | 9.80 M | 9.28 M |
 
-Total spend across all phases: $17.33 from the records (smoke test $0.05, setup check $0.27,
-held-out $17.01), plus $0.035 for the 8 calls recorded only in the interrupted cells' transcripts;
-$20.54 in the harness's budget, which counted the 4 interrupted cells at their worst-case limit
-($3.20). The registration projected about $14 ($5 to $27) for the held-out phase, which cost $17.01
-from the records ($20.21 in the budget); the cap for all
-phases was $35.
+Total spend across all phases: \$17.33 from the records (smoke test \$0.05, setup check \$0.27,
+held-out \$17.01), plus \$0.035 for the 8 calls recorded only in the interrupted cells' transcripts;
+\$20.54 in the harness's budget, which counted the 4 interrupted cells at their worst-case limit
+(\$3.20). The registration projected about \$14 (\$5 to \$27) for the held-out phase, which cost \$17.01
+from the records (\$20.21 in the budget); the cap for all
+phases was \$35.
 
 ## Appendix C. Prompts
 
@@ -749,7 +752,7 @@ Proof:
 ````
 
 or, for a round that gave no proof, `Earlier reply {n} gave no proof: {reason}`, where `{reason}`
-was "the reply hit the output token limit." or "the reply had no ```lean code block.", the same in
+was "the reply hit the output token limit." or "the reply had no `` ```lean `` code block.", the same in
 F and P. The blocks come in round order, oldest first. In F, `{feedback}` is Lean's report: "Lean
 reported:" followed by its first 3 errors, each on a new line as "error at proof line {l}, column
 {c}: {message}", with positions relative to the proof as the model wrote it; an error that Lean
@@ -781,14 +784,14 @@ progress.
 | final | R4 | `mathd_numbertheory_451` | 4 | 3 exit 137; 1 late timeout (487 s) |
 | final | P | `mathd_numbertheory_451` | 3 | exit 137 |
 | final | B | `mathd_numbertheory_451` | 5 | 3 exit 137; 2 timeouts just after a kill (720.7 s and 300.0 s) |
-| final | B | `imo_2019_p1` | 1 | exit 137 after 126.7 s |
+| final | B | `imo_2019_p1` | 1 | exit 137 after 126.7&nbsp;s |
 | in-loop | R4 | `mathd_numbertheory_234` | 1 | killed on try 1; the cell was verified on try 4 |
 
 Not killed but ended by a memory event: F's final check of `aime_1990_p15` (repetition 3), ended by
 a late timeout after 571.8 s; the same proof had passed in the loop in 18.5 s, and the other 19 final
 checks of that problem took 5.6 to 8.0 s.
 
-**Interrupted cells** (each counted in the budget at its worst-case limit of $0.80096; run again
+**Interrupted cells** (each counted in the budget at its worst-case limit of \$0.80096; run again
 first on resuming):
 
 | Arm | Problem | Repetition | Re-run outcome |
@@ -824,9 +827,9 @@ was not killed, and it alone moves H1 from +1.38 (p = 0.093, the first row) to +
 
 | Analysis | Problems | Estimate | 95% interval | 90% interval | Higher / lower / equal | p | Reading under the registered rule |
 |---|---|---|---|---|---|---|---|
-| H1 without `mathd_numbertheory_451` | 203 | +1.38 | +0.10 to +2.96 | +0.30 to +2.66 | 8 / 4 / 191 | 0.093 | no difference of 3 points or more |
-| H2 without it (Holm p 0.125) | 203 | +1.38 | +0.20 to +2.76 | +0.30 to +2.56 | 11 / 4 / 188 | 0.062 | no difference of 3 points or more |
-| H3 without it (Holm p 1) | 203 | 0.00 | −1.18 to +1.28 | −0.99 to +1.08 | 7 / 9 / 187 | 1.000 | no difference of 3 points or more |
+| H1 without `mathd_numbertheory_451` | 203 | +1.38 | +0.10 to +2.96 | +0.30 to +2.66 | 8&nbsp;/&nbsp;4&nbsp;/&nbsp;191 | 0.093 | no difference of 3 points or more |
+| H2 without it (Holm p 0.125) | 203 | +1.38 | +0.20 to +2.76 | +0.30 to +2.56 | 11&nbsp;/&nbsp;4&nbsp;/&nbsp;188 | 0.062 | no difference of 3 points or more |
+| H3 without it (Holm p 1) | 203 | 0.00 | −1.18 to +1.28 | −0.99 to +1.08 | 7&nbsp;/&nbsp;9&nbsp;/&nbsp;187 | 1.000 | no difference of 3 points or more |
 | H1 without the 476 exposed (problem, repetition) pairs | 197 | +1.61 | −0.17 to +3.72 | +0.08 to +3.34 | 7 / 3 / 187 | 0.117 | inconclusive |
 | H1 without the 8 (problem, repetition) pairs with a check ending within 2 s of a kill (the 7 with a killed check and F's `aime_1990_p15` repetition 3; added after the phase; D1 did not name it) | 203 | +1.48 | +0.20 to +3.05 | +0.39 to +2.76 | 8 / 3 / 192 | 0.062 | no difference of 3 points or more |
 
@@ -866,8 +869,8 @@ For the two rows that describe any subset of a given size, every subset gives th
 p-values; their intervals, and so H2's reading, were not computed (–). One of F's killed cells of
 `mathd_numbertheory_451` alone gives p = 0.068. The source entries of the second row and of the two
 rows with all arms' cells also count B's `imo_2019_p1` cell as a pass; B is in none of H1 to H3, so
-the values are the same. Three of the 17 killed cells (R4's repetition 2 and B's repetitions 0 and
-1) had run 487, 721 and 300 s by their record, so they would most likely be "not verified" by
+the values are the same. Three of the 17 killed cells (R4's repetition 2 and B's repetitions 0
+and 1) had run 487, 721 and 300 s by their record, so they would most likely be "not verified" by
 timeout in any case; the rows and the bounds count them anyway.
 
 **Re-checks after the run** (`recheck.py`; the registered verifier and its 300 s timeout, no model
@@ -876,9 +879,9 @@ about 10:20Z):
 
 | Cells | Recorded | Re-checked alone |
 |---|---|---|
-| F `aime_1990_p15` repetition 3 | timeout after 571.8 s | pass in 9.1 s |
-| B `imo_2019_p1` repetition 1 | exit 137 after 126.7 s | pass in 8.5 s |
-| 17 of `mathd_numbertheory_451` (F 5, R4 4, P 3, B 5) | 14 exit 137, 3 timeouts | all fail: 16 killed again at 14.0 GB after 215 to 290 s, 1 timeout (F repetition 1, 301.7 s) |
+| F `aime_1990_p15` repetition 3 | timeout after 571.8&nbsp;s | pass in 9.1 s |
+| B `imo_2019_p1` repetition 1 | exit 137 after 126.7&nbsp;s | pass in 8.5 s |
+| 17 of `mathd_numbertheory_451` (F&nbsp;5, R4&nbsp;4, P&nbsp;3, B&nbsp;5) | 14 exit 137, 3&nbsp;timeouts | all fail: 16 killed again at 14.0 GB after 215 to 290 s, 1 timeout (F repetition 1, 301.7 s) |
 
 **The CPU-time measurement** (`recheck_heavy_cpu.py`, `recheck_heavy_cpu_450.json`). No machine
 with more than 16 GB was available, so a 24 GB swap file lifted the memory limit and the script
@@ -908,7 +911,11 @@ checks (45 in-loop with a 120 s limit, 20 final, 17 re-checks; at most 54 distin
 them ended by the memory events (17 final, 16 re-checks) and 49 by a timeout (45) or a Lean error
 (4); 9 measurements of F's five proofs were also stopped unfinished.
 
-## Appendix E. Independent verification (exploratory, not registered)
+## Appendix E. Verification by separate Claude agents and Lean re-checks (exploratory, not registered)
+
+The recomputation, the record-integrity check and the reviews below were done by separate Claude
+agents (AI models by Anthropic; Section 10) with their own code, not by people. The Lean re-checks
+ran the study's registered verifier (`recheck.py`) again on the recorded proofs.
 
 - **Recomputation.** A separate agent rebuilt every registered statistic from the raw records with
   its own code: 346 comparisons with `analysis.json`, all equal. The sign-flip p-values match

@@ -335,3 +335,23 @@ No deviation.
   and spacing; six paragraphs); licenses CC BY 4.0 and MIT; copyright "Copyright (C) 2026 Bilgin
   Kocak"; language English; the four related works as in the template; 9 of the 10 keywords
   ("Claude Haiku 5.5" missing, the owner was told).
+- **2026-12-14. An outside review checked; presentation fixes to the paper (v2.2).** The owner
+  pasted a review of the paper written by ChatGPT. Separate agents recomputed its numbers from the
+  records and transcripts, and a second agent tried to refute each result. All of its numbers
+  reproduce. Most of them were already in the paper (83.82%, +8.2 of +9.6, 138 of 204, cost per
+  verified proof 0.93, the two problems carrying H1, Li and Li, Verma). Its cost split by first-call
+  outcome (51 F attempts whose first reply gave no proof, 46 of them stopped at the token limit,
+  took 84% of F's later-call spend for 5% of the rescues) also reproduces. The same pattern holds in
+  R4 and P, so it is not specific to feedback, and the rule it suggests was chosen in-sample. It is
+  not added; it is offered to the owner as a hypothesis for a new study. The two rendering defects it
+  names are real: pandoc 3.1.3's gfm reader turned "$...$" spans into TeX math (Appendix B, page 25),
+  and a line starting "1)" became a numbered list (Appendix D, page 28). Fixed, with no number or
+  claim changed: every `$` in `PAPER.md` escaped and pandoc run with `gfm-tex_math_dollars`; that line
+  re-wrapped; `&nbsp;` in a few table cells; tables kept on one page; a literal ```` ``` ```` shown as
+  code; Appendix E's heading and a first paragraph say the checks were done by separate Claude agents
+  and the Lean re-checks by the registered verifier; page 1 links the DOI and the code and records at
+  commit 7a841b6; `set_doi.py` now expects the DOI twice in `PAPER.md`. Still 29 pages; the arXiv
+  checks pass. The `PAPER.md` in the Zenodo snapshot (7a841b6) keeps the old formatting. The
+  suggested changes to the abstract, Section 5.4, two worked examples, branding and affiliation, and
+  the website title and post change claims or framing; they are drafted for the owner and not
+  applied.

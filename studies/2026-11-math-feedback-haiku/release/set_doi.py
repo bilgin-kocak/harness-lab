@@ -30,7 +30,7 @@ YEAR_TOKEN = "[Owner: publication year]"
 
 # Files, relative to the study folder, that carry a placeholder, and how many times each must hold
 # the DOI once it is written.
-EXPECTED_DOIS = {"paper/PAPER.md": 1, "RELEASE_README.md": 2, "release/build_zenodo_package.py": 1}
+EXPECTED_DOIS = {"paper/PAPER.md": 2, "RELEASE_README.md": 2, "release/build_zenodo_package.py": 1}
 FILES = tuple(EXPECTED_DOIS)
 # In these, no "[Owner:" text of any kind may be left. (build_zenodo_package.py names the pattern
 # in its own code, so only its two tokens are checked.)

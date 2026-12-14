@@ -70,7 +70,7 @@ def main() -> int:
     if pandoc:
         (out / "style.html").write_text(STYLE, encoding="utf-8")
         subprocess.run(
-            [pandoc, "PAPER_full.md", "-f", "gfm", "-t", "html5", "--standalone", "--embed-resources",
+            [pandoc, "PAPER_full.md", "-f", "gfm-tex_math_dollars", "-t", "html5", "--standalone", "--embed-resources",
              "--resource-path", str(HERE), "--include-in-header", "style.html",
              "--metadata", "pagetitle=Feedback or just another try? (paper with Appendix A)", "-o", "PAPER_full.html"],
             cwd=out, check=True,
@@ -100,8 +100,9 @@ code{font-size:90%}
   h2{font-size:13pt;margin:1.1em 0 .4em;break-after:avoid}
   h3,h4,h5,h6{font-size:11pt;margin:.9em 0 .3em;break-after:avoid}
   p{margin:.45em 0;orphans:3;widows:3}
-  table{font-size:8.3pt;margin:.6em 0;break-inside:auto}
+  table{font-size:8.3pt;margin:.6em 0;break-inside:avoid}
   tr,img,figure{break-inside:avoid}
+  p:has(+ table){break-after:avoid}
   p:has(> img){break-after:avoid-page}
   th,td{padding:2px 4px;border-bottom:.5px solid #bbb}
   code{font-family:'DejaVu Sans Mono',monospace;font-size:8.6pt}

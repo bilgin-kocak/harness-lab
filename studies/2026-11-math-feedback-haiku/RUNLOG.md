@@ -262,3 +262,17 @@ No deviation.
   and `RESULTS.md` now say: "Competing interests: the author is building Annealab, a commercial
   service for tuning the configuration of AI agents, on Harness Lab, the open-source software used
   in this study." The approved Zenodo description is unchanged.
+- **2026-12-14. Publish-ready (owner: "please do not ask everything ready paper for publish").**
+  Commit `3ff486c` removes the draft labels from the paper, `RESULTS.md`, `paper/build.py` and
+  `RELEASE_README.md`. The paper's status note became the end of its section 9 (sources of the
+  numbers, the exploratory label, the citation checks); its Wayback placeholder now says the
+  Wayback Machine could not be reached from this environment on 2026-12-14, so no third-party copy
+  was made; the earlier report's reference is final. The only placeholder left is the Zenodo DOI
+  (and the record's year in `CITATION_NOTE`), which exists only once the owner reserves it:
+  `release/set_doi.py` writes it into every file at once and refuses a sandbox or malformed DOI
+  (tested on a copy with a fake DOI; nothing was written to the repository). New:
+  `release/arxiv_metadata.py` (prints and checks the arXiv metadata and the PDF) and
+  `release/ARXIV_SUBMISSION.md` (arXiv's rules as read on its help pages that day). The PDF's
+  figures printed as Type 3 fonts (the OpenType CFF Inter, and the stroked label halo); they now
+  use Liberation Sans and a background box behind each value label. `make_figures.py` printed the
+  same numbers before and after. The PDF has 29 pages and 10 fonts, all embedded TrueType.

@@ -242,3 +242,8 @@ No deviation.
   the records, transcripts, reports and paper text; the miniF2F statements keep their MIT notice
   and the saved API responses in `provenance/` are not covered. The Zenodo template's creator is
   "Kocak, Bilgin" and its license `cc-by-4.0`; the ORCID iD and affiliation are still to come.
+  A review of the license change (one reviewer, one refuter) confirmed 7 of 8 findings, all
+  applied: `LICENSE.md` now says it governs the study's files and marks material by others
+  (quotations, model replies, Lean and kernel messages); the root `README.md` names the
+  exception; the record's license note names the htmx library and the rest of the snapshot; the
+  upload steps name MIT in step 2 and point to the right steps.

@@ -22,7 +22,7 @@ step that sends something to Zenodo is the owner's.
    *MIT License*. The API's `license` field takes one id, so add MIT in the web form before
    publishing.
 4. **Citation:** decide the citation text for the record's `README.md`. Its DOI exists only
-   after step 2, so it goes into `CITATION_NOTE` in step 3.1.
+   after step 2, so it goes into `CITATION_NOTE` in step 3.4.
 5. **Relabel the drafts** once their text is approved, because the snapshot carries them:
    "not for circulation" and the draft status lines in `paper/PAPER.md`, `RESULTS.md` and
    `paper/build.py`.
@@ -61,7 +61,8 @@ tokens, test DOIs that do not resolve. Do steps 2 and 4 there with the rehearsal
    the draft upload, the reserved DOI will be lost", and step 3 writes this DOI into the
    repository and the paper.
 4. **Basic information**, from `zenodo_metadata.json`: resource type *Dataset*, title, creators,
-   description, licenses, keywords, version, language *English*. The description is HTML: paste
+   description, licenses (*Creative Commons Attribution 4.0 International* from the file, and add
+   *MIT License*, step 0.3), keywords, version, language *English*. The description is HTML: paste
    it through the editor's source-code button (`<>`), not into the text area, then check the
    paragraphs and code formatting in **Preview**.
 5. **Related works**, from `related_identifiers`: the GitHub commit; the Software Heritage
@@ -81,7 +82,7 @@ tokens, test DOIs that do not resolve. Do steps 2 and 4 there with the rehearsal
 2. Fill the other owner placeholders. In `paper/PAPER.md`: authors, funding, the Wayback URLs,
    the earlier report's name, and Appendix A's note that the authors and funding are "left for
    the owner to fill in" (say where they now are). In `RESULTS.md`: "Funding and affiliations:
-   [owner to fill in]". In `RELEASE_README.md`: the license (section 9, "owner to choose").
+   [owner to fill in]".
 3. Update the text that is true only before release. In `RELEASE_README.md`: "paper draft in"
    (opening list), "a draft for the owner" (the `RESULTS.md` row of 2.5), "(the draft)" (2.6),
    "Nothing has been uploaded" (2.1), and the heading "Documents under revision" (section 11). In

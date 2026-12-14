@@ -12,7 +12,7 @@ Chosen by the owner on 2026-12-14.
   the run logs and kernel evidence, the paper's text and figures (`paper/`), the Markdown files of
   `provenance/` and `release/`, and the transcripts archive
   `math-feedback-haiku_transcripts_2026-12-09.tar.gz`, which is not in git and is released with the
-  study.
+  study. For these files, this file, not the root `LICENSE`, gives the license.
 
 Exceptions:
 
@@ -22,7 +22,12 @@ Exceptions:
   `RELEASE_README.md`, appendix A.
 - **Saved API responses.** The `*.json` files of `provenance/` are responses saved from GitHub's
   and Software Heritage's APIs, kept as evidence. This license does not cover them.
+- **Material by others.** Quotations from other works (for example in `paper/REFERENCES_CHECK.md`)
+  stay under their authors' terms. The model's replies and proofs and the messages of Lean and of
+  the Linux kernel, in the records, logs and transcripts, are included as records of the run; this
+  license covers them only to the extent that the owner holds rights in them.
 
-Before this file was added, the repository's only license file was its root MIT `LICENSE`. Whether
+Before this file was added, the only license file covering this study's files was the
+repository's root MIT `LICENSE`. Whether
 the model provider's terms say anything about publishing model outputs was not checked
 (`RELEASE_README.md`, section 9).

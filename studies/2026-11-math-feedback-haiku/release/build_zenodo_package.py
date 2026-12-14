@@ -53,14 +53,16 @@ TRANSCRIPTS_SHA256 = "88a87fe4015a2b6ff1c23038fccb41b53684ff44bb01f78c242c0a85e4
 REGISTRATION_SHA256 = "6a9a3ed682b77ad4861ec2c453e2ff044c022b6de6802508d157a058cbd754b0"
 ANALYSIS_SHA256 = "cab6a8170487696bc2ba000bf4573fa083e5150d27b860e8941f88190c83e0af"
 
-# The owner sets these two before the release commit (UPLOAD_STEPS.md, steps 0.3 and 3.1). They go
-# into the record's README.md.
+# LICENSE_NOTE states the owner's choice of 2026-12-14; the owner completes CITATION_NOTE before
+# the release commit (UPLOAD_STEPS.md, step 3.4). Both go into the record's README.md.
 LICENSE_NOTE = (
     "The code (the `*.py` and `*.sh` files and `src/`) is under the MIT license (`LICENSE` at the\n"
-    "repository's root). Everything else of this study, including the records, the transcripts\n"
-    "archive, the reports and the paper's text, is under Creative Commons Attribution 4.0\n"
-    "International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), except the saved API\n"
-    "responses in `provenance/`. `LICENSE.md` in the study folder gives the details."
+    "repository's root), except the bundled htmx library (Zero-Clause BSD,\n"
+    "`src/harnesslab/web/static/htmx.LICENSE`). Everything else of this study, including the\n"
+    "records, the transcripts archive, the reports and the paper's text, is under Creative Commons\n"
+    "Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), except\n"
+    "the saved API responses in `provenance/` and material by others. The rest of the snapshot keeps\n"
+    "the repository's MIT `LICENSE`. `LICENSE.md` in the study folder gives the details."
 )
 CITATION_NOTE = (
     "Kocak, Bilgin. Feedback or just another try? Records, transcripts and code of a pre-registered\n"

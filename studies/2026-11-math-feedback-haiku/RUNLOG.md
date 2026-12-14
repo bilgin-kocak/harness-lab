@@ -257,3 +257,8 @@ No deviation.
   owner approved the Zenodo description as it stands at `5331795`. The affiliation is left open
   while the owner considers naming Annealab; the paper and `RESULTS.md` keep a placeholder for the
   affiliation and any competing interests.
+- **2026-12-14. Affiliation and competing interests (owner: "Kurumu boş bırak, çıkar çatışması
+  cümlesini ekle").** No affiliation, in the paper or the Zenodo template. The paper's Section 10
+  and `RESULTS.md` now say: "Competing interests: the author is building Annealab, a commercial
+  service for tuning the configuration of AI agents, on Harness Lab, the open-source software used
+  in this study." The approved Zenodo description is unchanged.

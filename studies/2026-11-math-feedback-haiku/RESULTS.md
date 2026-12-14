@@ -405,6 +405,8 @@ records where D1's expectations were wrong.
 
 - This study was designed, coded, run and analysed with the help of Claude, a model by Anthropic;
   the model under test is also Anthropic's.
-- Funding: none. Affiliation and competing interests: [owner to fill in].
+- Funding: none.
+- Competing interests: the author is building Annealab, a commercial service for tuning the
+  configuration of AI agents, on Harness Lab, the open-source software used in this study.
 - If the results are released, all code, records, transcripts of prompts and outputs, and the
   analysis are released with them, whatever they show.

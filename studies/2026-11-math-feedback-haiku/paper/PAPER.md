@@ -498,8 +498,9 @@ $35.
 This study was designed, coded, run and analysed, and this paper drafted, with the help of Claude, a
 model by Anthropic; the model under test, Claude Haiku 5.5, is also Anthropic's. The independent
 reviews and recomputations described in Appendix E were done by separate Claude agents with their
-own code, not by people. No funding was received. [Owner: affiliation, or none, and any competing
-interests.]
+own code, not by people. No funding was received. Competing interests: the author is building
+Annealab, a commercial service for tuning the configuration of AI agents, on Harness Lab, the
+open-source software used in this study.
 
 ## References
 

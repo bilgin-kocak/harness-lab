@@ -306,3 +306,10 @@ No deviation.
   into `paper/PAPER.md` (section 9), `RELEASE_README.md` (twice) and `CITATION_NOTE`, with the year
   2026; `git diff` showed those five lines only. The PDF was rebuilt and `arxiv_metadata.py` passed.
   The next commit is the release commit (`UPLOAD_STEPS.md`, step 3.5).
+- **2026-12-14. Release package built at the release commit `7a841b6`** with `--verify --release`:
+  release blockers 0; registration and `analysis.json` hashes match; the transcripts' manifest has
+  0 missing, mismatched or unlisted files; `analyze.py` from the snapshot alone reproduces
+  `analysis.json` byte for byte; key-like strings only under `tests/` (22 in 9 files, the fake
+  test tokens); emails only `anthropic.com`, `example.invalid`, `example.com`; session links only in
+  the two files `RELEASE_README.md` names. The four upload files and the description were sent to
+  the owner for the Zenodo draft (DOI 10.5281/zenodo.25195432). Nothing was uploaded from here.

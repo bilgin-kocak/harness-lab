@@ -318,3 +318,7 @@ No deviation.
   `0530fb57…`, README `49e04556…`, SHA256SUMS `c81b5263…`). The form had filled the creator from
   ORCID as "Koçak, Bilgin" with an affiliation; the owner chose "Kocak" (as in the paper and files)
   and no affiliation, so the creator is edited in the form and nothing is rebuilt.
+- **2026-12-14. Correction to the entry above (owner: "I dont want to change Koçak, Bilgin ... since
+  it came from Orcid").** The Zenodo record keeps the creator as filled from ORCID, "Koçak,
+  Bilgin"; the paper, the record's README citation and `LICENSE.md` keep "Kocak". The same ORCID iD
+  links both. Nothing is rebuilt; the owner removes the affiliation in the form.

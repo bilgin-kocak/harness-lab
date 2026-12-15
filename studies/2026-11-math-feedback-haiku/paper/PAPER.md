@@ -15,15 +15,16 @@ error report (F) verified 93.43% of attempts on 204 miniF2F problems, against 92
 at the same four-call cap (R4): +1.4 points (90% CI +0.20 to +2.65; sign-flip p = 0.093). The
 registered rule reads this as no difference of 3 points or more in the overall verified rate. As R4
 left only 7.9% unverified, that margin is wide; the reading does not show that feedback never helps.
-With a placebo (P) that replaced Lean's report by a fixed sentence, F − P (+1.4, Holm p = 0.125) and
-P − R4 (0.0) read the same way, so nothing is attributed to Lean's report. Over one call (83.82%),
-fresh tries gave +8.2 of F's +9.6 points (descriptive). Arms ran five times per problem, interleaved
-(4,080 attempts); the 90% CI excludes our exploratory pilot's +5.8 points. Every registered reading
-stands, but F − R4 is close to the line: out-of-memory events ended 19 final checks, 17 on one
-problem no arm proved, and the run resumed under a deviation committed mid-run. In exploratory
-analyses F − R4 would read "difference (positive)" if two of F's memory-ended checks had passed (one
-passes when re-checked; one very likely could not pass in 300 s), and reads "inconclusive" on the 53%
-of the data not run alongside that problem.
+With a placebo (P) like F but with Lean's report replaced by a fixed sentence, F − P (+1.4, Holm
+p = 0.125) and P − R4 (0.0) read the same way, so nothing is attributed to Lean's report. Over one
+call (83.82%), fresh tries gave +8.2 of F's +9.6 points (descriptive). Arms ran five times per
+problem, interleaved (4,080 attempts); the 90% CI excludes our exploratory pilot's +5.8 points for
+F − R4. Out-of-memory events ended 19 final checks, 17 on one problem no arm proved, and the run
+resumed under a deviation committed mid-run. Every registered reading stands, but F − R4 is close
+to the line: in exploratory analyses it would read "difference (positive)" if two of F's
+memory-ended checks had passed (one passes when re-checked; one very likely could not pass in
+300 s), and it reads "inconclusive" on the 53% of (problem, repetition) pairs in which no cell
+started while that problem was running.
 
 ## 1. Introduction
 
@@ -340,22 +341,27 @@ problem gives +0.9 to +1.5.
 
 **Two examples** (exploratory, not registered; from the records and transcripts, chosen after the
 run because they carry most of H1). On `mathd_numbertheory_175` (2^2010 mod 10 = 4), all 20 of R4's
-calls led with `norm_num` (13 were exactly `norm_num`), and every one failed with `unsolved goals
-⊢ 2 ^ 2010 % 10 = 4`: Lean does not evaluate the power, because 2010 is above its default
-exponentiation threshold. None of the 35 calls that received the first request (B, R4, and the first
-calls of F and P) raised that threshold, although the system prompt lists `exponentiation.threshold`
-among the allowed options. After a failed proof, 4 of P's 5 attempts and 3 of F's 5 added
-`set_option exponentiation.threshold 3000 in` (or 5000) and passed; Lean's report, which only F saw,
-did not name the option. F's other two successes came from an induction proof whose failing line
-Lean's report located. On `amc12a_2021_p14`, every arm followed the same plan, but the first error
-Lean reported was `failed to synthesize LocallyFiniteOrder ℝ` (the index typed as a real number) in
-18 of R4's 20 calls and 17 of P's 20, and these proofs had further errors, including a cast mismatch.
-F, shown the line and the first three errors, changed the flagged line in 12 of its 13 follow-ups and
-verified 4 of 5, each time ending by replacing `exact_mod_cast` with a rewrite through
-`Nat.cast_sum`; P, shown only "Lean did not accept this proof.", kept the flagged line unchanged in 14
-of its 15 follow-ups and verified none. The model's reasoning text was not returned (Section 3), so
-only what the replies state can be quoted; two problems chosen after the fact cannot show in general
-whether the failed proof or Lean's report did the work.
+calls led with `norm_num` (13 were exactly `norm_num`), and every one failed with `unsolved goals ⊢
+2 ^ 2010 % 10 = 4`: Lean leaves the power unevaluated because 2010 is above the default
+`exponentiation.threshold` (256), though it printed no message saying so on these failures. None of
+the 35 calls that received the first request (B, R4, and the first calls of F and P) raised that
+threshold, although the system prompt lists `exponentiation.threshold` among the allowed options.
+After a failed proof, 4 of P's 5 attempts and 3 of F's 5 added `set_option exponentiation.threshold
+3000 in` (or 5000) and passed; Lean's report, which only F saw, did not name the option, and
+identical requests sometimes ended differently, so P's 4 of 5 against F's 5 of 5 is within sampling.
+F's other two successes came from an induction proof whose failing line Lean's report located; P's
+one attempt that reached the same proof and error, not shown the line, changed another step and
+failed. On `amc12a_2021_p14`, every arm followed the same plan, but the first error Lean reported
+was `failed to synthesize LocallyFiniteOrder ℝ` (the index typed as a real number) in 18 of R4's 20
+proofs and 17 of P's 20; each such proof whose errors were all logged (the 9 that reached the final
+check) had further errors, 8 of them a cast mismatch. F, shown its failed proof with Lean's first
+three errors and their proof lines, changed the line of the first error in 12 of its 13 follow-ups
+(a line counts as kept if it appears word for word in the next proof) and verified 4 of 5, each time
+ending by replacing `exact_mod_cast` with a rewrite through `Nat.cast_sum`; P, shown only "Lean did
+not accept this proof.", kept that line in 14 of its 15 follow-ups and verified none. The model's
+reasoning text was not returned (Section 3), so only what the replies state can be quoted; two
+problems chosen after the fact cannot show in general whether the failed proof or Lean's report did
+the work.
 
 ### 5.4 What the results say
 

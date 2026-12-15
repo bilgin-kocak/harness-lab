@@ -374,3 +374,18 @@ No deviation.
   cost split by first-call outcome is not added, as the owner decided. The paper is now 30 pages.
   An independent check of the new text against the records and transcripts is running; its result
   is logged below.
+- **2026-12-15. v2.3 text checked; corrections applied.** Two agents checked the new text clause by
+  clause against the records, transcripts, `analysis.json` and `d1_report.json`. In the abstract:
+  P is now described as "like F" (it also shows the failed proof); the out-of-memory sentence comes
+  before "close to the line", whose evidence is the recount; the 53% is of (problem, repetition)
+  pairs in which no cell started while that problem was running, as in Section 6; the pilot's +5.8
+  is named as F − R4. In "Two examples": the threshold sentence says what was observed (Lean printed
+  no message about it on these failures; the cause is in the Lean and Mathlib sources and in the
+  pass once the option was raised); "these proofs had further errors" is limited to the 9 proofs
+  whose errors were all logged; F is described as shown its failed proof with the first three errors
+  and their proof lines; "kept" is defined; and two facts are added: identical requests sometimes
+  ended differently, so P's 4 of 5 against F's 5 of 5 is within sampling, and P's one attempt that
+  reached F's induction proof and error, not shown the line, changed another step and failed. The
+  5.4 opening was found exact. The published Zenodo description is not changed: every statement in
+  it is still in the paper, and nothing in the new abstract contradicts it. Abstract 1,394
+  characters; PDF 30 pages; arXiv checks pass.

@@ -34,6 +34,7 @@ python studies/2026-11-math-feedback-haiku/release/arxiv_metadata.py
    and the PDF; it must end with "All checks passed." On 2026-12-14, before the DOI existed, its
    only problem was the missing DOI: abstract 1,906 of 1,920 characters, ASCII after replacing the
    minus signs; PDF 29 pages, 10 fonts, all embedded TrueType, no Type 3, no JavaScript.
+   After paper v2.3 (2026-12-15): abstract 1,394 characters, PDF 30 pages, all checks passed.
 
 4. **Keep the linked commit reachable.** Page 1 and the Zenodo record link the GitHub tree at
    `7a841b6`, which today only the branch `claude/bold-goldberg-ir2hpm` holds. Before submitting,

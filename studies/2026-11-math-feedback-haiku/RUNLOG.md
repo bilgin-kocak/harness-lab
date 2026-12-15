@@ -389,3 +389,9 @@ No deviation.
   5.4 opening was found exact. The published Zenodo description is not changed: every statement in
   it is still in the paper, and nothing in the new abstract contradicts it. Abstract 1,394
   characters; PDF 30 pages; arXiv checks pass.
+- **2026-12-15. Final check of the v2.3 corrections.** A further agent recounted every changed
+  sentence from the records, the final-check logs and the transcripts and could not refute any.
+  Two wordings were tightened: the abstract's 53% now reads "while a cell of that one problem was
+  running" (the antecedent was ambiguous), and Example 1 says "no logged output of these failures
+  carries a message saying so" (two R4 proof texts were checked only in the loop, where only the
+  first error is kept). Abstract 1,408 characters; PDF 30 pages; arXiv checks pass.

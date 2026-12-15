@@ -395,3 +395,9 @@ No deviation.
   running" (the antecedent was ambiguous), and Example 1 says "no logged output of these failures
   carries a message saying so" (two R4 proof texts were checked only in the loop, where only the
   first error is kept). Abstract 1,408 characters; PDF 30 pages; arXiv checks pass.
+- **2026-12-15. Tag push refused again.** At the owner's request ("can you do it for me") the
+  annotated tag `zenodo-25195432` at 7a841b6 was made and pushed from this session; the push was
+  refused with HTTP 403 by the session's network policy, as on 2026-11-25. It was not retried or
+  worked around, and the local tag was deleted. No computer of the owner's was available to this
+  session. The owner pushes the tag from their own machine (`release/ARXIV_SUBMISSION.md`, step
+  1.4) or merges the branch into `main` without squashing.

@@ -405,3 +405,11 @@ No deviation.
   `zenodo-25195432` from their own machine. `git ls-remote` shows it on GitHub, peeling to
   7a841b6f2d1f1b8084ce73a16afacd91f4595742, the commit the paper's page 1 and the Zenodo record
   link; the tree URL at that commit answers HTTP 200. The commit no longer depends on the branch.
+- **2026-12-15. arXiv needs a personal endorsement; Zenodo preprint prepared as the alternative.**
+  The owner registered on arXiv (affiliation "Independent") and reached the endorsement page; he
+  knows no eligible endorser. Since 2026-01-21 arXiv no longer endorses on an institutional email
+  alone (it also needs earlier arXiv authorship in the endorsement domain). Other servers were read:
+  Preprints.org asks for Word or LaTeX files and advises against posting one paper to several
+  servers; TechRxiv and OSF Preprints could not be read from here. `release/ZENODO_PREPRINT.md`
+  gives the values for posting the paper as a separate Zenodo preprint record, linked both ways to
+  the data record. Nothing was uploaded from here.

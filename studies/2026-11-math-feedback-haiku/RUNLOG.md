@@ -366,3 +366,11 @@ No deviation.
   the owner: commit 7a841b6 is held only by this branch; `ARXIV_SUBMISSION.md` step 1.4 asks the owner
   to tag it or merge the branch without squashing before the arXiv submission (a tag push from here
   was refused earlier).
+- **2026-12-15. Owner-approved text from the outside review (owner: "kısa özeti, 5.4 cümlesini ve iki
+  örneği ekle, maliyeti ekleme").** Applied as drafted: the shorter abstract (1,329 characters after
+  the arXiv mapping), the new opening of Section 5.4 (the reading does not show that feedback never
+  helps; the close-to-the-line caveat with its qualifier), and a "Two examples" paragraph at the end
+  of Section 5.3 (exploratory, not registered: `mathd_numbertheory_175` and `amc12a_2021_p14`). The
+  cost split by first-call outcome is not added, as the owner decided. The paper is now 30 pages.
+  An independent check of the new text against the records and transcripts is running; its result
+  is logged below.

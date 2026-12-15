@@ -10,26 +10,20 @@ with the study in `studies/2026-11-math-feedback-haiku/`).
 
 ## Abstract
 
-Repair loops that show a model its failed proof with the checker's errors are common in LLM theorem
-proving, but their gain is not always separated from that of trying again. In a pre-registered
-study, Claude Haiku 5.5 attempted 204 miniF2F problems in Lean 4, five times each, in four
-interleaved arms with the same first request: one call (B); up to four calls showing the attempt's
-earlier failed proofs with Lean's report (F); up to four fresh tries (R4); and a placebo like F with
-Lean's report replaced by a fixed sentence (P). F verified 93.43% of attempts and R4 92.06%: +1.4
-points (90% CI +0.20 to +2.65; sign-flip p = 0.093), which the registered rule reads as no
-difference of 3 points or more in the overall verified rate; F − P (+1.4, Holm p = 0.125) and P − R4
-(0.0) read the same way, so nothing is attributed to Lean's report. As R4 left only 7.9% unverified,
-that margin is wide: descriptively, F's unverified share was 17% smaller than R4's (95% CI 1% to
-38%; not a test). Fresh tries gave most of a four-call loop's gain over one call (+8.2 of F's +9.6
-points; descriptive). Our 90% interval excludes an exploratory pilot's +5.8 points for F over R4 and
-the +4.1 the study was powered for. Out-of-memory events ended the final checks of 19 of the 4,080
-attempts, 17 on one problem no arm proved; the run resumed under a deviation committed mid-run.
-Every registered reading stands, but the F − R4 result is close to the line: in exploratory recounts
-it would read "difference (positive)" if two of F's memory-ended checks had passed, one whose proof
-passes when re-checked and one killed proof that exploratory re-checks indicate very likely could
-not pass within 300 s. Without the 47% of (problem, repetition) pairs run alongside that problem
-(exploratory), F − R4 reads "inconclusive" at +1.6, on 53% of the data.
-Code, records, transcripts and analysis are released with this paper.
+In a pre-registered study, a loop showing Claude Haiku 5.5 its failed Lean 4 proofs with Lean's
+error report (F) verified 93.43% of attempts on 204 miniF2F problems, against 92.06% for fresh tries
+at the same four-call cap (R4): +1.4 points (90% CI +0.20 to +2.65; sign-flip p = 0.093). The
+registered rule reads this as no difference of 3 points or more in the overall verified rate. As R4
+left only 7.9% unverified, that margin is wide; the reading does not show that feedback never helps.
+With a placebo (P) that replaced Lean's report by a fixed sentence, F − P (+1.4, Holm p = 0.125) and
+P − R4 (0.0) read the same way, so nothing is attributed to Lean's report. Over one call (83.82%),
+fresh tries gave +8.2 of F's +9.6 points (descriptive). Arms ran five times per problem, interleaved
+(4,080 attempts); the 90% CI excludes our exploratory pilot's +5.8 points. Every registered reading
+stands, but F − R4 is close to the line: out-of-memory events ended 19 final checks, 17 on one
+problem no arm proved, and the run resumed under a deviation committed mid-run. In exploratory
+analyses F − R4 would read "difference (positive)" if two of F's memory-ended checks had passed (one
+passes when re-checked; one very likely could not pass in 300 s), and reads "inconclusive" on the 53%
+of the data not run alongside that problem.
 
 ## 1. Introduction
 
@@ -344,12 +338,34 @@ the estimate: `mathd_numbertheory_175` (R4 0 of 5, F 5 of 5) and `amc12a_2021_p1
 4 of 5). Without the first, H1's estimate is +0.9 points; without both, +0.5; leaving out any single
 problem gives +0.9 to +1.5.
 
+**Two examples** (exploratory, not registered; from the records and transcripts, chosen after the
+run because they carry most of H1). On `mathd_numbertheory_175` (2^2010 mod 10 = 4), all 20 of R4's
+calls led with `norm_num` (13 were exactly `norm_num`), and every one failed with `unsolved goals
+⊢ 2 ^ 2010 % 10 = 4`: Lean does not evaluate the power, because 2010 is above its default
+exponentiation threshold. None of the 35 calls that received the first request (B, R4, and the first
+calls of F and P) raised that threshold, although the system prompt lists `exponentiation.threshold`
+among the allowed options. After a failed proof, 4 of P's 5 attempts and 3 of F's 5 added
+`set_option exponentiation.threshold 3000 in` (or 5000) and passed; Lean's report, which only F saw,
+did not name the option. F's other two successes came from an induction proof whose failing line
+Lean's report located. On `amc12a_2021_p14`, every arm followed the same plan, but the first error
+Lean reported was `failed to synthesize LocallyFiniteOrder ℝ` (the index typed as a real number) in
+18 of R4's 20 calls and 17 of P's 20, and these proofs had further errors, including a cast mismatch.
+F, shown the line and the first three errors, changed the flagged line in 12 of its 13 follow-ups and
+verified 4 of 5, each time ending by replacing `exact_mod_cast` with a rewrite through
+`Nat.cast_sum`; P, shown only "Lean did not accept this proof.", kept the flagged line unchanged in 14
+of its 15 follow-ups and verified none. The model's reasoning text was not returned (Section 3), so
+only what the replies state can be quoted; two problems chosen after the fact cannot show in general
+whether the failed proof or Lean's report did the work.
+
 ### 5.4 What the results say
 
-For Claude Haiku 5.5 at a cap of four calls on these problems, showing the failed proof with Lean's
-report did not change the overall verified rate by 3 points or more, compared with fresh tries; the
-estimate is small in points and positive, and F's unverified share was about 17% smaller than R4's
-(descriptive). In this setup, most of what a loop of four calls adds over one call is available from
+For Claude Haiku 5.5 at a cap of four calls on these problems, the registered reading is that
+showing the failed proof with Lean's report did not change the overall verified rate by 3 points or
+more, compared with fresh tries; the estimate is small in points and positive, F's unverified share
+was about 17% smaller than R4's (descriptive), and the reading does not show that feedback never
+helps (Section 8). It is close to the line: in exploratory recounts, F − R4 would read "difference
+(positive)" if two of F's memory-ended checks had passed, one of which very likely could not have
+passed within 300 s (Section 6). In this setup, most of what a loop of four calls adds over one call is available from
 fresh tries alone: R4 gained +8.2 of F's +9.6 points (descriptive). The placebo also read "no difference of 3
 points or more" against fresh tries; both verified 939 of 1,020 attempts (H3: 0.0 points, 95%
 interval −1.18 to +1.37; P higher on 7 problems, lower on 9). Descriptively, the small positive

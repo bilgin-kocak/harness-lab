@@ -401,3 +401,7 @@ No deviation.
   worked around, and the local tag was deleted. No computer of the owner's was available to this
   session. The owner pushes the tag from their own machine (`release/ARXIV_SUBMISSION.md`, step
   1.4) or merges the branch into `main` without squashing.
+- **2026-12-15. Release commit tagged (owner: "gönderdim").** The owner pushed the annotated tag
+  `zenodo-25195432` from their own machine. `git ls-remote` shows it on GitHub, peeling to
+  7a841b6f2d1f1b8084ce73a16afacd91f4595742, the commit the paper's page 1 and the Zenodo record
+  link; the tree URL at that commit answers HTTP 200. The commit no longer depends on the branch.

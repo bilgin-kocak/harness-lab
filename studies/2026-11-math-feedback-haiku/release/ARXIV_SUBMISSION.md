@@ -41,6 +41,8 @@ python studies/2026-11-math-feedback-haiku/release/arxiv_metadata.py
    the owner tags it (`git tag zenodo-25195432 7a841b6f2d1f1b8084ce73a16afacd91f4595742` and
    `git push origin zenodo-25195432`; a tag push from the agent's session was refused) or merges the
    branch into `main` without squashing or rebasing.
+   Done on 2026-12-15: the owner pushed the annotated tag `zenodo-25195432`; it resolves to
+   `7a841b6` on GitHub.
 
 ## 2. The form
 

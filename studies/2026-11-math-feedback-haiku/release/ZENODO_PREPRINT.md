@@ -5,6 +5,14 @@ no endorsement or screening. The data record (https://doi.org/10.5281/zenodo.251
 it is; the two records are linked both ways. Uploading and publishing are the owner's actions.
 Values as of paper v2.3 (commit 229b64e); written 2026-12-15.
 
+**Status (2026-12-16): published** by the owner as https://doi.org/10.5281/zenodo.25274638
+(concept DOI 10.5281/zenodo.25274637). Checked from here: one file,
+`Kocak_2026_feedback_or_just_another_try.pdf`, 325,480 bytes, md5 2c9b76bbdb97f7823b67001c0387ef62
+(the same bytes as the v2.3 build); resource type Preprint; the title, creator with ORCID, date,
+version, language, CC BY 4.0 and copyright, the 10 keywords, the two related works and both
+description paragraphs as below. Step 2.1 (the link back from the data record) is open: see the
+run log.
+
 ## 1. New upload (zenodo.org → New upload)
 
 | Field | Value |

@@ -4,6 +4,11 @@ The owner approved the release on 2026-12-14. Submitting is the owner's own acti
 arXiv account; nothing here has been submitted. arXiv's rules below were read on its help pages on
 2026-12-14 (sources at the end); check them again if much time has passed.
 
+**2026-12-16:** arXiv asked for a personal endorsement, which the owner could not get, so the paper
+was posted as a Zenodo preprint instead: https://doi.org/10.5281/zenodo.25274638
+(`ZENODO_PREPRINT.md`). If the paper goes to arXiv later, add the arXiv id to that preprint record
+as "Is identical to". Whether arXiv accepts a paper already posted on Zenodo was not checked.
+
 ## 0. Order
 
 1. Publish the Zenodo record first (`UPLOAD_STEPS.md`, steps 2 to 5), so that the DOI the paper

@@ -413,3 +413,18 @@ No deviation.
   servers; TechRxiv and OSF Preprints could not be read from here. `release/ZENODO_PREPRINT.md`
   gives the values for posting the paper as a separate Zenodo preprint record, linked both ways to
   the data record. Nothing was uploaded from here.
+- **2026-12-16. Paper posted as a Zenodo preprint; one link on the data record is wrong.** The
+  owner published the preprint, https://doi.org/10.5281/zenodo.25274638 (concept DOI
+  10.5281/zenodo.25274637). Before publishing, the preview showed a second file,
+  `ZENODO_PREPRINT.md` (the form values, uploaded by mistake); the owner removed it on request.
+  Checked from here on 2026-12-16: Zenodo's public API (read by a web-fetch agent; direct requests
+  from this container got Zenodo's "unusual traffic" 403) lists one file,
+  `Kocak_2026_feedback_or_just_another_try.pdf`, 325,480 bytes, md5
+  2c9b76bbdb97f7823b67001c0387ef62, the same as `paper/build/PAPER_full.pdf` (v2.3); DataCite
+  shows resource type Preprint, the creator with ORCID and no affiliation, issued 2026-12-16,
+  version 1, language en, CC BY 4.0 plus the copyright line, the 10 keywords, "IsSupplementedBy"
+  10.5281/zenodo.25195432 (Dataset) and the GitHub tag URL (Software), and both description
+  paragraphs equal to `release/ZENODO_PREPRINT.md`. On the data record (10.5281/zenodo.25195432),
+  the new "IsSupplementTo" relation (resource type Preprint) carries the data record's own DOI,
+  10.5281/zenodo.25195432, not the preprint's; the owner was asked to change it to
+  10.5281/zenodo.25274638. Not yet fixed when this entry was written.

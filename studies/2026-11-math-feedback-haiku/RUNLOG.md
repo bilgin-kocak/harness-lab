@@ -428,3 +428,8 @@ No deviation.
   the new "IsSupplementTo" relation (resource type Preprint) carries the data record's own DOI,
   10.5281/zenodo.25195432, not the preprint's; the owner was asked to change it to
   10.5281/zenodo.25274638. Not yet fixed when this entry was written.
+- **2026-12-16. Data record's link to the preprint corrected.** The owner edited the data record.
+  DataCite (record updated 2026-12-16T07:20:46Z) now shows "IsSupplementTo" 10.5281/zenodo.25274638
+  (Preprint) on both 10.5281/zenodo.25195432 and its concept DOI 10.5281/zenodo.25195431; the four
+  earlier related works, the 10 keywords, the three rights entries and version 1.0 are unchanged.
+  The two records now link to each other both ways.

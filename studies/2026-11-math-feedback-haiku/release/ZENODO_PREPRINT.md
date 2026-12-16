@@ -10,8 +10,8 @@ Values as of paper v2.3 (commit 229b64e); written 2026-12-15.
 `Kocak_2026_feedback_or_just_another_try.pdf`, 325,480 bytes, md5 2c9b76bbdb97f7823b67001c0387ef62
 (the same bytes as the v2.3 build); resource type Preprint; the title, creator with ORCID, date,
 version, language, CC BY 4.0 and copyright, the 10 keywords, the two related works and both
-description paragraphs as below. Step 2.1 (the link back from the data record) is open: see the
-run log.
+description paragraphs as below. Step 2.1 done on 2026-12-16: the data record now has "Is
+supplement to" 10.5281/zenodo.25274638 (Preprint).
 
 ## 1. New upload (zenodo.org → New upload)
 

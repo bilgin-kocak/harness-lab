@@ -433,3 +433,12 @@ No deviation.
   (Preprint) on both 10.5281/zenodo.25195432 and its concept DOI 10.5281/zenodo.25195431; the four
   earlier related works, the 10 keywords, the three rights entries and version 1.0 are unchanged.
   The two records now link to each other both ways.
+- **2026-12-16. Study page on annealab.com, LinkedIn draft.** With the owner's approval of the text,
+  annealab.com gained a `/research` page and a short callout in the home page's Domains section
+  (annealab repository, commits 0231be0 to 702ab54, fast-forwarded to main; live at
+  https://www.annealab.com/research, checked 2026-12-16). The text was checked against this paper by
+  separate Claude agents: 24 confirmed findings (wording stronger than the paper or a missing
+  caveat; no wrong numbers) were fixed before approval. The page states the registered reading, the
+  placebo result, the close-to-the-line caveat as exploratory, the out-of-memory events, the
+  mid-run deviation, the limits of Section 8 and the disclosures of Section 10. A LinkedIn post
+  with both DOIs was drafted for the owner to post; nothing was posted from here.

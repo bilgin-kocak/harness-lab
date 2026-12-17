@@ -3,8 +3,7 @@
 - **Status: draft, not registered.** The registration will be the commit that sets this line to
   "registered", with the date, and fills in section 16's hashes. That commit comes before any
   paid call of this study. `RUNLOG.md` records its hash in the next commit.
-- **Authors:** [owner to fill in. Filling in this field and section 17's funding field is not a
-  deviation.]
+- **Author:** Bilgin Kocak (ORCID 0000-0002-8240-5604). No affiliation.
 - **Calls made:** none.
 
 ## 1. Summary
@@ -281,8 +280,9 @@ whole.
   retry.
 - **Before every paid run, and on every resume, the sentinel must pass** (`sentinel.py`):
   - `lake build --no-build` over every study module succeeds;
-  - 10 dev reference proofs pass again, each in at most twice its reference time plus 10 s (a
-    faster check is fine: it must still pass).
+  - after 2 untimed warm-up checks (a cold file cache slows the first checks), 10 dev reference
+    proofs pass again, each in at most twice its reference time plus 10 s (a faster check is
+    fine: it must still pass).
 
 ## 7. Procedure
 
@@ -297,8 +297,9 @@ whole.
      configurations on one repetition, a path this registration does not have.
 4. **Freeze** ($0, after gate G2).
    - `analyze.py` is the gate. Before any freeze exists it applies S2 (8.8). If S2 applies, it
-     writes the S2 result and no freeze is written. Otherwise it checks that every planned dev
-     cell has a valid record and prints "the freeze may run"; the freeze runs only then.
+     writes the S2 result and exits 2, and no freeze is written. Otherwise it checks that every
+     planned dev cell has a valid record, prints "the freeze may run" and exits 0; the freeze
+     runs only then.
    - Among the confirmed configurations, it ranks on all 3 repetitions. It takes the highest
      accepted rate among feasible ones. Within 2 points of that rate, the lowest cost per
      accepted proof wins.
@@ -438,27 +439,28 @@ As in section 2. `analysis.json` gives the criterion's inputs and its value.
 
 ## 9. Sample size and power
 
-`power.py` simulates the whole registered procedure (output: `power_output.md`, 400 simulated
-studies per row). Each problem has a per-round chance of an accepted file, drawn from a Beta
+`power.py` simulates the whole registered procedure, S2 applied after the confirm stage as at
+G2 (output: `power_output.md`, `python power.py` with its defaults: 400 simulated studies per
+row, seed 20261218). Each problem has a per-round chance of an accepted file, drawn from a Beta
 distribution (concentration 0.6) with the given mean. Under the alternative, a feedback round is
 worth one fresh try; under the null, rounds after the first add nothing. These are planning
 figures, not results.
 
 | Scenario | Per-round rate | S2 | S1 | Holds up | No difference | Inconclusive | Reversed | Mean Δ_H | 95% half-width |
 |---|---|---|---|---|---|---|---|---|---|
-| rounds = fresh tries | 0.02 | 0.83 | 0.04 | 0.01 | 0.12 | 0.00 | 0.00 | +0.3 | 1.1 |
-| rounds = fresh tries | 0.04 | 0.28 | 0.12 | 0.11 | 0.40 | 0.07 | 0.02 | +0.8 | 1.6 |
-| rounds = fresh tries | 0.08 | 0.01 | 0.14 | 0.43 | 0.17 | 0.23 | 0.01 | +2.2 | 2.2 |
-| rounds = fresh tries | 0.15 | 0.00 | 0.03 | 0.82 | 0.02 | 0.12 | 0.00 | +4.4 | 2.9 |
-| rounds = fresh tries | 0.25 | 0.00 | 0.03 | 0.93 | 0.00 | 0.05 | 0.00 | +7.8 | 3.4 |
-| rounds = fresh tries | 0.40 | 0.00 | 0.00 | 0.99 | 0.00 | 0.01 | 0.00 | +13.2 | 3.8 |
-| null: rounds add nothing | 0.08 | 0.06 | 0.19 | 0.01 | 0.54 | 0.19 | 0.01 | −0.1 | 2.1 |
-| null: rounds add nothing | 0.25 | 0.00 | 0.14 | 0.02 | 0.11 | 0.71 | 0.02 | −0.0 | 3.3 |
+| rounds = fresh tries | 0.02 | 0.82 | 0.06 | 0.01 | 0.12 | 0.00 | 0.00 | +0.3 | 1.2 |
+| rounds = fresh tries | 0.04 | 0.25 | 0.17 | 0.10 | 0.39 | 0.07 | 0.02 | +0.7 | 1.6 |
+| rounds = fresh tries | 0.08 | 0.01 | 0.12 | 0.44 | 0.19 | 0.23 | 0.01 | +2.1 | 2.2 |
+| rounds = fresh tries | 0.15 | 0.00 | 0.03 | 0.83 | 0.04 | 0.10 | 0.00 | +4.5 | 2.8 |
+| rounds = fresh tries | 0.25 | 0.00 | 0.00 | 0.95 | 0.00 | 0.04 | 0.00 | +7.8 | 3.4 |
+| rounds = fresh tries | 0.40 | 0.00 | 0.00 | 1.00 | 0.00 | 0.00 | 0.00 | +12.9 | 3.8 |
+| null: rounds add nothing | 0.08 | 0.03 | 0.20 | 0.01 | 0.58 | 0.17 | 0.01 | +0.1 | 2.1 |
+| null: rounds add nothing | 0.25 | 0.00 | 0.23 | 0.02 | 0.07 | 0.65 | 0.02 | −0.0 | 3.3 |
 
 Points are percentage points.
 
-- **Low rates.** At a per-round rate of 2%, the study stops at S2 in most simulations. At 8% or
-  more, a real gain holds up in about half the simulations or more.
+- **Low rates.** At a per-round rate of 2%, the study stops at S2 in most simulations (82%). A
+  real gain holds up in 44% of simulations at 8%, and in 83% or more at 15% and above.
 - **The null.** HOLDS UP comes out in 1–2% of simulations, below the nominal 2.5% per side.
 - **Unknown rate.** We do not know Haiku's rate on these problems. The smoke test gives a first
   look, and the grid a better one. Neither changes the design.
@@ -634,7 +636,9 @@ the JSON list the freeze checks.]
 
 - **AI assistance.** This study was designed and coded, and will be run, with the help of Claude,
   a model by Anthropic. The model under test is also Anthropic's.
-- **Funding, affiliations and competing interests:** [owner to fill in].
+- **Funding:** none.
+- **Competing interests:** the author is building Annealab, a commercial service for tuning the
+  configuration of AI agents, on Harness Lab, the open-source software used in this study.
 - **Code and records.** If results are released, the code, the ids, hashes and numbers, and the
   analysis are released with them, whatever they show. Prompts, problem texts, model output and
   transcripts are not, for the licence reasons of section 15.

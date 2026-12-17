@@ -9,6 +9,12 @@ Run before every paid phase, after it, and on every resume (RUNBOOK.md). Two che
    again, in at most twice its refcheck.json time plus SLACK_S. A faster check is fine: it must
    still pass LTS's checker, and the reference times were taken on a loaded machine.
 
+   First, the first WARMUP of them are checked once, untimed (they must pass): after a quiet
+   spell the file cache has dropped Mathlib's .olean files, and the first checks then read them
+   from disk (seen on 2026-12-17: the first two checks took 3.5 times their reference time, and
+   the same checks a minute later 1.1 to 1.3 times). A paid run starts right after the sentinel,
+   with the cache warm.
+
 Exit 0 when both hold, 1 otherwise; 2 if the study's ``.lock`` is held (a study command or a
 reference check runs, and its checks would distort these timings). Writes nothing but
 ``sentinel_log.txt`` (one line a run).
@@ -43,6 +49,7 @@ from harnesslab.domains.lean_lts.workspace import (
 
 HERE = Path(__file__).resolve().parent
 SENTINEL_N = 10
+WARMUP = 2
 HIGH, SLACK_S = 2.0, 10.0
 
 
@@ -115,6 +122,19 @@ def main(argv: list[str] | None = None) -> int:
         memory_cap_mb=float(limits["memory_cap_mb"]),
     )
     sample = [e["id"] for e in split["dev"]][:SENTINEL_N]
+    warm = asyncio.run(
+        recheck(
+            sample[:WARMUP],
+            entries,
+            refs,
+            args.proofs,
+            runner,
+            float(limits["timeout_s"]),
+            float(limits["memory_cap_mb"]),
+        )
+    )
+    warmup = [{"id": pid, "status": status, "seconds": seconds} for pid, status, seconds, _ in warm]
+    problems += [f"warm-up {w['id']}: {w['status']}" for w in warmup if w["status"] != "pass"]
     rows = asyncio.run(
         recheck(
             sample,
@@ -139,6 +159,7 @@ def main(argv: list[str] | None = None) -> int:
         "at": datetime.now(UTC).isoformat(timespec="seconds"),
         "ok": not problems,
         "no_build": no_build,
+        "warmup": warmup,
         "rechecks": checks,
         "problems": problems,
     }

@@ -32,8 +32,10 @@
 #     before any cell started (nothing was recorded or reserved: not an outage), a cell has 3
 #     harness-error records and no valid one (it is then missing, section 8), or 20 runs;
 #   * anything else, or a TERM, HUP or INT to the supervisor: stop. Every stop after a run
-#     started stops the run (SIGINT, SIGKILL after 120 s) and kills its leftover checks first.
-#     Every stop leaves the decision to the owner.
+#     started stops the run (SIGINT, SIGKILL after 120 s) and kills its leftover checks first,
+#     except the guard's stop before a resume, which touches nothing (the run before it ended on
+#     its own and cleaned up; the next start cleans what is left). Every stop leaves the
+#     decision to the owner.
 set -u
 PHASE=${1:?phase: smoke, grid, confirm or heldout}
 LOG=${2:?log file}
@@ -189,6 +191,7 @@ on_exit() {
   local rc=$?
   trap - EXIT
   trap '' TERM HUP INT  # a second signal must not cut the cleanup short
+  [ -n "$PAUSE_PID" ] && kill "$PAUSE_PID" 2> /dev/null
   if [ -n "$STARTED" ]; then
     stop_run
     kill_leftovers || rc=1
@@ -200,7 +203,13 @@ trap on_exit EXIT
 trap 'on_signal TERM' TERM
 trap 'on_signal HUP' HUP
 trap 'on_signal INT' INT
-pause() { sleep "$1" & wait $!; }  # a signal is handled at once, not after the sleep
+PAUSE_PID=
+pause() {  # a signal is handled at once, not after the sleep; the sleep does not hold the lock
+  sleep "$1" 9>&- &
+  PAUSE_PID=$!
+  wait "$PAUSE_PID"
+  PAUSE_PID=
+}
 
 watch() {  # watch.py with this phase's arguments; 0 fine, 10 an objection, else a crash
   "$PY" -I "$HERE/watch.py" --phase "$PHASE" --model "$MODEL" --cap-usd "$CAP_USD" \

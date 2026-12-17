@@ -89,9 +89,10 @@ If it would not, stop and ask the owner.
 
 1. The gate: `PY -I S/analyze.py`. `study freeze` checks neither of these itself.
    - S2 first (`REGISTRATION.md` section 8.8): if fewer than 5 dev problems were ever accepted,
-     it writes the S2 result to `analysis.json`. No freeze is written; the study ends there.
-   - Otherwise it checks that every planned dev cell has a valid record. Go on only if it prints
-     "the freeze may run" (exit 0). It writes nothing then.
+     it writes the S2 result to `analysis.json`, prints "THE FREEZE MAY NOT RUN" and exits 2.
+     No freeze is written; the study ends there.
+   - Otherwise it checks that every planned dev cell has a valid record (exit 1 if not). Go on
+     only if it prints "the freeze may run" and exits 0. It writes nothing then.
 2. `PY -m harnesslab.cli study freeze S/study.yaml` writes `freeze.json`. If it froze the
    baseline (S1), the held-out phase is not run.
 3. Commit `freeze.json` and push. The protocol refuses the held-out phase without a committed,

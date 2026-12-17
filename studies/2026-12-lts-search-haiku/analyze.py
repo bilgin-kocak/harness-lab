@@ -827,6 +827,9 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(result["reading"])
     print(f"written: {out}")
+    if rules["S2_floor"] and d.freeze is None:  # gate G2 under S2: the study ends here
+        print("THE FREEZE MAY NOT RUN: S2 applies (REGISTRATION.md 8.8); the study ends here")
+        return 2
     return 0
 
 

@@ -207,9 +207,9 @@ def write_study(
     return root
 
 
-def run(root: Path) -> dict:
+def run(root: Path, code: int = 0) -> dict:
     out = root / "analysis.json"
-    assert analyze.main(["--study-dir", str(root), "--out", str(out)]) == 0
+    assert analyze.main(["--study-dir", str(root), "--out", str(out)]) == code
     return json.loads(out.read_text("utf-8"))
 
 
@@ -235,7 +235,8 @@ def main() -> int:
         results = {}
         for name, kw in cases.items():
             (base / name).mkdir()
-            results[name] = run(write_study(base / name, **kw))
+            # S2 before any freeze: the result is written and the gate exits 2 (no freeze)
+            results[name] = run(write_study(base / name, **kw), code=2 if name == "s2" else 0)
         g, n, o = results["gain"], results["null"], results["one_call"]
         gates = {}
         gate_cases = {

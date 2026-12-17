@@ -167,9 +167,10 @@ def p_sign_flip(d: list[float]) -> float:
 
 def percentile(values: list[float], level: float) -> list[float]:
     values = sorted(values)
-    a = (1.0 - level) / 2.0
-    lo = values[max(0, math.floor(a * len(values)))]
-    hi = values[min(len(values) - 1, math.ceil((1.0 - a) * len(values)) - 1)]
+    k = round((1.0 - level) / 2.0 * len(values))  # draws left out in each tail (rounded: 0.05 *
+    # 10,000 is 499.99... in floating point)
+    lo = values[min(k, len(values) - 1)]
+    hi = values[max(0, len(values) - 1 - k)]
     return [lo, hi]
 
 
@@ -647,9 +648,25 @@ def integrity(d: Data) -> dict:
         }
     out["usable_problems"] = len(d.usable)
     out["complete_problems"] = len(d.complete)
-    out["missing_cells"] = sum(
-        1 for a in d.arms for t in d.held for k in range(d.reps) if (a, t, k) not in d.cell
-    )
+    missing = [
+        {"arm": a, "task_id": t, "repetition": k}
+        for a in d.arms
+        for t in d.held
+        for k in range(d.reps)
+        if (a, t, k) not in d.cell
+    ]
+    out["missing_cells"] = len(missing)
+    out["missing_cells_by_arm"] = dict(Counter(m["arm"] for m in missing))
+    out["missing_cell_list"] = missing
+    out["problems_left_out_of_H1"] = [t for t in d.held if not d.common[t]]
+    # records whose repetition has no valid record in the other arm (left out of H1)
+    out["records_without_a_match"] = {
+        a: sum(
+            (a, t, k) in d.cell and (o, t, k) not in d.cell for t in d.held for k in range(d.reps)
+        )
+        for a, o in (("frozen", "baseline"), ("baseline", "frozen"))
+    }
+    # (problem, repetition) slots without a valid record in both arms
     out["unmatched_repetitions"] = sum(d.reps - len(d.common[t]) for t in d.held)
     return out
 
@@ -717,7 +734,9 @@ def unrecorded_dev_cells(d: Data) -> dict[str, int | None]:
     out: dict[str, int | None] = {}
     for stage in DEV_STAGES:
         plan = d.store.read_plan("dev", stage)
-        if plan is None or plan.get("decision"):
+        # the protocol writes "decision": "run" in a plan with cells; "nothing_to_run" and
+        # "skipped" mean the stage ran none, which this registration does not allow
+        if plan is None or plan.get("decision", "run") != "run":
             out[stage] = None
             continue
         n = 0

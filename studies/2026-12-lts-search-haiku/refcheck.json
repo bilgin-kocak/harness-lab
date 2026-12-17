@@ -8,6 +8,34 @@
  },
  "lts_commit": "0b985ef97b04d273e920a247a322b04b3e7d5d73",
  "problems": {
+  "AgohGiuga.agoh_giuga.variants._1000_le_digits_length_of_isStrongGiuga": {
+   "build": {
+    "batch_disk_added_bytes": 0,
+    "batch_seconds": 6.87,
+    "batch_size": 4,
+    "ok": true,
+    "returncode": 0
+   },
+   "check": {
+    "build_lap_s": 8.02,
+    "check_seconds": 26.41,
+    "check_times": "check times: lint=0.16 prepare=0.19 build=8.02 lean=17.92 audit=0.11 total=26.40",
+    "lean_lap_s": 17.92,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 1334.6,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 22.2
+   },
+   "file": "FormalConjectures/Wikipedia/AgohGiuga.lean",
+   "module": "FormalConjectures.Wikipedia.AgohGiuga",
+   "proof_blob": "a4e79d652d98623906d9bbc8f3467f309ee7884b",
+   "proof_bytes": 20446,
+   "proof_sha256": "08815309644cefeade77b0646c496353b3cb156c282e2dbf78b8fd5629c490e7",
+   "short_reference": false
+  },
   "AgohGiuga.agoh_giuga.variants._13000_le_digits_length_of_isStrongGiuga": {
    "build": {
     "batch_disk_added_bytes": 148302047,
@@ -36,6 +64,174 @@
    "proof_sha256": "bd8f0d6a16b6526307f0ee77ad7bc7e928c9ce5c4d00d8506117fc063ce8f13e",
    "short_reference": false
   },
+  "AgohGiuga.agoh_giuga.variants._1700_le_digits_length_of_isStrongGiuga": {
+   "build": {
+    "batch_disk_added_bytes": 0,
+    "batch_seconds": 6.87,
+    "batch_size": 4,
+    "ok": true,
+    "returncode": 0
+   },
+   "check": {
+    "build_lap_s": 7.46,
+    "check_seconds": 49.52,
+    "check_times": "check times: lint=0.20 prepare=0.19 build=7.46 lean=41.55 audit=0.10 total=49.51",
+    "lean_lap_s": 41.55,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 3511.3,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 18.91
+   },
+   "file": "FormalConjectures/Wikipedia/AgohGiuga.lean",
+   "module": "FormalConjectures.Wikipedia.AgohGiuga",
+   "proof_blob": "7a4d3383ac62ea41e4d1110caa8f55dc36856278",
+   "proof_bytes": 20619,
+   "proof_sha256": "89e32e63144237e919f17f0c433c485b86b9df46be46cc5b2a7cb415615557e7",
+   "short_reference": false
+  },
+  "AgohGiuga.agoh_giuga.variants.equivalence": {
+   "build": {
+    "batch_disk_added_bytes": 0,
+    "batch_seconds": 6.87,
+    "batch_size": 4,
+    "ok": true,
+    "returncode": 0
+   },
+   "check": {
+    "build_lap_s": 7.45,
+    "check_seconds": 18.9,
+    "check_times": "check times: lint=0.22 prepare=0.29 build=7.45 lean=10.83 audit=0.10 total=18.88",
+    "lean_lap_s": 10.83,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 568.2,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 29.0
+   },
+   "file": "FormalConjectures/Wikipedia/AgohGiuga.lean",
+   "module": "FormalConjectures.Wikipedia.AgohGiuga",
+   "proof_blob": "70798d2e2a296affa55ca733c71320849c478cc8",
+   "proof_bytes": 8256,
+   "proof_sha256": "8f642f7381080051577c83842a133359d50d38f69a85cc84ce4304709166cca5",
+   "short_reference": false
+  },
+  "AgohGiuga.agoh_giuga.variants.isStrongGiuga_growth": {
+   "build": {
+    "batch_disk_added_bytes": 0,
+    "batch_seconds": 6.87,
+    "batch_size": 4,
+    "ok": true,
+    "returncode": 0
+   },
+   "check": {
+    "build_lap_s": 7.98,
+    "check_seconds": 22.19,
+    "check_times": "check times: lint=0.20 prepare=0.24 build=7.98 lean=13.64 audit=0.12 total=22.18",
+    "lean_lap_s": 13.64,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 609.5,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 19.66
+   },
+   "file": "FormalConjectures/Wikipedia/AgohGiuga.lean",
+   "module": "FormalConjectures.Wikipedia.AgohGiuga",
+   "proof_blob": "139945835b01c844f75a74c65381854d20f31d4b",
+   "proof_bytes": 27762,
+   "proof_sha256": "0d41b467abb6bac8feb74b6fe075e3207940989adfdd5bc016189bf98868efca",
+   "short_reference": false
+  },
+  "AgohGiuga.agoh_giuga.variants.le_primeFactors_card_of_isStrongGiuga": {
+   "build": {
+    "batch_disk_added_bytes": 0,
+    "batch_seconds": 6.87,
+    "batch_size": 4,
+    "ok": true,
+    "returncode": 0
+   },
+   "check": {
+    "build_lap_s": 6.94,
+    "check_seconds": 21.71,
+    "check_times": "check times: lint=0.17 prepare=0.18 build=6.94 lean=14.29 audit=0.11 total=21.70",
+    "lean_lap_s": 14.29,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 591.9,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 34.8
+   },
+   "file": "FormalConjectures/Wikipedia/AgohGiuga.lean",
+   "module": "FormalConjectures.Wikipedia.AgohGiuga",
+   "proof_blob": "5bca1d6f2a1f0aeea0799ca3648356d1a9e3c155",
+   "proof_bytes": 4943,
+   "proof_sha256": "d28a475ab351534ca000400d3b3aeeb851731aa50ef45c03834b5c5948ccf1e2",
+   "short_reference": false
+  },
+  "AgohGiuga.isStrongGiuga_iff": {
+   "build": {
+    "batch_disk_added_bytes": 0,
+    "batch_seconds": 6.87,
+    "batch_size": 4,
+    "ok": true,
+    "returncode": 0
+   },
+   "check": {
+    "build_lap_s": 6.67,
+    "check_seconds": 15.91,
+    "check_times": "check times: lint=0.16 prepare=0.18 build=6.67 lean=8.78 audit=0.10 total=15.89",
+    "lean_lap_s": 8.78,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 569.5,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 41.16
+   },
+   "file": "FormalConjectures/Wikipedia/AgohGiuga.lean",
+   "module": "FormalConjectures.Wikipedia.AgohGiuga",
+   "proof_blob": "34a498b4688d866cc14840bfc39869192021d49f",
+   "proof_bytes": 10883,
+   "proof_sha256": "91fbc03310514955c94a5449712fdbf185499363be22cef1623bcfb68182c880",
+   "short_reference": false
+  },
+  "AgohGiuga.isWeakGiuga_iff_sum_primeFactors": {
+   "build": {
+    "batch_disk_added_bytes": 0,
+    "batch_seconds": 6.87,
+    "batch_size": 4,
+    "ok": true,
+    "returncode": 0
+   },
+   "check": {
+    "build_lap_s": 8.24,
+    "check_seconds": 19.66,
+    "check_times": "check times: lint=0.18 prepare=0.23 build=8.24 lean=10.90 audit=0.10 total=19.65",
+    "lean_lap_s": 10.9,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 553.2,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 32.73
+   },
+   "file": "FormalConjectures/Wikipedia/AgohGiuga.lean",
+   "module": "FormalConjectures.Wikipedia.AgohGiuga",
+   "proof_blob": "65832e35c5122d0e72f206c73ae70e167695c134",
+   "proof_bytes": 6030,
+   "proof_sha256": "4704c96eaa53a3d3fcc081cf200e3f39742224687311db6e5cfc5e6737352956",
+   "short_reference": false
+  },
   "AlgebraicGeometry.Scheme.hasFiniteCoproductsVectorBundles": {
    "build": {
     "batch_disk_added_bytes": 149682344,
@@ -44,11 +240,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.09,
+    "check_seconds": 31.79,
+    "check_times": "check times: lint=0.18 prepare=0.19 build=6.09 lean=25.24 audit=0.09 total=31.78",
+    "lean_lap_s": 25.24,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 626.7,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 19.64
+   },
    "file": "FormalConjectures/Paper/HartshorneConjecture.lean",
    "module": "FormalConjectures.Paper.HartshorneConjecture",
    "proof_blob": "a400ac7a2140c18f31e3b9f66e51fc38e5f17bf8",
    "proof_bytes": 5116,
-   "proof_sha256": "16e0f7233075e1bba0697a591f7c07084e70303241e8409366cead0c38e98813"
+   "proof_sha256": "16e0f7233075e1bba0697a591f7c07084e70303241e8409366cead0c38e98813",
+   "short_reference": false
   },
   "AlgebraicGeometry.exists_not_hasResolution_of_not_perfectField": {
    "build": {
@@ -58,11 +268,81 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.4,
+    "check_seconds": 15.08,
+    "check_times": "check times: lint=0.18 prepare=0.18 build=5.40 lean=9.22 audit=0.08 total=15.06",
+    "lean_lap_s": 9.22,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 555.9,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 17.1
+   },
    "file": "FormalConjectures/Wikipedia/ResolutionOfSingularities.lean",
    "module": "FormalConjectures.Wikipedia.ResolutionOfSingularities",
    "proof_blob": "5c6f912079dc6a697e5e60499ebbd30e1c6dae82",
    "proof_bytes": 3149,
-   "proof_sha256": "03a57d287d05bdea77edc78a67f872e5f016a7abb4d98a06176f8762efdec232"
+   "proof_sha256": "03a57d287d05bdea77edc78a67f872e5f016a7abb4d98a06176f8762efdec232",
+   "short_reference": false
+  },
+  "AlonSaksSeymourConjecture.alon_saks_seymour_conjecture": {
+   "build": {
+    "batch_disk_added_bytes": 0,
+    "batch_seconds": 6.87,
+    "batch_size": 4,
+    "ok": true,
+    "returncode": 0
+   },
+   "check": {
+    "build_lap_s": 7.59,
+    "check_seconds": 40.94,
+    "check_times": "check times: lint=0.29 prepare=0.21 build=7.59 lean=32.70 audit=0.15 total=40.93",
+    "lean_lap_s": 32.7,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 1906.1,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 50.66
+   },
+   "file": "FormalConjectures/Wikipedia/AlonSaksSeymourConjecture.lean",
+   "module": "FormalConjectures.Wikipedia.AlonSaksSeymourConjecture",
+   "proof_blob": "82013dd9d80b743813ebb2ab90ca0a3a273f0954",
+   "proof_bytes": 8372,
+   "proof_sha256": "10d715a6609203b2e516019a28da866b4a8b770a24b1308128c31b8833ab8b06",
+   "short_reference": false
+  },
+  "AlonSaksSeymourConjecture.alon_saks_seymour_conjecture.variants.graham_pollak": {
+   "build": {
+    "batch_disk_added_bytes": 0,
+    "batch_seconds": 6.87,
+    "batch_size": 4,
+    "ok": true,
+    "returncode": 0
+   },
+   "check": {
+    "build_lap_s": 8.44,
+    "check_seconds": 20.77,
+    "check_times": "check times: lint=0.20 prepare=0.21 build=8.44 lean=11.77 audit=0.13 total=20.75",
+    "lean_lap_s": 11.77,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 565.4,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 62.61
+   },
+   "file": "FormalConjectures/Wikipedia/AlonSaksSeymourConjecture.lean",
+   "module": "FormalConjectures.Wikipedia.AlonSaksSeymourConjecture",
+   "proof_blob": "0e23b949d1929d9c4f04a1a7972da1780d7019ba",
+   "proof_bytes": 2350,
+   "proof_sha256": "ec9601505b25bcc3d2d32e74600b8ae9081849ecf484732234c3b97426056f34",
+   "short_reference": false
   },
   "AlonSaksSeymourConjecture.alon_saks_seymour_conjecture.variants.huang_sudakov": {
    "build": {
@@ -128,11 +408,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.39,
+    "check_seconds": 27.26,
+    "check_times": "check times: lint=0.13 prepare=0.22 build=6.39 lean=20.41 audit=0.09 total=27.25",
+    "lean_lap_s": 20.41,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 1835.7,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 15.08
+   },
    "file": "FormalConjectures/Arxiv/1609.08688/sIncreasingrTuples.lean",
    "module": "FormalConjectures.Arxiv.\u00ab1609.08688\u00bb.sIncreasingrTuples",
    "proof_blob": "4411cc4a3caccd691eba8df0e1bd54e08a36c6c8",
    "proof_bytes": 1591,
-   "proof_sha256": "217f23ce1f30071e7415cfaf7629a8effee63b46394316aa25e3d7b08147c597"
+   "proof_sha256": "217f23ce1f30071e7415cfaf7629a8effee63b46394316aa25e3d7b08147c597",
+   "short_reference": false
   },
   "Arxiv.2208.14736.zariski_cancellation_problem.variants.dim_one": {
    "build": {
@@ -142,11 +436,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.78,
+    "check_seconds": 24.15,
+    "check_times": "check times: lint=0.19 prepare=0.30 build=6.78 lean=16.78 audit=0.09 total=24.14",
+    "lean_lap_s": 16.78,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 659.1,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 28.81
+   },
    "file": "FormalConjectures/Arxiv/2208.14736/ZariskiCancellation.lean",
    "module": "FormalConjectures.Arxiv.\u00ab2208.14736\u00bb.ZariskiCancellation",
    "proof_blob": "94afc7b2fa2b02fd001673e482ab849b477dd2da",
    "proof_bytes": 36983,
-   "proof_sha256": "57eca0f6e4fb000f010d48afc95b83b10a13d1b861d7f67560820cc30b104cf9"
+   "proof_sha256": "57eca0f6e4fb000f010d48afc95b83b10a13d1b861d7f67560820cc30b104cf9",
+   "short_reference": false
   },
   "Arxiv.2507.17780.tx_graffiti_conjecture_2": {
    "build": {
@@ -184,11 +492,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.85,
+    "check_seconds": 14.24,
+    "check_times": "check times: lint=0.14 prepare=0.17 build=5.85 lean=7.97 audit=0.10 total=14.23",
+    "lean_lap_s": 7.97,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 549.3,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 14.89
+   },
    "file": "FormalConjectures/Arxiv/2602.05192/FirstProof4.lean",
    "module": "FormalConjectures.Arxiv.\u00ab2602.05192\u00bb.FirstProof4",
    "proof_blob": "b8d5b492ca811c959c73d77aee1dfaba52c24a65",
    "proof_bytes": 763,
-   "proof_sha256": "5447400a68b20832d08d1a3270b99bafad685c3ba8baa580aa4afc0ea2b2082e"
+   "proof_sha256": "5447400a68b20832d08d1a3270b99bafad685c3ba8baa580aa4afc0ea2b2082e",
+   "short_reference": false
   },
   "Arxiv.2604.08040.nilpotent_of_cyc_lt": {
    "build": {
@@ -338,11 +660,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.97,
+    "check_seconds": 20.38,
+    "check_times": "check times: lint=0.18 prepare=0.17 build=5.97 lean=13.95 audit=0.09 total=20.37",
+    "lean_lap_s": 13.95,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 664.3,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 33.62
+   },
    "file": "FormalConjectures/Wikipedia/BeckFialaConjecture.lean",
    "module": "FormalConjectures.Wikipedia.BeckFialaConjecture",
    "proof_blob": "180a36dbf54e213160bee219b5e142246c00b60d",
    "proof_bytes": 58829,
-   "proof_sha256": "d3d62b20234a1279b5733e89a405267a15195f8dbb07c815839ee135ab6966a5"
+   "proof_sha256": "d3d62b20234a1279b5733e89a405267a15195f8dbb07c815839ee135ab6966a5",
+   "short_reference": false
   },
   "Bugeaud53.problem_10_53": {
    "build": {
@@ -408,11 +744,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.74,
+    "check_seconds": 14.38,
+    "check_times": "check times: lint=0.17 prepare=0.22 build=6.74 lean=7.16 audit=0.09 total=14.37",
+    "lean_lap_s": 7.16,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 546.6,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 14.58
+   },
    "file": "FormalConjectures/Wikipedia/BusyBeaver.lean",
    "module": "FormalConjectures.Wikipedia.BusyBeaver",
    "proof_blob": "2fb7c84c9967adc8078f1f049888265487825c42",
    "proof_bytes": 1823,
-   "proof_sha256": "11413b113d6ccba5c31cf8623750c02e21a868d7f183e4993de8e8792641d36e"
+   "proof_sha256": "11413b113d6ccba5c31cf8623750c02e21a868d7f183e4993de8e8792641d36e",
+   "short_reference": false
   },
   "ButsonHadamardMatrix.not_forall_odd_prime_mul_exists": {
    "build": {
@@ -814,11 +1164,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.98,
+    "check_seconds": 15.14,
+    "check_times": "check times: lint=0.14 prepare=0.17 build=5.98 lean=8.75 audit=0.09 total=15.13",
+    "lean_lap_s": 8.75,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 577.6,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 23.35
+   },
    "file": "FormalConjectures/ErdosProblems/1032.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab1032\u00bb",
    "proof_blob": "3ac66d52f09b568f0469d8c8f14bb62c2558bfbb",
    "proof_bytes": 9630,
-   "proof_sha256": "20552f84754fe9fd147b5fa0f0bde40c9b864423f536982fd512e2943779e6d5"
+   "proof_sha256": "20552f84754fe9fd147b5fa0f0bde40c9b864423f536982fd512e2943779e6d5",
+   "short_reference": false
   },
   "Erdos1033.erdos_1033.variants.three_halves": {
    "build": {
@@ -828,11 +1192,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.06,
+    "check_seconds": 57.96,
+    "check_times": "check times: lint=0.14 prepare=0.18 build=6.06 lean=51.48 audit=0.08 total=57.95",
+    "lean_lap_s": 51.48,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 4664.3,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 15.78
+   },
    "file": "FormalConjectures/ErdosProblems/1033.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab1033\u00bb",
    "proof_blob": "53c26e586bb8bdde93211fbf748167b90e1169d2",
    "proof_bytes": 671,
-   "proof_sha256": "069557eb3bc9f6a62f1ec597f1f99cf65ae5eb3beb310c67190701e61d1f3b22"
+   "proof_sha256": "069557eb3bc9f6a62f1ec597f1f99cf65ae5eb3beb310c67190701e61d1f3b22",
+   "short_reference": false
   },
   "Erdos1036.erdos_1036.variants.erdos_hajnal": {
    "build": {
@@ -982,11 +1360,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.62,
+    "check_seconds": 15.08,
+    "check_times": "check times: lint=0.13 prepare=0.16 build=6.62 lean=8.07 audit=0.09 total=15.07",
+    "lean_lap_s": 8.07,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 604.9,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 23.26
+   },
    "file": "FormalConjectures/ErdosProblems/105.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab105\u00bb",
    "proof_blob": "3dc0fae11c75d5dab37fc4a1ecccd2ba75d53ee9",
    "proof_bytes": 3207,
-   "proof_sha256": "6f913941fb1334d2119c0a717e6994ce1ec637f557bf4a3996e026ad2fb615a8"
+   "proof_sha256": "6f913941fb1334d2119c0a717e6994ce1ec637f557bf4a3996e026ad2fb615a8",
+   "short_reference": false
   },
   "Erdos1055.exists_p": {
    "build": {
@@ -996,11 +1388,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.45,
+    "check_seconds": 15.24,
+    "check_times": "check times: lint=0.16 prepare=0.20 build=6.45 lean=8.34 audit=0.09 total=15.23",
+    "lean_lap_s": 8.34,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 554.5,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 13.09
+   },
    "file": "FormalConjectures/ErdosProblems/1055.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab1055\u00bb",
    "proof_blob": "2ab7761551c34795a907760d0240cc71ef581d55",
    "proof_bytes": 2728,
-   "proof_sha256": "72d197b6f70938101caa7b428b7997e2b81f8c6cf59e1376a1414e3718f7064c"
+   "proof_sha256": "72d197b6f70938101caa7b428b7997e2b81f8c6cf59e1376a1414e3718f7064c",
+   "short_reference": false
   },
   "Erdos1066.erdos_1066.variants.higher_dim": {
    "build": {
@@ -1010,11 +1416,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.73,
+    "check_seconds": 19.31,
+    "check_times": "check times: lint=0.17 prepare=0.16 build=5.73 lean=13.14 audit=0.09 total=19.30",
+    "lean_lap_s": 13.14,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 637.0,
+    "polarity": "disproof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 40.85
+   },
    "file": "FormalConjectures/ErdosProblems/1066.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab1066\u00bb",
    "proof_blob": "5bb31382d14029916e63e9fa0a4fa68062d7f433",
    "proof_bytes": 19601,
-   "proof_sha256": "ca17870a6c3c0b73608a96ee093d3840f9227c7385b3140292e92ff7200bc07b"
+   "proof_sha256": "ca17870a6c3c0b73608a96ee093d3840f9227c7385b3140292e92ff7200bc07b",
+   "short_reference": false
   },
   "Erdos1067.erdos_1067.variants.infinite_edge_connectivity": {
    "build": {
@@ -1080,11 +1500,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.45,
+    "check_seconds": 29.61,
+    "check_times": "check times: lint=0.15 prepare=0.16 build=5.45 lean=23.77 audit=0.08 total=29.60",
+    "lean_lap_s": 23.77,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 666.8,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 30.27
+   },
    "file": "FormalConjectures/ErdosProblems/1070.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab1070\u00bb",
    "proof_blob": "207a3caaf600fc99b0b244115ea97325a4bcb65a",
    "proof_bytes": 5071,
-   "proof_sha256": "ca8c87f16b68e126866b7987ae30817a270fbec38c5e33df6102619ad722a377"
+   "proof_sha256": "ca8c87f16b68e126866b7987ae30817a270fbec38c5e33df6102619ad722a377",
+   "short_reference": false
   },
   "Erdos1074.erdos_1074.variants.EHSNumbers_init": {
    "build": {
@@ -1094,11 +1528,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.86,
+    "check_seconds": 14.28,
+    "check_times": "check times: lint=0.14 prepare=0.17 build=5.86 lean=8.00 audit=0.11 total=14.27",
+    "lean_lap_s": 8.0,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 578.2,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 17.47
+   },
    "file": "FormalConjectures/ErdosProblems/1074.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab1074\u00bb",
    "proof_blob": "13d1c1ec338d78da8721420c29155f583e3d71f3",
    "proof_bytes": 1608,
-   "proof_sha256": "13806ed5d483a857c64597f7a461b72b535e30290e70d9fbff022079c3fe792a"
+   "proof_sha256": "13806ed5d483a857c64597f7a461b72b535e30290e70d9fbff022079c3fe792a",
+   "short_reference": false
   },
   "Erdos1075.erdos_1075": {
    "build": {
@@ -1108,11 +1556,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.51,
+    "check_seconds": 39.98,
+    "check_times": "check times: lint=0.17 prepare=0.16 build=5.51 lean=34.05 audit=0.08 total=39.97",
+    "lean_lap_s": 34.05,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 805.0,
+    "polarity": "disproof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 16.92
+   },
    "file": "FormalConjectures/ErdosProblems/1075.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab1075\u00bb",
    "proof_blob": "40aa73aeab35bae3cf5d52dc306e9deed0c9ca6f",
    "proof_bytes": 31898,
-   "proof_sha256": "ee4c863c55df9d63faa37a714615446de28189e851e6c7929294c116a5d2acb0"
+   "proof_sha256": "ee4c863c55df9d63faa37a714615446de28189e851e6c7929294c116a5d2acb0",
+   "short_reference": false
   },
   "Erdos1079.erdos_1079": {
    "build": {
@@ -1374,11 +1836,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.45,
+    "check_seconds": 17.8,
+    "check_times": "check times: lint=0.16 prepare=0.16 build=5.45 lean=11.92 audit=0.08 total=17.79",
+    "lean_lap_s": 11.92,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 610.8,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 34.58
+   },
    "file": "FormalConjectures/ErdosProblems/111.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab111\u00bb",
    "proof_blob": "c7cccc72f9a6d17472e1a2a1ebac32705f9e3b98",
    "proof_bytes": 32443,
-   "proof_sha256": "7afe956686287ee97971d6b9b3302d2cf23a32b2a170c20537dc386acd65ce50"
+   "proof_sha256": "7afe956686287ee97971d6b9b3302d2cf23a32b2a170c20537dc386acd65ce50",
+   "short_reference": false
   },
   "Erdos1119.erdos_1119.variants.erdos_wetzel_ch": {
    "build": {
@@ -1416,11 +1892,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.61,
+    "check_seconds": 14.24,
+    "check_times": "check times: lint=0.13 prepare=0.16 build=5.61 lean=8.24 audit=0.08 total=14.23",
+    "lean_lap_s": 8.24,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 565.4,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 36.01
+   },
    "file": "FormalConjectures/ErdosProblems/1121.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab1121\u00bb",
    "proof_blob": "4bb0bc7f56761ae4c6d22fd9261fdf58585e03d3",
    "proof_bytes": 5089,
-   "proof_sha256": "9e0d0c7ef916d596851087dda27617a34719690becd5a2338cfcf3f7de6794d4"
+   "proof_sha256": "9e0d0c7ef916d596851087dda27617a34719690becd5a2338cfcf3f7de6794d4",
+   "short_reference": false
   },
   "Erdos114.erdos_114.variants.two": {
    "build": {
@@ -1626,11 +2116,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.11,
+    "check_seconds": 14.17,
+    "check_times": "check times: lint=0.20 prepare=0.17 build=6.11 lean=7.60 audit=0.09 total=14.16",
+    "lean_lap_s": 7.6,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 554.2,
+    "polarity": "disproof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 35.84
+   },
    "file": "FormalConjectures/ErdosProblems/1175.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab1175\u00bb",
    "proof_blob": "114a80279520adb0b03d6b97a54cb5df27f6d05f",
    "proof_bytes": 6259,
-   "proof_sha256": "90e753cc7238e98290044be32502000458b820e3ebecbe143a4acef5b9c11bd2"
+   "proof_sha256": "90e753cc7238e98290044be32502000458b820e3ebecbe143a4acef5b9c11bd2",
+   "short_reference": false
   },
   "Erdos1182.erdos_1182.variants.nikiforov_rousseau": {
    "build": {
@@ -1724,11 +2228,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.74,
+    "check_seconds": 13.81,
+    "check_times": "check times: lint=0.20 prepare=0.22 build=5.74 lean=7.55 audit=0.08 total=13.80",
+    "lean_lap_s": 7.55,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 549.8,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 40.75
+   },
    "file": "FormalConjectures/ErdosProblems/1198.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab1198\u00bb",
    "proof_blob": "c4179eee9194d4c625ffe84ac8716c55e56e87de",
    "proof_bytes": 2098,
-   "proof_sha256": "a97795e1faeacb5e50a5daa1873201e8e2d8d7eab2e5eb3df412add6e30f72e9"
+   "proof_sha256": "a97795e1faeacb5e50a5daa1873201e8e2d8d7eab2e5eb3df412add6e30f72e9",
+   "short_reference": false
   },
   "Erdos1199.erdos_1199": {
    "build": {
@@ -1738,11 +2256,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.93,
+    "check_seconds": 18.67,
+    "check_times": "check times: lint=0.20 prepare=0.27 build=5.93 lean=12.18 audit=0.09 total=18.66",
+    "lean_lap_s": 12.18,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 638.6,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 15.97
+   },
    "file": "FormalConjectures/ErdosProblems/1199.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab1199\u00bb",
    "proof_blob": "06e8dfbcd258183ce8420d124c7fb92317415e23",
    "proof_bytes": 43750,
-   "proof_sha256": "53e0fb10297e35ae9a49d5fbca2403271bfc87ea154fa9d54e9c2889e0da98a3"
+   "proof_sha256": "53e0fb10297e35ae9a49d5fbca2403271bfc87ea154fa9d54e9c2889e0da98a3",
+   "short_reference": false
   },
   "Erdos1201.erdos_1201.variants.epsilon_half": {
    "build": {
@@ -1780,11 +2312,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.5,
+    "check_seconds": 17.73,
+    "check_times": "check times: lint=0.15 prepare=0.22 build=5.50 lean=11.78 audit=0.08 total=17.72",
+    "lean_lap_s": 11.78,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 601.0,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 20.67
+   },
    "file": "FormalConjectures/ErdosProblems/1213.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab1213\u00bb",
    "proof_blob": "0b7792fc7b175e6e3bdf89d495cb5750b4f9c865",
    "proof_bytes": 9429,
-   "proof_sha256": "385310e04d92a9ba22ec8c7ba4e9bb4bbb4bd2676515b82e2a70b0610a29090a"
+   "proof_sha256": "385310e04d92a9ba22ec8c7ba4e9bb4bbb4bd2676515b82e2a70b0610a29090a",
+   "short_reference": false
   },
   "Erdos1221.erdos_1221.variants.bigLambda_ge": {
    "build": {
@@ -1850,11 +2396,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.15,
+    "check_seconds": 14.54,
+    "check_times": "check times: lint=0.16 prepare=0.17 build=6.15 lean=7.96 audit=0.09 total=14.53",
+    "lean_lap_s": 7.96,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 593.4,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 28.89
+   },
    "file": "FormalConjectures/ErdosProblems/126.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab126\u00bb",
    "proof_blob": "ebdff7c3a7eda0f617a69b2db02d8daab4781643",
    "proof_bytes": 11891,
-   "proof_sha256": "7fda6af481405ccfa1487faa2de9986e9add7089fee1999030b280ae48d00b27"
+   "proof_sha256": "7fda6af481405ccfa1487faa2de9986e9add7089fee1999030b280ae48d00b27",
+   "short_reference": false
   },
   "Erdos133.erdos_133.variants.lower_bound": {
    "build": {
@@ -2368,11 +2928,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.4,
+    "check_seconds": 16.62,
+    "check_times": "check times: lint=0.16 prepare=0.18 build=6.40 lean=9.77 audit=0.10 total=16.61",
+    "lean_lap_s": 9.77,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 601.9,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 20.21
+   },
    "file": "FormalConjectures/ErdosProblems/245.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab245\u00bb",
    "proof_blob": "8fab6475d9934cb8d39cbcc43d25fc06dbf1f5f0",
    "proof_bytes": 12755,
-   "proof_sha256": "d95ecb0ef0d073903f2327867b21d7dd062d8c409c71bcd2e05495253ecf8025"
+   "proof_sha256": "d95ecb0ef0d073903f2327867b21d7dd062d8c409c71bcd2e05495253ecf8025",
+   "short_reference": false
   },
   "Erdos264.erdos_264.variants.ko_tao_neg": {
    "build": {
@@ -2438,11 +3012,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.13,
+    "check_seconds": 16.8,
+    "check_times": "check times: lint=0.14 prepare=0.16 build=5.13 lean=11.28 audit=0.08 total=16.79",
+    "lean_lap_s": 11.28,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 611.6,
+    "polarity": "disproof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 42.29
+   },
    "file": "FormalConjectures/ErdosProblems/282.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab282\u00bb",
    "proof_blob": "0f5086aa59155e2c700d3042fb27e837315af4fe",
    "proof_bytes": 7532,
-   "proof_sha256": "87bdd340010a323232a4628026eaade65c15a3350b3433c0d8664f7b519a7667"
+   "proof_sha256": "87bdd340010a323232a4628026eaade65c15a3350b3433c0d8664f7b519a7667",
+   "short_reference": false
   },
   "Erdos285.erdos_285.variants.lb": {
    "build": {
@@ -2508,11 +3096,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 7.08,
+    "check_seconds": 17.19,
+    "check_times": "check times: lint=0.16 prepare=0.18 build=7.08 lean=9.65 audit=0.11 total=17.17",
+    "lean_lap_s": 9.65,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 567.2,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 14.93
+   },
    "file": "FormalConjectures/ErdosProblems/295.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab295\u00bb",
    "proof_blob": "e05b93eb63c223741bd4587d51c064274eb00a52",
    "proof_bytes": 3959,
-   "proof_sha256": "cb9cfa85a52af57703c09e04a1f2a3e903f264636c5bce207d14f35bb4224299"
+   "proof_sha256": "cb9cfa85a52af57703c09e04a1f2a3e903f264636c5bce207d14f35bb4224299",
+   "short_reference": false
   },
   "Erdos304.erdos_304.variants.upper_1950": {
    "build": {
@@ -2606,11 +3208,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.31,
+    "check_seconds": 14.29,
+    "check_times": "check times: lint=0.13 prepare=0.15 build=5.31 lean=8.59 audit=0.09 total=14.28",
+    "lean_lap_s": 8.59,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 558.9,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 35.08
+   },
    "file": "FormalConjectures/ErdosProblems/318.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab318\u00bb",
    "proof_blob": "92e52378c24b128edacb8489e641c11acdca4d80",
    "proof_bytes": 3416,
-   "proof_sha256": "701031824351baf525bbdea97d4c916b5c927db39b9d00d2d6406d6500bbee4b"
+   "proof_sha256": "701031824351baf525bbdea97d4c916b5c927db39b9d00d2d6406d6500bbee4b",
+   "short_reference": false
   },
   "Erdos32.erdos_32.variants.liminf_gt_one": {
    "build": {
@@ -2760,11 +3376,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.82,
+    "check_seconds": 15.02,
+    "check_times": "check times: lint=0.14 prepare=0.17 build=5.82 lean=8.78 audit=0.11 total=15.01",
+    "lean_lap_s": 8.78,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 565.1,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 15.76
+   },
    "file": "FormalConjectures/ErdosProblems/340.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab340\u00bb",
    "proof_blob": "db78eb9ee632e99f00aa990543f3a27d14c6bbce",
    "proof_bytes": 4743,
-   "proof_sha256": "8efa9ba573ad948768256b61ce8824065e4620d8be4df173fa93519113452449"
+   "proof_sha256": "8efa9ba573ad948768256b61ce8824065e4620d8be4df173fa93519113452449",
+   "short_reference": false
   },
   "Erdos345.kthPowers_isAddComplete": {
    "build": {
@@ -2774,11 +3404,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.63,
+    "check_seconds": 14.93,
+    "check_times": "check times: lint=0.15 prepare=0.16 build=5.63 lean=8.91 audit=0.08 total=14.92",
+    "lean_lap_s": 8.91,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 585.5,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 40.27
+   },
    "file": "FormalConjectures/ErdosProblems/345.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab345\u00bb",
    "proof_blob": "94531b742038ee48ad87dd4dee225c9d7571364b",
    "proof_bytes": 11147,
-   "proof_sha256": "fa33af5554ba2184d08c643c632074b6a63ca440e69aba65a6d5413c5f62e27b"
+   "proof_sha256": "fa33af5554ba2184d08c643c632074b6a63ca440e69aba65a6d5413c5f62e27b",
+   "short_reference": false
   },
   "Erdos349.complete_for_alpha_in_Ioo_one_to_goldenRatio": {
    "build": {
@@ -2844,11 +3488,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.48,
+    "check_seconds": 14.4,
+    "check_times": "check times: lint=0.15 prepare=0.17 build=5.48 lean=8.51 audit=0.08 total=14.39",
+    "lean_lap_s": 8.51,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 577.9,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 35.41
+   },
    "file": "FormalConjectures/ErdosProblems/354.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab354\u00bb",
    "proof_blob": "9631809f1f2f9225b73a184baa86c934b4945873",
    "proof_bytes": 9805,
-   "proof_sha256": "a99c5a697486226d25becd0ed1872dbbb86bd349e64625f896885a2ba1f01986"
+   "proof_sha256": "a99c5a697486226d25becd0ed1872dbbb86bd349e64625f896885a2ba1f01986",
+   "short_reference": false
   },
   "Erdos357.erdos_357.variants.weisenberg": {
    "build": {
@@ -2886,11 +3544,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.26,
+    "check_seconds": 15.34,
+    "check_times": "check times: lint=0.15 prepare=0.22 build=6.26 lean=8.59 audit=0.11 total=15.32",
+    "lean_lap_s": 8.59,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 567.4,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 15.04
+   },
    "file": "FormalConjectures/ErdosProblems/359.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab359\u00bb",
    "proof_blob": "40ac828e4b05c355ff366f8d901af1a251116ad9",
    "proof_bytes": 1645,
-   "proof_sha256": "c8d1ded3ff721ee622c399ebcdeaa7a3e345f57f8e55f4dad80d2dd2093ed166"
+   "proof_sha256": "c8d1ded3ff721ee622c399ebcdeaa7a3e345f57f8e55f4dad80d2dd2093ed166",
+   "short_reference": false
   },
   "Erdos367.erdos_367.variants.k_le_two": {
    "build": {
@@ -2900,11 +3572,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.86,
+    "check_seconds": 13.9,
+    "check_times": "check times: lint=0.14 prepare=0.16 build=5.86 lean=7.65 audit=0.08 total=13.88",
+    "lean_lap_s": 7.65,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 547.6,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 15.09
+   },
    "file": "FormalConjectures/ErdosProblems/367.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab367\u00bb",
    "proof_blob": "cbf623264249202f6701e5bbdb2a5fe5039b72e3",
    "proof_bytes": 677,
-   "proof_sha256": "7b81c170bad7f5644ee25dd5c2f9605168cd85884eb6ca245e1ce6916c026afd"
+   "proof_sha256": "7b81c170bad7f5644ee25dd5c2f9605168cd85884eb6ca245e1ce6916c026afd",
+   "short_reference": false
   },
   "Erdos368.erdos_368.variants.subpower": {
    "build": {
@@ -3054,11 +3740,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.86,
+    "check_seconds": 26.07,
+    "check_times": "check times: lint=0.17 prepare=0.15 build=5.86 lean=19.79 audit=0.09 total=26.06",
+    "lean_lap_s": 19.79,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 671.6,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 33.47
+   },
    "file": "FormalConjectures/ErdosProblems/4.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab4\u00bb",
    "proof_blob": "8b97dea0a6e044c89bc22b6a656e5ace9ac52bb6",
    "proof_bytes": 34456,
-   "proof_sha256": "8ad2f7b756e96e2ee3cb5cda001abbf4263934a66c1baf51a31e8504e4695858"
+   "proof_sha256": "8ad2f7b756e96e2ee3cb5cda001abbf4263934a66c1baf51a31e8504e4695858",
+   "short_reference": false
   },
   "Erdos413.erdos_413.variants.bigOmega_largest_barrier_lt_100k": {
    "build": {
@@ -3180,11 +3880,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.62,
+    "check_seconds": 15.52,
+    "check_times": "check times: lint=0.14 prepare=0.16 build=5.62 lean=9.51 audit=0.08 total=15.51",
+    "lean_lap_s": 9.51,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 565.1,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 19.09
+   },
    "file": "FormalConjectures/ErdosProblems/436.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab436\u00bb",
    "proof_blob": "59f65e4ed2eb34f9f670b9c80684318a6be70128",
    "proof_bytes": 4121,
-   "proof_sha256": "3de540aa8d49a4a69f447a2405c515852716427a3ec04d59a4040d4012489f82"
+   "proof_sha256": "3de540aa8d49a4a69f447a2405c515852716427a3ec04d59a4040d4012489f82",
+   "short_reference": false
   },
   "Erdos441.erdos_441.variants.erdos_upper_bound": {
    "build": {
@@ -3334,11 +4048,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.01,
+    "check_seconds": 15.17,
+    "check_times": "check times: lint=0.20 prepare=0.18 build=6.01 lean=8.69 audit=0.09 total=15.16",
+    "lean_lap_s": 8.69,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 563.2,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 42.21
+   },
    "file": "FormalConjectures/ErdosProblems/482.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab482\u00bb",
    "proof_blob": "98a8d44a2a68851979ffb302da2d48e60c387dd2",
    "proof_bytes": 2804,
-   "proof_sha256": "6342e1fd4c05e7192ea6a59f702e6b04e050407f584bee25d981aab0f9d63e2e"
+   "proof_sha256": "6342e1fd4c05e7192ea6a59f702e6b04e050407f584bee25d981aab0f9d63e2e",
+   "short_reference": false
   },
   "Erdos488.erdos_488": {
    "build": {
@@ -3348,11 +4076,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 8.76,
+    "check_seconds": 29.1,
+    "check_times": "check times: lint=0.18 prepare=0.17 build=8.76 lean=19.88 audit=0.09 total=29.08",
+    "lean_lap_s": 19.88,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 1313.1,
+    "polarity": "disproof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 24.15
+   },
    "file": "FormalConjectures/ErdosProblems/488.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab488\u00bb",
    "proof_blob": "3f9f48c8e276a7c26e27801a6d0bdffde6951a94",
    "proof_bytes": 42206,
-   "proof_sha256": "d455b417a0af4963716949d0e312d97b776e27f848f7867f943ef5e2c9811680"
+   "proof_sha256": "d455b417a0af4963716949d0e312d97b776e27f848f7867f943ef5e2c9811680",
+   "short_reference": false
   },
   "Erdos50.erdos_50_schoenberg": {
    "build": {
@@ -3670,11 +4412,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.42,
+    "check_seconds": 15.77,
+    "check_times": "check times: lint=0.14 prepare=0.17 build=6.42 lean=8.95 audit=0.08 total=15.75",
+    "lean_lap_s": 8.95,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 566.0,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 42.68
+   },
    "file": "FormalConjectures/ErdosProblems/556.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab556\u00bb",
    "proof_blob": "f79a7a55be920cae9b448595caa28c1021f8b564",
    "proof_bytes": 5727,
-   "proof_sha256": "98ac10631127b5f3050b49868bc5c3843cfe49b7a8b584f4189a4c5041c6b39f"
+   "proof_sha256": "98ac10631127b5f3050b49868bc5c3843cfe49b7a8b584f4189a4c5041c6b39f",
+   "short_reference": false
   },
   "Erdos573.erdos_573.variants.c4_c5": {
    "build": {
@@ -3684,11 +4440,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 8.79,
+    "check_seconds": 23.63,
+    "check_times": "check times: lint=0.16 prepare=0.17 build=8.79 lean=14.41 audit=0.09 total=23.62",
+    "lean_lap_s": 14.41,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 592.4,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 21.69
+   },
    "file": "FormalConjectures/ErdosProblems/573.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab573\u00bb",
    "proof_blob": "9e741f4d507a926b808c46b64f9c88f27a4e0e52",
    "proof_bytes": 11610,
-   "proof_sha256": "0c9ceca59db36497b98110981a9944163e9d352def37055486dc8b441beeb803"
+   "proof_sha256": "0c9ceca59db36497b98110981a9944163e9d352def37055486dc8b441beeb803",
+   "short_reference": false
   },
   "Erdos593.erdos_593.variants.common_pair_not_obligatory": {
    "build": {
@@ -3754,11 +4524,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.02,
+    "check_seconds": 15.04,
+    "check_times": "check times: lint=0.16 prepare=0.19 build=6.02 lean=8.58 audit=0.08 total=15.03",
+    "lean_lap_s": 8.58,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 568.7,
+    "polarity": "disproof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 105.1
+   },
    "file": "FormalConjectures/ErdosProblems/597.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab597\u00bb",
    "proof_blob": "154b07e2b6ff3d05bad384765721dcc72843f968",
    "proof_bytes": 7589,
-   "proof_sha256": "6fd98ed2b234135d1ec5819fd6a8a5558119a945a61f06420739ecfa76b7b6df"
+   "proof_sha256": "6fd98ed2b234135d1ec5819fd6a8a5558119a945a61f06420739ecfa76b7b6df",
+   "short_reference": false
   },
   "Erdos603.erdos_603": {
    "build": {
@@ -3872,6 +4656,62 @@
    "proof_sha256": "814bf056b9909effbdc8df2e83d8c799ff7a5b36fe802023411ad48508ab5e59",
    "short_reference": false
   },
+  "Erdos629.erdos_629.variants.ert_bounds": {
+   "build": {
+    "batch_disk_added_bytes": 0,
+    "batch_seconds": 6.87,
+    "batch_size": 4,
+    "ok": true,
+    "returncode": 0
+   },
+   "check": {
+    "build_lap_s": 6.78,
+    "check_seconds": 18.27,
+    "check_times": "check times: lint=0.21 prepare=0.18 build=6.78 lean=10.98 audit=0.11 total=18.26",
+    "lean_lap_s": 10.98,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 598.0,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 15.92
+   },
+   "file": "FormalConjectures/ErdosProblems/629.lean",
+   "module": "FormalConjectures.ErdosProblems.\u00ab629\u00bb",
+   "proof_blob": "8c568fcc79d79a657eaa13bbb352f32846b48e35",
+   "proof_bytes": 26101,
+   "proof_sha256": "bbdb8bf5f9e1f99711cb494952177e1a27d451c2a6934089b81a34ac91b80239",
+   "short_reference": false
+  },
+  "Erdos629.erdos_629.variants.hmt_recursion": {
+   "build": {
+    "batch_disk_added_bytes": 0,
+    "batch_seconds": 6.87,
+    "batch_size": 4,
+    "ok": true,
+    "returncode": 0
+   },
+   "check": {
+    "build_lap_s": 7.32,
+    "check_seconds": 17.06,
+    "check_times": "check times: lint=0.16 prepare=0.19 build=7.32 lean=9.27 audit=0.11 total=17.05",
+    "lean_lap_s": 9.27,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 564.4,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 18.28
+   },
+   "file": "FormalConjectures/ErdosProblems/629.lean",
+   "module": "FormalConjectures.ErdosProblems.\u00ab629\u00bb",
+   "proof_blob": "8cc073f458b9204a308b031d363a33a0d146e7d7",
+   "proof_bytes": 5501,
+   "proof_sha256": "d47a15dd3c50ea7484397abd7bc837246cfc1d252874f08b6c5849194a5af39e",
+   "short_reference": false
+  },
   "Erdos629.erdos_629.variants.n_three": {
    "build": {
     "batch_disk_added_bytes": 152813528,
@@ -3898,6 +4738,90 @@
    "proof_blob": "e10763f176784c460f30eecbb2de0899e765936e",
    "proof_bytes": 25381,
    "proof_sha256": "3c4d316d24c985da4db178a726380533c20dc9827f09c67d8267524204b75eec",
+   "short_reference": false
+  },
+  "Erdos629.erdos_629.variants.n_two": {
+   "build": {
+    "batch_disk_added_bytes": 0,
+    "batch_seconds": 6.87,
+    "batch_size": 4,
+    "ok": true,
+    "returncode": 0
+   },
+   "check": {
+    "build_lap_s": 7.42,
+    "check_seconds": 17.2,
+    "check_times": "check times: lint=0.18 prepare=0.21 build=7.42 lean=9.28 audit=0.09 total=17.18",
+    "lean_lap_s": 9.28,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 565.2,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 35.47
+   },
+   "file": "FormalConjectures/ErdosProblems/629.lean",
+   "module": "FormalConjectures.ErdosProblems.\u00ab629\u00bb",
+   "proof_blob": "2be2a9a4c944e9f280f6d059ad2657891521f9e9",
+   "proof_bytes": 7699,
+   "proof_sha256": "0e959eb27bb5334836318ac078cb03a69211478009236f20b274242bd93f569c",
+   "short_reference": false
+  },
+  "Erdos629.erdos_629.variants.property_b": {
+   "build": {
+    "batch_disk_added_bytes": 0,
+    "batch_seconds": 6.87,
+    "batch_size": 4,
+    "ok": true,
+    "returncode": 0
+   },
+   "check": {
+    "build_lap_s": 7.55,
+    "check_seconds": 18.38,
+    "check_times": "check times: lint=0.23 prepare=0.22 build=7.55 lean=10.19 audit=0.16 total=18.37",
+    "lean_lap_s": 10.19,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 567.4,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 21.17
+   },
+   "file": "FormalConjectures/ErdosProblems/629.lean",
+   "module": "FormalConjectures.ErdosProblems.\u00ab629\u00bb",
+   "proof_blob": "cfd9585281ea534ecb40561af81a01db944fd5d1",
+   "proof_bytes": 8134,
+   "proof_sha256": "373e48c1f183b09c13323d6f6e0a3468ad498d948931e26bc321a6943b4e6ca0",
+   "short_reference": false
+  },
+  "Erdos629.erdos_629.variants.radhakrishnan_srinivasan": {
+   "build": {
+    "batch_disk_added_bytes": 0,
+    "batch_seconds": 6.87,
+    "batch_size": 4,
+    "ok": true,
+    "returncode": 0
+   },
+   "check": {
+    "build_lap_s": 7.87,
+    "check_seconds": 46.55,
+    "check_times": "check times: lint=0.20 prepare=0.24 build=7.87 lean=38.13 audit=0.10 total=46.53",
+    "lean_lap_s": 38.13,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 713.0,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 21.73
+   },
+   "file": "FormalConjectures/ErdosProblems/629.lean",
+   "module": "FormalConjectures.ErdosProblems.\u00ab629\u00bb",
+   "proof_blob": "815574e8acb35f71dbcefebe94174f3b0ecbd94b",
+   "proof_bytes": 31389,
+   "proof_sha256": "5f048a258053a67d6beb17b3a71a177841172adb1157e123cd40f179d6c72957",
    "short_reference": false
   },
   "Erdos642.erdos_642.variants.upper_bound_n_pow_three_halves": {
@@ -3992,11 +4916,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.16,
+    "check_seconds": 21.68,
+    "check_times": "check times: lint=0.16 prepare=0.17 build=6.16 lean=15.08 audit=0.09 total=21.67",
+    "lean_lap_s": 15.08,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 665.9,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 31.32
+   },
    "file": "FormalConjectures/ErdosProblems/660.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab660\u00bb",
    "proof_blob": "355ad5bbdbe3567851ce77e5af06dc7fa23a3b91",
    "proof_bytes": 24793,
-   "proof_sha256": "c63fd9e122086c3fbac99b417cc4fbc996de908f4cb109480387fce182e655de"
+   "proof_sha256": "c63fd9e122086c3fbac99b417cc4fbc996de908f4cb109480387fce182e655de",
+   "short_reference": false
   },
   "Erdos661.erdos_661.variants.grid_upper_bound": {
    "build": {
@@ -4006,11 +4944,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.48,
+    "check_seconds": 17.94,
+    "check_times": "check times: lint=0.16 prepare=0.15 build=5.48 lean=12.05 audit=0.08 total=17.93",
+    "lean_lap_s": 12.05,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 620.4,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 33.88
+   },
    "file": "FormalConjectures/ErdosProblems/661.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab661\u00bb",
    "proof_blob": "66f0f422908871564b87c639841bf0084f7c291a",
    "proof_bytes": 33110,
-   "proof_sha256": "1fbb051fcda85551d5095575bf4ff48107f4687a3f1761c3952036577774b673"
+   "proof_sha256": "1fbb051fcda85551d5095575bf4ff48107f4687a3f1761c3952036577774b673",
+   "short_reference": false
   },
   "Erdos669.erdos_669.variants.limit_le": {
    "build": {
@@ -4076,11 +5028,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.41,
+    "check_seconds": 13.16,
+    "check_times": "check times: lint=0.15 prepare=0.21 build=5.41 lean=7.28 audit=0.09 total=13.15",
+    "lean_lap_s": 7.28,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 551.0,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 31.8
+   },
    "file": "FormalConjectures/ErdosProblems/673.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab673\u00bb",
    "proof_blob": "f950dcd8e5dbfa16f1e94317cb15488ae9066374",
    "proof_bytes": 2557,
-   "proof_sha256": "2eff5b1deb74ca7cb53815779eb98205a987bd331a481f4e1b1f4e9258552efe"
+   "proof_sha256": "2eff5b1deb74ca7cb53815779eb98205a987bd331a481f4e1b1f4e9258552efe",
+   "short_reference": false
   },
   "Erdos675.erdos_675.parts.iii": {
    "build": {
@@ -4146,11 +5112,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.76,
+    "check_seconds": 38.31,
+    "check_times": "check times: lint=0.16 prepare=0.18 build=5.76 lean=32.11 audit=0.09 total=38.30",
+    "lean_lap_s": 32.11,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 732.4,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 55.8
+   },
    "file": "FormalConjectures/ErdosProblems/700.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab700\u00bb",
    "proof_blob": "bf0983608b3680b0ce5cdcd6fb38b31503c4e9bb",
    "proof_bytes": 30587,
-   "proof_sha256": "10a6b98c581882f36de7ee7ad0f5054e70dee0fdeac16f4e3f114c91e380ab4d"
+   "proof_sha256": "10a6b98c581882f36de7ee7ad0f5054e70dee0fdeac16f4e3f114c91e380ab4d",
+   "short_reference": false
   },
   "Erdos701.erdos_701": {
    "build": {
@@ -4160,11 +5140,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 8.4,
+    "check_seconds": 19.64,
+    "check_times": "check times: lint=0.18 prepare=0.18 build=8.40 lean=10.78 audit=0.08 total=19.63",
+    "lean_lap_s": 10.78,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 652.3,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 19.32
+   },
    "file": "FormalConjectures/ErdosProblems/701.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab701\u00bb",
    "proof_blob": "45af61360dd0fb9dfb0361a2a95864a9c9150830",
    "proof_bytes": 43271,
-   "proof_sha256": "5da16f79ad814ba2c6eba834f2a2be2c696e2350047f9ec4f77accac597f5e1c"
+   "proof_sha256": "5da16f79ad814ba2c6eba834f2a2be2c696e2350047f9ec4f77accac597f5e1c",
+   "short_reference": false
   },
   "Erdos711.erdos_711.parts.ii": {
    "build": {
@@ -4230,11 +5224,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.92,
+    "check_seconds": 25.73,
+    "check_times": "check times: lint=0.16 prepare=0.17 build=5.92 lean=19.38 audit=0.08 total=25.71",
+    "lean_lap_s": 19.38,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 656.3,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 20.55
+   },
    "file": "FormalConjectures/ErdosProblems/717.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab717\u00bb",
    "proof_blob": "c187cb27fa3acde18f65543ac8dad82dbd2a2bcb",
    "proof_bytes": 15695,
-   "proof_sha256": "31041be222642ba3dba1ffb924354168b708d96dc8c85bc41fa6b3d16c5e5861"
+   "proof_sha256": "31041be222642ba3dba1ffb924354168b708d96dc8c85bc41fa6b3d16c5e5861",
+   "short_reference": false
   },
   "Erdos724.erdos_724.variants.bose_parker_shrikhande": {
    "build": {
@@ -4524,11 +5532,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.26,
+    "check_seconds": 15.28,
+    "check_times": "check times: lint=0.15 prepare=0.17 build=6.26 lean=8.60 audit=0.09 total=15.27",
+    "lean_lap_s": 8.6,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 562.6,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 16.07
+   },
    "file": "FormalConjectures/ErdosProblems/770.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab770\u00bb",
    "proof_blob": "d68ef9321c1caa01af23354811adbbd70642d4ec",
    "proof_bytes": 3726,
-   "proof_sha256": "47a74965597d017efc4827f56645d926ac25c234ca6a43504abd59e1e222995e"
+   "proof_sha256": "47a74965597d017efc4827f56645d926ac25c234ca6a43504abd59e1e222995e",
+   "short_reference": false
   },
   "Erdos772.erdos_772.variants.upper_bound": {
    "build": {
@@ -4538,11 +5560,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 7.95,
+    "check_seconds": 28.8,
+    "check_times": "check times: lint=0.14 prepare=0.17 build=7.95 lean=20.43 audit=0.09 total=28.78",
+    "lean_lap_s": 20.43,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 608.6,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 13.9
+   },
    "file": "FormalConjectures/ErdosProblems/772.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab772\u00bb",
    "proof_blob": "791ffca8ca3cd35663d0ad95bf46446e8f8fc2ca",
    "proof_bytes": 8186,
-   "proof_sha256": "d616d60e4f21781889e9458edfbe97c4e3bc3dc4ad183a0387994b5a81380777"
+   "proof_sha256": "d616d60e4f21781889e9458edfbe97c4e3bc3dc4ad183a0387994b5a81380777",
+   "short_reference": false
   },
   "Erdos775.erdos_775.variants.moon_moser": {
    "build": {
@@ -4580,11 +5616,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.26,
+    "check_seconds": 14.73,
+    "check_times": "check times: lint=0.14 prepare=0.18 build=6.26 lean=8.04 audit=0.11 total=14.72",
+    "lean_lap_s": 8.04,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 558.5,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 19.64
+   },
    "file": "FormalConjectures/ErdosProblems/780.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab780\u00bb",
    "proof_blob": "4a7ad8280aea41126f7ed88b28069da627f8e9be",
    "proof_bytes": 4557,
-   "proof_sha256": "8c5677a78653e349472ae2ed9b5a3197a8813ef9e0ac82487baada3c51e08255"
+   "proof_sha256": "8c5677a78653e349472ae2ed9b5a3197a8813ef9e0ac82487baada3c51e08255",
+   "short_reference": false
   },
   "Erdos781.erdos_781.variants.brown_erdos_freedman": {
    "build": {
@@ -4818,11 +5868,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.39,
+    "check_seconds": 15.75,
+    "check_times": "check times: lint=0.15 prepare=0.16 build=5.39 lean=9.95 audit=0.08 total=15.74",
+    "lean_lap_s": 9.95,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 616.6,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 28.76
+   },
    "file": "FormalConjectures/ErdosProblems/808.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab808\u00bb",
    "proof_blob": "9534642c52a10cc96c98311591030034a9a3cfab",
    "proof_bytes": 36750,
-   "proof_sha256": "efe0ae7f4d6353267ead24f4b81a556a0a055228b12c0aab3d37b069e1598873"
+   "proof_sha256": "efe0ae7f4d6353267ead24f4b81a556a0a055228b12c0aab3d37b069e1598873",
+   "short_reference": false
   },
   "Erdos81.erdos_81.variants.split": {
    "build": {
@@ -4832,11 +5896,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.43,
+    "check_seconds": 20.82,
+    "check_times": "check times: lint=0.17 prepare=0.17 build=5.43 lean=14.95 audit=0.08 total=20.81",
+    "lean_lap_s": 14.95,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 653.6,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 51.45
+   },
    "file": "FormalConjectures/ErdosProblems/81.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab81\u00bb",
    "proof_blob": "c3ab69c90e4c8e5692b4702f8b0f7cbd0d9e606d",
    "proof_bytes": 37677,
-   "proof_sha256": "26fa81916a93e8457561959a51fbd354c4a85b745e6cd96ab6cdd8d488a1c72d"
+   "proof_sha256": "26fa81916a93e8457561959a51fbd354c4a85b745e6cd96ab6cdd8d488a1c72d",
+   "short_reference": false
   },
   "Erdos816.erdos_816.variants.chen_ma": {
    "build": {
@@ -4846,11 +5924,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.44,
+    "check_seconds": 26.44,
+    "check_times": "check times: lint=0.18 prepare=0.16 build=5.44 lean=20.57 audit=0.08 total=26.43",
+    "lean_lap_s": 20.57,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 787.6,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 28.55
+   },
    "file": "FormalConjectures/ErdosProblems/816.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab816\u00bb",
    "proof_blob": "adec6e4f17b3a6934cc7d5d6102a1f67bc9cc5c7",
    "proof_bytes": 47557,
-   "proof_sha256": "e36311f39b2e92a05d7ef8e50d9abd12b359b8a932e9e36fa2f115b892006cda"
+   "proof_sha256": "e36311f39b2e92a05d7ef8e50d9abd12b359b8a932e9e36fa2f115b892006cda",
+   "short_reference": false
   },
   "Erdos817.erdos_817.variants.bdd_power": {
    "build": {
@@ -4944,11 +6036,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.51,
+    "check_seconds": 26.91,
+    "check_times": "check times: lint=0.18 prepare=0.17 build=5.51 lean=20.96 audit=0.08 total=26.90",
+    "lean_lap_s": 20.96,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 813.3,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 30.7
+   },
    "file": "FormalConjectures/ErdosProblems/829.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab829\u00bb",
    "proof_blob": "c42df7b21a010470f086aa6b8687850f690cb4bc",
    "proof_bytes": 37552,
-   "proof_sha256": "8d881661495a4718dca457dda4d62ea9f7a3748875bdf59236bbefa63a693978"
+   "proof_sha256": "8d881661495a4718dca457dda4d62ea9f7a3748875bdf59236bbefa63a693978",
+   "short_reference": false
   },
   "Erdos830.erdos_830.variants.erdos": {
    "build": {
@@ -5294,11 +6400,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.51,
+    "check_seconds": 26.02,
+    "check_times": "check times: lint=0.17 prepare=0.16 build=5.51 lean=20.06 audit=0.09 total=26.00",
+    "lean_lap_s": 20.06,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 703.7,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 32.63
+   },
    "file": "FormalConjectures/ErdosProblems/889.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab889\u00bb",
    "proof_blob": "31e42a8360531c71d694ff148c48a2c0dca54467",
    "proof_bytes": 32365,
-   "proof_sha256": "95362cf9a1073c4873c2ae96c8458d244297543bbe903591ee948ad61ce9711e"
+   "proof_sha256": "95362cf9a1073c4873c2ae96c8458d244297543bbe903591ee948ad61ce9711e",
+   "short_reference": false
   },
   "Erdos89.erdos_89.variants.grid_upper_bound": {
    "build": {
@@ -5364,11 +6484,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.03,
+    "check_seconds": 15.97,
+    "check_times": "check times: lint=0.16 prepare=0.15 build=6.03 lean=9.52 audit=0.09 total=15.96",
+    "lean_lap_s": 9.52,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 586.9,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 20.22
+   },
    "file": "FormalConjectures/ErdosProblems/895.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab895\u00bb",
    "proof_blob": "629883f155703945687f96b45c2e4a6e99f4b993",
    "proof_bytes": 31297,
-   "proof_sha256": "fb89ca2212e30173b96405f279a05573e1ef4a0b6f597cb8ce9daabec67aad0c"
+   "proof_sha256": "fb89ca2212e30173b96405f279a05573e1ef4a0b6f597cb8ce9daabec67aad0c",
+   "short_reference": false
   },
   "Erdos902.erdos_902.variants.szekeres_lower": {
    "build": {
@@ -5406,11 +6540,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.94,
+    "check_seconds": 17.8,
+    "check_times": "check times: lint=0.14 prepare=0.19 build=6.94 lean=10.42 audit=0.10 total=17.78",
+    "lean_lap_s": 10.42,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 572.8,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 17.21
+   },
    "file": "FormalConjectures/ErdosProblems/91.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab91\u00bb",
    "proof_blob": "b3429a0173467189ee264223784145e6a16691be",
    "proof_bytes": 3663,
-   "proof_sha256": "b62ff05ba7c090743e4a98619fe994542c95f363e648afccafe04db9a1bee381"
+   "proof_sha256": "b62ff05ba7c090743e4a98619fe994542c95f363e648afccafe04db9a1bee381",
+   "short_reference": false
   },
   "Erdos910.erdos_910.parts.ii": {
    "build": {
@@ -5504,11 +6652,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.35,
+    "check_seconds": 42.2,
+    "check_times": "check times: lint=0.21 prepare=0.18 build=6.35 lean=35.37 audit=0.08 total=42.19",
+    "lean_lap_s": 35.37,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 774.2,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 19.71
+   },
    "file": "FormalConjectures/ErdosProblems/920.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab920\u00bb",
    "proof_blob": "7ddc5791532aa48d00666aa9af9fe2302b3458d1",
    "proof_bytes": 53613,
-   "proof_sha256": "e6803f6478116dca571227ac43a944c7afc552199e8c54e2d8803e174d6cfe06"
+   "proof_sha256": "e6803f6478116dca571227ac43a944c7afc552199e8c54e2d8803e174d6cfe06",
+   "short_reference": false
   },
   "Erdos926.erdos_926.variants.aks": {
    "build": {
@@ -5546,11 +6708,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 7.38,
+    "check_seconds": 17.21,
+    "check_times": "check times: lint=0.20 prepare=0.22 build=7.38 lean=9.29 audit=0.11 total=17.20",
+    "lean_lap_s": 9.29,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 555.8,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 17.81
+   },
    "file": "FormalConjectures/ErdosProblems/929.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab929\u00bb",
    "proof_blob": "9aeff801a63f93fb034305f1a6d0d1f5ddf19f8c",
    "proof_bytes": 2378,
-   "proof_sha256": "c54d95bb1c456d565ca28dbd02085ba48e68726fb7a64110e1f042622df34720"
+   "proof_sha256": "c54d95bb1c456d565ca28dbd02085ba48e68726fb7a64110e1f042622df34720",
+   "short_reference": false
   },
   "Erdos942.erdos_942.variants.limsup": {
    "build": {
@@ -5560,11 +6736,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.31,
+    "check_seconds": 17.09,
+    "check_times": "check times: lint=0.15 prepare=0.17 build=5.31 lean=11.35 audit=0.09 total=17.07",
+    "lean_lap_s": 11.35,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 585.5,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 18.6
+   },
    "file": "FormalConjectures/ErdosProblems/942.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab942\u00bb",
    "proof_blob": "a84fd5386fa147a57d7d0c09935201a354c043f7",
    "proof_bytes": 3814,
-   "proof_sha256": "95124a1a1fe25d6292eaf392b982753151e6fa11810574a933dbfa4a6d3c93e8"
+   "proof_sha256": "95124a1a1fe25d6292eaf392b982753151e6fa11810574a933dbfa4a6d3c93e8",
+   "short_reference": false
   },
   "Erdos950.erdos_950.variants.weaker_pi_implies_f": {
    "build": {
@@ -5686,11 +6876,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.04,
+    "check_seconds": 18.34,
+    "check_times": "check times: lint=0.19 prepare=0.17 build=6.04 lean=11.85 audit=0.08 total=18.33",
+    "lean_lap_s": 11.85,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 672.2,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 14.55
+   },
    "file": "FormalConjectures/ErdosProblems/973.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab973\u00bb",
    "proof_blob": "da6b39638c8d3f95ab864278b8fd78667cf1f2ea",
    "proof_bytes": 53164,
-   "proof_sha256": "083b49dcb9aed2634e0238038e4981452931ab8021d07755bf3cef4f0a102503"
+   "proof_sha256": "083b49dcb9aed2634e0238038e4981452931ab8021d07755bf3cef4f0a102503",
+   "short_reference": false
   },
   "Erdos975.erdos_975.variants.n2_plus_1_strong": {
    "build": {
@@ -5840,11 +7044,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.66,
+    "check_seconds": 16.33,
+    "check_times": "check times: lint=0.15 prepare=0.24 build=6.66 lean=9.17 audit=0.10 total=16.32",
+    "lean_lap_s": 9.17,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 552.5,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 20.24
+   },
    "file": "FormalConjectures/ErdosProblems/999.lean",
    "module": "FormalConjectures.ErdosProblems.\u00ab999\u00bb",
    "proof_blob": "9e36be3bbefac8335b5d89eae1626b249d07a7d3",
    "proof_bytes": 2594,
-   "proof_sha256": "197af377baa1c009759da9782a88db7de922618dbac2aad40d0ddd818cd3007b"
+   "proof_sha256": "197af377baa1c009759da9782a88db7de922618dbac2aad40d0ddd818cd3007b",
+   "short_reference": false
   },
   "Gerstenhaber.finrank_adjoin_pair_le": {
    "build": {
@@ -6022,11 +7240,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.5,
+    "check_seconds": 31.31,
+    "check_times": "check times: lint=0.16 prepare=0.16 build=5.50 lean=25.37 audit=0.09 total=31.29",
+    "lean_lap_s": 25.37,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 881.0,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 16.63
+   },
    "file": "FormalConjectures/GreensOpenProblems/31.lean",
    "module": "FormalConjectures.GreensOpenProblems.\u00ab31\u00bb",
    "proof_blob": "2d33f820823e31023ea51c2d0a4c4ac96b43cc74",
    "proof_bytes": 19688,
-   "proof_sha256": "5d03ebc3638afd5b5f325151499b63ef2fd1a885fd98f1c713092ef32694b4d0"
+   "proof_sha256": "5d03ebc3638afd5b5f325151499b63ef2fd1a885fd98f1c713092ef32694b4d0",
+   "short_reference": false
   },
   "Green32.green_32.variants.sh20_general": {
    "build": {
@@ -6056,6 +7288,34 @@
    "proof_sha256": "0fff8eb0d33a8243a6f6826ba0ff5b92845411810c0eb0fbac0d25cc973bdbc6",
    "short_reference": false
   },
+  "Green35.variants.c_inf_lower": {
+   "build": {
+    "batch_disk_added_bytes": 0,
+    "batch_seconds": 6.87,
+    "batch_size": 4,
+    "ok": true,
+    "returncode": 0
+   },
+   "check": {
+    "build_lap_s": 7.34,
+    "check_seconds": 50.64,
+    "check_times": "check times: lint=0.20 prepare=0.21 build=7.34 lean=42.77 audit=0.11 total=50.63",
+    "lean_lap_s": 42.77,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 1777.6,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 0.0
+   },
+   "file": "FormalConjectures/GreensOpenProblems/35.lean",
+   "module": "FormalConjectures.GreensOpenProblems.\u00ab35\u00bb",
+   "proof_blob": "09e212e7cb789a8d3c0413a8de5dcbd7c660ed25",
+   "proof_bytes": 47044,
+   "proof_sha256": "6c788fbdb988d5eae6fc873b9634feb7705e004610b74d3ef0c593781017589a",
+   "short_reference": false
+  },
   "Green35.variants.c_inf_upper": {
    "build": {
     "disk_added_bytes": 6417370,
@@ -6082,6 +7342,34 @@
    "proof_blob": "d65b0fd4eb4fe78f8c0bd7c8e088dc670f790359",
    "proof_bytes": 13705,
    "proof_sha256": "9dd1bec301c2d023079575311a38159e4772bd49f709a8e70dede7c10805d0c9",
+   "short_reference": false
+  },
+  "Green35.variants.c_inf_upper_ae25": {
+   "build": {
+    "batch_disk_added_bytes": 0,
+    "batch_seconds": 6.87,
+    "batch_size": 4,
+    "ok": true,
+    "returncode": 0
+   },
+   "check": {
+    "build_lap_s": 7.28,
+    "check_seconds": 62.6,
+    "check_times": "check times: lint=0.20 prepare=0.23 build=7.28 lean=54.77 audit=0.12 total=62.58",
+    "lean_lap_s": 54.77,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 4067.9,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 0.0
+   },
+   "file": "FormalConjectures/GreensOpenProblems/35.lean",
+   "module": "FormalConjectures.GreensOpenProblems.\u00ab35\u00bb",
+   "proof_blob": "21ed257f1e1e72370fdd9233a0f33dc5e8f59a8d",
+   "proof_bytes": 26450,
+   "proof_sha256": "93945eba097c4aedb859511708a8bd287a13414198eda822a6c03fe93116d6ef",
    "short_reference": false
   },
   "Green42.green_42.variants.dimension_one": {
@@ -6624,11 +7912,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.38,
+    "check_seconds": 14.57,
+    "check_times": "check times: lint=0.15 prepare=0.18 build=6.38 lean=7.77 audit=0.09 total=14.56",
+    "lean_lap_s": 7.77,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 549.1,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 14.74
+   },
    "file": "FormalConjectures/Wikipedia/Mahler32.lean",
    "module": "FormalConjectures.Wikipedia.Mahler32",
    "proof_blob": "2560e00246bd6af40de948e66c5aedfdfabdaca3",
    "proof_bytes": 844,
-   "proof_sha256": "9443721be8842025b0fc1da28e395a5af18821109116a2b520f7ed71ba21b989"
+   "proof_sha256": "9443721be8842025b0fc1da28e395a5af18821109116a2b520f7ed71ba21b989",
+   "short_reference": false
   },
   "Mathoverflow10799.mathoverflow_10799.variants.weak_kahn_kalai": {
    "build": {
@@ -6666,11 +7968,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.89,
+    "check_seconds": 16.44,
+    "check_times": "check times: lint=0.14 prepare=0.19 build=6.89 lean=9.11 audit=0.09 total=16.43",
+    "lean_lap_s": 9.11,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 552.8,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 27.26
+   },
    "file": "FormalConjectures/Mathoverflow/17560.lean",
    "module": "FormalConjectures.Mathoverflow.\u00ab17560\u00bb",
    "proof_blob": "bb4903d5e15aad0edd57f02f0fdacc190e2c73f4",
    "proof_bytes": 2708,
-   "proof_sha256": "056999bfd0e78acc577024df372919f20637123343c877e0b79b5ffc67ddbf2e"
+   "proof_sha256": "056999bfd0e78acc577024df372919f20637123343c877e0b79b5ffc67ddbf2e",
+   "short_reference": false
   },
   "Mathoverflow235893.mathoverflow_260589": {
    "build": {
@@ -6820,11 +8136,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.74,
+    "check_seconds": 13.08,
+    "check_times": "check times: lint=0.13 prepare=0.16 build=5.74 lean=6.93 audit=0.11 total=13.07",
+    "lean_lap_s": 6.93,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 556.6,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 15.29
+   },
    "file": "FormalConjectures/Wikipedia/MaximalPrimeGap.lean",
    "module": "FormalConjectures.Wikipedia.MaximalPrimeGap",
    "proof_blob": "1f05383c4df2edc347a42d5827a69864186402b4",
    "proof_bytes": 1392,
-   "proof_sha256": "d9a0cba49496765af3a85858f19a040448a2b55e87956efeca096dc0b49b36f0"
+   "proof_sha256": "d9a0cba49496765af3a85858f19a040448a2b55e87956efeca096dc0b49b36f0",
+   "short_reference": false
   },
   "MeanValueProblem.mean_value_problem_leq_4": {
    "build": {
@@ -6890,11 +8220,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.02,
+    "check_seconds": 14.14,
+    "check_times": "check times: lint=0.15 prepare=0.22 build=6.02 lean=7.64 audit=0.09 total=14.12",
+    "lean_lap_s": 7.64,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 547.2,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 18.66
+   },
    "file": "FormalConjectures/Wikipedia/MinimalPrime.lean",
    "module": "FormalConjectures.Wikipedia.MinimalPrime",
    "proof_blob": "433b27f63d4cfa7f5d8fd964f50b022fa571d115",
    "proof_bytes": 715,
-   "proof_sha256": "3a5bdf6e6a6c0fe67616c8ed6edc282d9771869dba7463922e8e2f8187db7d20"
+   "proof_sha256": "3a5bdf6e6a6c0fe67616c8ed6edc282d9771869dba7463922e8e2f8187db7d20",
+   "short_reference": false
   },
   "ModularityConjecture.modularity_conjecture": {
    "build": {
@@ -6960,11 +8304,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 7.37,
+    "check_seconds": 17.01,
+    "check_times": "check times: lint=0.18 prepare=0.24 build=7.37 lean=9.11 audit=0.10 total=17.00",
+    "lean_lap_s": 9.11,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 544.1,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 17.22
+   },
    "file": "FormalConjectures/OEIS/105751.lean",
    "module": "FormalConjectures.OEIS.\u00ab105751\u00bb",
    "proof_blob": "e58ff39aa2e4bcbf92f82477d896543b76aa5236",
    "proof_bytes": 1563,
-   "proof_sha256": "284d804f414339ea3b35e44bb7e7757da8b00508f998d6b84b0c2525bffe32d9"
+   "proof_sha256": "284d804f414339ea3b35e44bb7e7757da8b00508f998d6b84b0c2525bffe32d9",
+   "short_reference": false
   },
   "OeisA107247.known_prime_and_semiprimes": {
    "build": {
@@ -6974,11 +8332,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.17,
+    "check_seconds": 20.33,
+    "check_times": "check times: lint=0.15 prepare=0.18 build=6.17 lean=13.73 audit=0.10 total=20.32",
+    "lean_lap_s": 13.73,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 1183.8,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 14.15
+   },
    "file": "FormalConjectures/OEIS/107247.lean",
    "module": "FormalConjectures.OEIS.\u00ab107247\u00bb",
    "proof_blob": "dc4d9af79080a7cc933037b421ff9a8727b11357",
    "proof_bytes": 155,
-   "proof_sha256": "2ef5392980abdc29a6f67391a8d34c9d2462dbab4c8217d5bd17585088c92fb8"
+   "proof_sha256": "2ef5392980abdc29a6f67391a8d34c9d2462dbab4c8217d5bd17585088c92fb8",
+   "short_reference": true
   },
   "OeisA108569.conjecture": {
    "build": {
@@ -6988,11 +8360,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.32,
+    "check_seconds": 14.81,
+    "check_times": "check times: lint=0.13 prepare=0.18 build=6.32 lean=8.08 audit=0.09 total=14.80",
+    "lean_lap_s": 8.08,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 545.6,
+    "polarity": "disproof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 38.2
+   },
    "file": "FormalConjectures/OEIS/108569.lean",
    "module": "FormalConjectures.OEIS.\u00ab108569\u00bb",
    "proof_blob": "4ae266c04bd38ad0e5f387fdf7ad91c01b0ade6a",
    "proof_bytes": 754,
-   "proof_sha256": "66507ac251c2392742e6ed53ab8985b0fe91f48679b08f87c6fab94c831389bc"
+   "proof_sha256": "66507ac251c2392742e6ed53ab8985b0fe91f48679b08f87c6fab94c831389bc",
+   "short_reference": false
   },
   "OeisA108864.conjecture": {
    "build": {
@@ -7002,11 +8388,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.68,
+    "check_seconds": 19.43,
+    "check_times": "check times: lint=0.18 prepare=0.21 build=5.68 lean=13.25 audit=0.10 total=19.42",
+    "lean_lap_s": 13.25,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 852.0,
+    "polarity": "disproof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 46.23
+   },
    "file": "FormalConjectures/OEIS/108864.lean",
    "module": "FormalConjectures.OEIS.\u00ab108864\u00bb",
    "proof_blob": "c92a2acd807f9734ddcd61d924d92db7d683ff7f",
    "proof_bytes": 2497,
-   "proof_sha256": "03d17f56c93db8141884e9a3536889335f2a37ef276e337779a438b038b0f4d3"
+   "proof_sha256": "03d17f56c93db8141884e9a3536889335f2a37ef276e337779a438b038b0f4d3",
+   "short_reference": false
   },
   "OeisA110566.conjecture": {
    "build": {
@@ -7016,11 +8416,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.97,
+    "check_seconds": 15.85,
+    "check_times": "check times: lint=0.13 prepare=0.16 build=5.97 lean=9.47 audit=0.10 total=15.84",
+    "lean_lap_s": 9.47,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 574.6,
+    "polarity": "disproof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 19.5
+   },
    "file": "FormalConjectures/OEIS/110566.lean",
    "module": "FormalConjectures.OEIS.\u00ab110566\u00bb",
    "proof_blob": "1d4ba24b83ef1d831f38d0917dc8fdd8cbb95baa",
    "proof_bytes": 2988,
-   "proof_sha256": "436a940964c3d150e2571ebb1340f4ce12df966c7a9e97f4e817470b66adc1ee"
+   "proof_sha256": "436a940964c3d150e2571ebb1340f4ce12df966c7a9e97f4e817470b66adc1ee",
+   "short_reference": false
   },
   "OeisA111291.conjecture": {
    "build": {
@@ -7058,11 +8472,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": null,
+    "check_seconds": 64.91,
+    "check_times": "",
+    "lean_lap_s": null,
+    "lts_verdict": null,
+    "outcome": "memory",
+    "peak_rss_mb": 5012.4,
+    "polarity": null,
+    "reason": "the check went over the memory cap of 5000 MB",
+    "status": "unverifiable",
+    "wait_seconds": 36.37
+   },
    "file": "FormalConjectures/OEIS/114137.lean",
    "module": "FormalConjectures.OEIS.\u00ab114137\u00bb",
    "proof_blob": "8926b8d1b6e623616fbf51b05ffc8c1a660e200a",
    "proof_bytes": 3385,
-   "proof_sha256": "b63bd48ae51856d11c56a6f82be5cf6931cf13e8af3c30455ff40fbcb446b459"
+   "proof_sha256": "b63bd48ae51856d11c56a6f82be5cf6931cf13e8af3c30455ff40fbcb446b459",
+   "short_reference": false
   },
   "OeisA157237.conjecture": {
    "build": {
@@ -7072,11 +8500,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 7.33,
+    "check_seconds": 16.37,
+    "check_times": "check times: lint=0.27 prepare=0.22 build=7.33 lean=8.45 audit=0.09 total=16.36",
+    "lean_lap_s": 8.45,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 626.5,
+    "polarity": "disproof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 15.38
+   },
    "file": "FormalConjectures/OEIS/157237.lean",
    "module": "FormalConjectures.OEIS.\u00ab157237\u00bb",
    "proof_blob": "68cd7596feffcd53248df840f79579f8a43596cd",
    "proof_bytes": 1382,
-   "proof_sha256": "ced061de4888b701a75e91fb14830bb898a4128cc44a9b4e8be8e76e162c557c"
+   "proof_sha256": "ced061de4888b701a75e91fb14830bb898a4128cc44a9b4e8be8e76e162c557c",
+   "short_reference": false
   },
   "OeisA158110.a_2": {
    "build": {
@@ -7086,11 +8528,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 9.35,
+    "check_seconds": 19.63,
+    "check_times": "check times: lint=0.14 prepare=0.18 build=9.35 lean=9.81 audit=0.13 total=19.61",
+    "lean_lap_s": 9.81,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 564.2,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 29.11
+   },
    "file": "FormalConjectures/OEIS/158110.lean",
    "module": "FormalConjectures.OEIS.\u00ab158110\u00bb",
    "proof_blob": "807b6634da691efdb732901b852e51398b5eb3a7",
    "proof_bytes": 559,
-   "proof_sha256": "8a0fb3ccfd2954e546bdb952e58ee47581db04f912b446382d5b01d77bf36636"
+   "proof_sha256": "8a0fb3ccfd2954e546bdb952e58ee47581db04f912b446382d5b01d77bf36636",
+   "short_reference": true
   },
   "OeisA160324.conjecture5": {
    "build": {
@@ -7100,11 +8556,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.42,
+    "check_seconds": 15.82,
+    "check_times": "check times: lint=0.14 prepare=0.16 build=5.42 lean=9.99 audit=0.09 total=15.81",
+    "lean_lap_s": 9.99,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 603.0,
+    "polarity": "disproof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 36.97
+   },
    "file": "FormalConjectures/OEIS/160324.lean",
    "module": "FormalConjectures.OEIS.\u00ab160324\u00bb",
    "proof_blob": "2bd2813faab8d9d4e91245707969cfc66a1cc759",
    "proof_bytes": 8181,
-   "proof_sha256": "402b28e9c42a3ccfa61113ddc4765f5e2bb5760fa234d3fb8572ac11e81cdf8f"
+   "proof_sha256": "402b28e9c42a3ccfa61113ddc4765f5e2bb5760fa234d3fb8572ac11e81cdf8f",
+   "short_reference": false
   },
   "OeisA179537.conjecture3": {
    "build": {
@@ -7114,11 +8584,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.52,
+    "check_seconds": 18.01,
+    "check_times": "check times: lint=0.18 prepare=0.18 build=5.52 lean=12.01 audit=0.12 total=18.00",
+    "lean_lap_s": 12.01,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 698.3,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 46.87
+   },
    "file": "FormalConjectures/OEIS/179537.lean",
    "module": "FormalConjectures.OEIS.\u00ab179537\u00bb",
    "proof_blob": "bf65fd94e916117981cd914d61bbbdfe994ab830",
    "proof_bytes": 14251,
-   "proof_sha256": "cb038b2f1fb52078bb9aa61ab8c2c95047b404e7fe7b9d76a91b8dcd2f20cd7f"
+   "proof_sha256": "cb038b2f1fb52078bb9aa61ab8c2c95047b404e7fe7b9d76a91b8dcd2f20cd7f",
+   "short_reference": false
   },
   "OeisA180017.conjecture": {
    "build": {
@@ -7128,11 +8612,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.08,
+    "check_seconds": 23.67,
+    "check_times": "check times: lint=0.16 prepare=0.15 build=5.08 lean=18.19 audit=0.09 total=23.66",
+    "lean_lap_s": 18.19,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 711.7,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 39.22
+   },
    "file": "FormalConjectures/OEIS/180017.lean",
    "module": "FormalConjectures.OEIS.\u00ab180017\u00bb",
    "proof_blob": "098073ea8bcb999cfe352eeb97027ebc349a3578",
    "proof_bytes": 32047,
-   "proof_sha256": "b1f0b541b1c7bf082b24b73e8f4cccc5b1bc0f93fa9e19f95e75aa9e36e0d4f7"
+   "proof_sha256": "b1f0b541b1c7bf082b24b73e8f4cccc5b1bc0f93fa9e19f95e75aa9e36e0d4f7",
+   "short_reference": false
   },
   "OeisA181076.a_4": {
    "build": {
@@ -7142,11 +8640,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.75,
+    "check_seconds": 20.86,
+    "check_times": "check times: lint=0.15 prepare=0.17 build=6.75 lean=13.69 audit=0.09 total=20.85",
+    "lean_lap_s": 13.69,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 567.2,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 14.26
+   },
    "file": "FormalConjectures/OEIS/181076.lean",
    "module": "FormalConjectures.OEIS.\u00ab181076\u00bb",
    "proof_blob": "2cbea92cfb05ce8b54726a9126caef6b0771ca47",
    "proof_bytes": 431,
-   "proof_sha256": "d84c7a2794ac89fc95c1bcdf861659bf58007c353dd6f7f046f82ec68722b1df"
+   "proof_sha256": "d84c7a2794ac89fc95c1bcdf861659bf58007c353dd6f7f046f82ec68722b1df",
+   "short_reference": false
   },
   "OeisA181082.a_0": {
    "build": {
@@ -7156,11 +8668,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.88,
+    "check_seconds": 15.75,
+    "check_times": "check times: lint=0.19 prepare=0.23 build=6.88 lean=8.32 audit=0.10 total=15.73",
+    "lean_lap_s": 8.32,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 549.8,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 14.29
+   },
    "file": "FormalConjectures/OEIS/181082.lean",
    "module": "FormalConjectures.OEIS.\u00ab181082\u00bb",
    "proof_blob": "da6f96d511d6c9a9fcb33cb2cffb5694dc9f03ec",
    "proof_bytes": 323,
-   "proof_sha256": "a7f571a782e2c0284eb3cb53351126457dc1abd276920513557ff59e059225c8"
+   "proof_sha256": "a7f571a782e2c0284eb3cb53351126457dc1abd276920513557ff59e059225c8",
+   "short_reference": true
   },
   "OeisA183128.a_3": {
    "build": {
@@ -7170,11 +8696,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 7.36,
+    "check_seconds": 20.22,
+    "check_times": "check times: lint=0.21 prepare=0.21 build=7.36 lean=12.35 audit=0.08 total=20.21",
+    "lean_lap_s": 12.35,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 557.9,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 15.91
+   },
    "file": "FormalConjectures/OEIS/183128.lean",
    "module": "FormalConjectures.OEIS.\u00ab183128\u00bb",
    "proof_blob": "5b08b841ba1b28af0ff0ebd452fef18a4983cf7b",
    "proof_bytes": 414,
-   "proof_sha256": "61ce47ac7f7e5371620a51758293f97af6da1ffc7bebc94b186e5d990ccb8ea2"
+   "proof_sha256": "61ce47ac7f7e5371620a51758293f97af6da1ffc7bebc94b186e5d990ccb8ea2",
+   "short_reference": false
   },
   "OeisA183129.a_4": {
    "build": {
@@ -7184,11 +8724,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.9,
+    "check_seconds": 19.63,
+    "check_times": "check times: lint=0.14 prepare=0.17 build=5.90 lean=13.33 audit=0.08 total=19.62",
+    "lean_lap_s": 13.33,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 567.4,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 24.19
+   },
    "file": "FormalConjectures/OEIS/183129.lean",
    "module": "FormalConjectures.OEIS.\u00ab183129\u00bb",
    "proof_blob": "2f9e5fbcf5dd24330c4521f2429a7a5d9181711d",
    "proof_bytes": 528,
-   "proof_sha256": "f951d98cee913b6292fb4f78cbed2404c85c5cc01050de3603d2d7f0b8c46c44"
+   "proof_sha256": "f951d98cee913b6292fb4f78cbed2404c85c5cc01050de3603d2d7f0b8c46c44",
+   "short_reference": false
   },
   "OeisA208425.conjecture_2": {
    "build": {
@@ -7198,11 +8752,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.58,
+    "check_seconds": 29.82,
+    "check_times": "check times: lint=0.20 prepare=0.16 build=5.58 lean=23.78 audit=0.09 total=29.81",
+    "lean_lap_s": 23.78,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 755.2,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 31.22
+   },
    "file": "FormalConjectures/OEIS/208425.lean",
    "module": "FormalConjectures.OEIS.\u00ab208425\u00bb",
    "proof_blob": "889c18b5b2b426c304ba2857d6a72756503faecc",
    "proof_bytes": 59491,
-   "proof_sha256": "f0b4e35c568e0660f2e49ec72762bfaf7dd2daaf2c195766d7cadbf7fe413750"
+   "proof_sha256": "f0b4e35c568e0660f2e49ec72762bfaf7dd2daaf2c195766d7cadbf7fe413750",
+   "short_reference": false
   },
   "OeisA217703.conjecture_2": {
    "build": {
@@ -7268,11 +8836,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.46,
+    "check_seconds": 200.69,
+    "check_times": "check times: lint=0.15 prepare=0.17 build=5.46 lean=194.80 audit=0.10 total=200.68",
+    "lean_lap_s": 194.8,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 2382.0,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 15.54
+   },
    "file": "FormalConjectures/OEIS/232616.lean",
    "module": "FormalConjectures.OEIS.\u00ab232616\u00bb",
    "proof_blob": "3d9461b12344d632d9dab59bbb4198097f85c144",
    "proof_bytes": 16384,
-   "proof_sha256": "dde7ac41b0f36257d62d30417f652d99acb9dfea27ee03a0f0653fb7fc83a281"
+   "proof_sha256": "dde7ac41b0f36257d62d30417f652d99acb9dfea27ee03a0f0653fb7fc83a281",
+   "short_reference": false
   },
   "OeisA234360.conjecture_2": {
    "build": {
@@ -7310,11 +8892,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.73,
+    "check_seconds": 16.39,
+    "check_times": "check times: lint=0.13 prepare=0.17 build=5.73 lean=10.23 audit=0.12 total=16.38",
+    "lean_lap_s": 10.23,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 866.8,
+    "polarity": "disproof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 44.25
+   },
    "file": "FormalConjectures/OEIS/238281.lean",
    "module": "FormalConjectures.OEIS.\u00ab238281\u00bb",
    "proof_blob": "d8222703441ff3116b1bd2e026e83bffd36bf02a",
    "proof_bytes": 399,
-   "proof_sha256": "c5a69b37365cb5d24a657184eaa7f3b31ee4d9c605ca974818021d6b469b836c"
+   "proof_sha256": "c5a69b37365cb5d24a657184eaa7f3b31ee4d9c605ca974818021d6b469b836c",
+   "short_reference": true
   },
   "OeisA241898.conjecture_2": {
    "build": {
@@ -7324,11 +8920,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 8.68,
+    "check_seconds": 30.66,
+    "check_times": "check times: lint=0.18 prepare=0.20 build=8.68 lean=21.50 audit=0.09 total=30.65",
+    "lean_lap_s": 21.5,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 755.8,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 32.2
+   },
    "file": "FormalConjectures/OEIS/241898.lean",
    "module": "FormalConjectures.OEIS.\u00ab241898\u00bb",
    "proof_blob": "cb2a5160c4cf24e79ce0b7f8190a122d07b034bb",
    "proof_bytes": 30891,
-   "proof_sha256": "86a55bef8a6bfaa11539a27b57eb111fb0fdc78b86b44fda61b4f69f8c08b5b2"
+   "proof_sha256": "86a55bef8a6bfaa11539a27b57eb111fb0fdc78b86b44fda61b4f69f8c08b5b2",
+   "short_reference": false
   },
   "OeisA248123.conjecture": {
    "build": {
@@ -7338,11 +8948,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.64,
+    "check_seconds": 16.72,
+    "check_times": "check times: lint=0.17 prepare=0.17 build=5.64 lean=10.60 audit=0.12 total=16.71",
+    "lean_lap_s": 10.6,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 619.9,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 31.73
+   },
    "file": "FormalConjectures/OEIS/248123.lean",
    "module": "FormalConjectures.OEIS.\u00ab248123\u00bb",
    "proof_blob": "80778ec0918d5d8fc4f254ad999e01675bf9d509",
    "proof_bytes": 24293,
-   "proof_sha256": "a751e63585c44af00c0a208386dee73c02588e67f4370a4e10e8ae69e26cd9cd"
+   "proof_sha256": "a751e63585c44af00c0a208386dee73c02588e67f4370a4e10e8ae69e26cd9cd",
+   "short_reference": false
   },
   "OeisA251758.conjecture": {
    "build": {
@@ -7352,11 +8976,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.68,
+    "check_seconds": 209.36,
+    "check_times": "check times: lint=0.19 prepare=0.18 build=5.68 lean=203.21 audit=0.09 total=209.35",
+    "lean_lap_s": 203.21,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 3805.6,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 33.26
+   },
    "file": "FormalConjectures/OEIS/251758.lean",
    "module": "FormalConjectures.OEIS.\u00ab251758\u00bb",
    "proof_blob": "de398210180a7bd8107028b6f711f24b3a2f8d08",
    "proof_bytes": 50134,
-   "proof_sha256": "3385e7d5fdadea770998f35f957c74ee7b8fe01ecf0b57af16096c3281425144"
+   "proof_sha256": "3385e7d5fdadea770998f35f957c74ee7b8fe01ecf0b57af16096c3281425144",
+   "short_reference": false
   },
   "OeisA261876.conjecture_2": {
    "build": {
@@ -7394,11 +9032,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.46,
+    "check_seconds": 16.92,
+    "check_times": "check times: lint=0.15 prepare=0.19 build=6.46 lean=10.02 audit=0.09 total=16.91",
+    "lean_lap_s": 10.02,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 630.0,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 15.86
+   },
    "file": "FormalConjectures/OEIS/357513.lean",
    "module": "FormalConjectures.OEIS.\u00ab357513\u00bb",
    "proof_blob": "c29f53690694ebd79b7f77c030bc5bcc6fdaaf7a",
    "proof_bytes": 27723,
-   "proof_sha256": "ef1c28d3988eb55c466affabeb3df90d88ad2a56e0d3ba39364dad199a437bbd"
+   "proof_sha256": "ef1c28d3988eb55c466affabeb3df90d88ad2a56e0d3ba39364dad199a437bbd",
+   "short_reference": false
   },
   "OeisA358684.a_7": {
    "build": {
@@ -7408,11 +9060,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.27,
+    "check_seconds": 14.88,
+    "check_times": "check times: lint=0.18 prepare=0.18 build=6.27 lean=8.16 audit=0.08 total=14.87",
+    "lean_lap_s": 8.16,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 554.6,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 17.02
+   },
    "file": "FormalConjectures/OEIS/358684.lean",
    "module": "FormalConjectures.OEIS.\u00ab358684\u00bb",
    "proof_blob": "e25cf03ed6f375f7b2d6f942e254b735f8e4bb19",
    "proof_bytes": 2211,
-   "proof_sha256": "8d9c42cb854fb3b8e8f3773b37de5884aa37125d81b13f9c5d352363f0fb1eaa"
+   "proof_sha256": "8d9c42cb854fb3b8e8f3773b37de5884aa37125d81b13f9c5d352363f0fb1eaa",
+   "short_reference": false
   },
   "OeisA60841.conjecture1": {
    "build": {
@@ -7422,11 +9088,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 7.65,
+    "check_seconds": 20.21,
+    "check_times": "check times: lint=0.19 prepare=0.19 build=7.65 lean=12.07 audit=0.10 total=20.20",
+    "lean_lap_s": 12.07,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 717.6,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 16.37
+   },
    "file": "FormalConjectures/OEIS/60841.lean",
    "module": "FormalConjectures.OEIS.\u00ab60841\u00bb",
    "proof_blob": "36115acfa655c2fce5cf10526825a2487d2a71f9",
    "proof_bytes": 13854,
-   "proof_sha256": "ad2330ae5285550d4c799887dbb921d5dfb6fac4ec811973eaccde5ef8f0ea61"
+   "proof_sha256": "ad2330ae5285550d4c799887dbb921d5dfb6fac4ec811973eaccde5ef8f0ea61",
+   "short_reference": false
   },
   "OeisA86766.conjecture2": {
    "build": {
@@ -7436,11 +9116,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.27,
+    "check_seconds": 13.55,
+    "check_times": "check times: lint=0.14 prepare=0.17 build=5.27 lean=7.82 audit=0.14 total=13.54",
+    "lean_lap_s": 7.82,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 566.1,
+    "polarity": "disproof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 18.68
+   },
    "file": "FormalConjectures/OEIS/86766.lean",
    "module": "FormalConjectures.OEIS.\u00ab86766\u00bb",
    "proof_blob": "e3ac55b2a94431a63e74bf372976700ec68ebfa2",
    "proof_bytes": 1427,
-   "proof_sha256": "f5149883f54b0fad5f0fccbd78da887785189f636c0873de79ad37562e6649f1"
+   "proof_sha256": "f5149883f54b0fad5f0fccbd78da887785189f636c0873de79ad37562e6649f1",
+   "short_reference": false
   },
   "OeisA92243.conjecture1": {
    "build": {
@@ -7450,11 +9144,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": null,
+    "check_seconds": 278.89,
+    "check_times": "",
+    "lean_lap_s": null,
+    "lts_verdict": null,
+    "outcome": "memory",
+    "peak_rss_mb": 5003.0,
+    "polarity": null,
+    "reason": "the check went over the memory cap of 5000 MB",
+    "status": "unverifiable",
+    "wait_seconds": 16.59
+   },
    "file": "FormalConjectures/OEIS/92243.lean",
    "module": "FormalConjectures.OEIS.\u00ab92243\u00bb",
    "proof_blob": "5cab88bcab8695440a1a5ad33eab920b865d7cfd",
    "proof_bytes": 26597,
-   "proof_sha256": "9d3fbbc7003c23ecad4fcf7e12f4721048719b57cdd372e8580d359df0001d96"
+   "proof_sha256": "9d3fbbc7003c23ecad4fcf7e12f4721048719b57cdd372e8580d359df0001d96",
+   "short_reference": false
   },
   "PartitionParity.kolberg": {
    "build": {
@@ -7576,11 +9284,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.94,
+    "check_seconds": 18.6,
+    "check_times": "check times: lint=0.21 prepare=0.17 build=5.94 lean=12.19 audit=0.08 total=18.59",
+    "lean_lap_s": 12.19,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 618.8,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 39.51
+   },
    "file": "FormalConjectures/Wikipedia/RefactorableNumber.lean",
    "module": "FormalConjectures.Wikipedia.RefactorableNumber",
    "proof_blob": "7dc83b98023e5fc7e2493bdac402963f1fe524fb",
    "proof_bytes": 13820,
-   "proof_sha256": "aa4c6f292bddaf76ed1ecec76f9e7462112daf0af671cb12030c4d37f91b92c5"
+   "proof_sha256": "aa4c6f292bddaf76ed1ecec76f9e7462112daf0af671cb12030c4d37f91b92c5",
+   "short_reference": false
   },
   "RowlandSequence.rowland_diff_eq_one_or_prime": {
    "build": {
@@ -7618,11 +9340,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 10.74,
+    "check_seconds": 40.16,
+    "check_times": "check times: lint=0.17 prepare=0.18 build=10.74 lean=28.96 audit=0.09 total=40.15",
+    "lean_lap_s": 28.96,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 568.1,
+    "polarity": "disproof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 81.65
+   },
    "file": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
    "module": "FormalConjectures.Wikipedia.RudinsConjecture",
    "proof_blob": "4b3779cb08bb3fb73038b7d5d14df11eb20ec1a3",
    "proof_bytes": 2167,
-   "proof_sha256": "b2d3e069325d552f482b0d5154b02f535ed7cb601d63e8403d84391966d7a31b"
+   "proof_sha256": "b2d3e069325d552f482b0d5154b02f535ed7cb601d63e8403d84391966d7a31b",
+   "short_reference": false
   },
   "SimpleGraph.lemma3": {
    "build": {
@@ -7632,11 +9368,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.39,
+    "check_seconds": 30.26,
+    "check_times": "check times: lint=0.15 prepare=0.17 build=6.39 lean=23.46 audit=0.08 total=30.25",
+    "lean_lap_s": 23.46,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 616.5,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 30.67
+   },
    "file": "FormalConjectures/Paper/DegreeSequencesTriangleFree.lean",
    "module": "FormalConjectures.Paper.DegreeSequencesTriangleFree",
    "proof_blob": "ec811afb7737942a6aa12f9c4a315b3be1c2df51",
    "proof_bytes": 4079,
-   "proof_sha256": "786ad42f89c0ab57cd322b97eef0ca984d8e44f0c68b08de18405b2f2ff2ab9a"
+   "proof_sha256": "786ad42f89c0ab57cd322b97eef0ca984d8e44f0c68b08de18405b2f2ff2ab9a",
+   "short_reference": false
   },
   "SixStandardDeviations.six_standard_deviations": {
    "build": {
@@ -7674,11 +9424,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 7.51,
+    "check_seconds": 16.06,
+    "check_times": "check times: lint=0.17 prepare=0.21 build=7.51 lean=8.08 audit=0.09 total=16.05",
+    "lean_lap_s": 8.08,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 569.5,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 18.07
+   },
    "file": "FormalConjectures/Wikipedia/SmallCohenMacaulayModules.lean",
    "module": "FormalConjectures.Wikipedia.SmallCohenMacaulayModules",
    "proof_blob": "8dfea8e951a6f738e07c18935c5f0a49ebd98eef",
    "proof_bytes": 9368,
-   "proof_sha256": "327e9552644fe492dfc2bde37f9f8b2388d9378b0bec857ab4da0ccad974017e"
+   "proof_sha256": "327e9552644fe492dfc2bde37f9f8b2388d9378b0bec857ab4da0ccad974017e",
+   "short_reference": false
   },
   "SuffixPrefixAvoidance.suffix_prefix_avoidance_bound": {
    "build": {
@@ -7716,11 +9480,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 7.13,
+    "check_seconds": 15.36,
+    "check_times": "check times: lint=0.16 prepare=0.19 build=7.13 lean=7.76 audit=0.10 total=15.35",
+    "lean_lap_s": 7.76,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 547.9,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 24.16
+   },
    "file": "FormalConjectures/Wikipedia/SumnerUniversalTournamentConjecture.lean",
    "module": "FormalConjectures.Wikipedia.SumnerUniversalTournamentConjecture",
    "proof_blob": "527e1016782265707554713db0cfd38f011bc65b",
    "proof_bytes": 1795,
-   "proof_sha256": "b08a187a94d07f2a3852b93eebbd17b19d39f89d4f3bf199275d72e480f8248a"
+   "proof_sha256": "b08a187a94d07f2a3852b93eebbd17b19d39f89d4f3bf199275d72e480f8248a",
+   "short_reference": false
   },
   "Transcendental.transcendental_gamma_one_div_two": {
    "build": {
@@ -7814,11 +9592,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 5.5,
+    "check_seconds": 46.85,
+    "check_times": "check times: lint=0.17 prepare=0.16 build=5.50 lean=40.90 audit=0.10 total=46.84",
+    "lean_lap_s": 40.9,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 886.4,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 55.23
+   },
    "file": "FormalConjectures/Other/VCDimConvex.lean",
    "module": "FormalConjectures.Other.VCDimConvex",
    "proof_blob": "8370c412ba2b5c2a43f866e4365aca0c762c76ea",
    "proof_bytes": 39843,
-   "proof_sha256": "3b2979e335bf1404de4a72714fc66d8d10f4af647c604aad7e07b30a25558801"
+   "proof_sha256": "3b2979e335bf1404de4a72714fc66d8d10f4af647c604aad7e07b30a25558801",
+   "short_reference": false
   },
   "WeaklyFirstCountable.exists_weakly_first_countable_not_first_countable": {
    "build": {
@@ -7828,11 +9620,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 6.82,
+    "check_seconds": 15.64,
+    "check_times": "check times: lint=0.15 prepare=0.19 build=6.82 lean=8.36 audit=0.10 total=15.63",
+    "lean_lap_s": 8.36,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 550.3,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 20.35
+   },
    "file": "FormalConjectures/Paper/WeaklyFirstCountable.lean",
    "module": "FormalConjectures.Paper.WeaklyFirstCountable",
    "proof_blob": "e1b3c56c8043a8bfee5798fee61caf8ea836a48d",
    "proof_bytes": 2437,
-   "proof_sha256": "78e34f0be93e22e87234f6da348e12d66386098be466ebc19abeabe2cadf4fc7"
+   "proof_sha256": "78e34f0be93e22e87234f6da348e12d66386098be466ebc19abeabe2cadf4fc7",
+   "short_reference": false
   },
   "WolstenholmePrime.wolstenholme_harmonic": {
    "build": {
@@ -7842,11 +9648,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 7.1,
+    "check_seconds": 18.05,
+    "check_times": "check times: lint=0.17 prepare=0.24 build=7.10 lean=10.43 audit=0.10 total=18.04",
+    "lean_lap_s": 10.43,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 574.4,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 16.34
+   },
    "file": "FormalConjectures/Wikipedia/WolstenholmePrime.lean",
    "module": "FormalConjectures.Wikipedia.WolstenholmePrime",
    "proof_blob": "7cc7bd26a9e19f5d9e571d6fd12cea3044b3615e",
    "proof_bytes": 7770,
-   "proof_sha256": "215838583165238590ad8fbbd3f9f9ad3478e7b00c7d38da4066486af3f75e8d"
+   "proof_sha256": "215838583165238590ad8fbbd3f9f9ad3478e7b00c7d38da4066486af3f75e8d",
+   "short_reference": false
   },
   "WrittenOnTheWallII.GraphConjecture16.conjecture16": {
    "build": {
@@ -7912,11 +9732,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 7.0,
+    "check_seconds": 15.4,
+    "check_times": "check times: lint=0.15 prepare=0.17 build=7.00 lean=7.97 audit=0.09 total=15.39",
+    "lean_lap_s": 7.97,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 556.5,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 31.38
+   },
    "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture24.lean",
    "module": "FormalConjectures.WrittenOnTheWallII.GraphConjecture24",
    "proof_blob": "595f0f762f528abf685f5b29262524235a841901",
    "proof_bytes": 2096,
-   "proof_sha256": "e1c2f41c97197a8a7196faa660346253054876acd098139eedea7dcb6e96086a"
+   "proof_sha256": "e1c2f41c97197a8a7196faa660346253054876acd098139eedea7dcb6e96086a",
+   "short_reference": false
   },
   "WrittenOnTheWallII.GraphConjecture33.conjecture33": {
    "build": {
@@ -8038,11 +9872,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 7.68,
+    "check_seconds": 19.49,
+    "check_times": "check times: lint=0.16 prepare=0.17 build=7.68 lean=11.37 audit=0.09 total=19.48",
+    "lean_lap_s": 11.37,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 620.8,
+    "polarity": "disproof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 17.54
+   },
    "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture72.lean",
    "module": "FormalConjectures.WrittenOnTheWallII.GraphConjecture72",
    "proof_blob": "d3361b6408cf7428a92c43b0c127cc2c94cd1b95",
    "proof_bytes": 17794,
-   "proof_sha256": "8b9c73dcf3fe26ac915c83717327a7ffc67c568751834a78b8916039e53f482d"
+   "proof_sha256": "8b9c73dcf3fe26ac915c83717327a7ffc67c568751834a78b8916039e53f482d",
+   "short_reference": false
   },
   "WrittenOnTheWallII.GraphConjecture91.conjecture91": {
    "build": {
@@ -8080,11 +9928,25 @@
     "ok": true,
     "returncode": 0
    },
+   "check": {
+    "build_lap_s": 7.28,
+    "check_seconds": 17.53,
+    "check_times": "check times: lint=0.15 prepare=0.20 build=7.28 lean=9.81 audit=0.08 total=17.52",
+    "lean_lap_s": 9.81,
+    "lts_verdict": "accepted",
+    "outcome": "verdict",
+    "peak_rss_mb": 564.8,
+    "polarity": "proof",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "status": "pass",
+    "wait_seconds": 23.64
+   },
    "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture96.lean",
    "module": "FormalConjectures.WrittenOnTheWallII.GraphConjecture96",
    "proof_blob": "06ca8f6c8f6d7cbd9ee11c48d8c2666fdf04e907",
    "proof_bytes": 6532,
-   "proof_sha256": "95e82ec539ae6a00ef7bbf00b9d517ab038a40ca0b0dc0c682520061308b2a29"
+   "proof_sha256": "95e82ec539ae6a00ef7bbf00b9d517ab038a40ca0b0dc0c682520061308b2a29",
+   "short_reference": false
   }
  },
  "refs_sha256": "f3e773da480b23477d732a7e81604969a4dd37a256605ebaa1d600785778e7d2",

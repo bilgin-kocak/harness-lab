@@ -42,7 +42,7 @@ search:
       kind: grid
       phase: smoke
       knobs: [planning, feedback_rounds, retries]
-      tasks: [SMOKE_WARMUP, SMOKE_KNOWN, SMOKE_OPEN]
+      tasks: [MaximalPrimeGap.infinite_maximalPrimeGapIndex, Erdos785.erdos_785.variants.chen_fang, Erdos701.erdos_701]
     # The search: every configuration on the 48 dev problems, 1 repetition (576 cells).
     - name: grid
       kind: grid

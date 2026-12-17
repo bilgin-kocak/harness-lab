@@ -13,19 +13,23 @@
 #   * the guard runs again (a resume must not start beside another study command);
 #   * check processes a stopped run left behind are logged and killed (each runs in a session of
 #     its own, so it outlives the runner and its timeout), with their files. The runs and the
-#     sentinel get a temporary directory of the supervisor's own, so nothing else is touched. A
-#     process that survives SIGKILL stops the supervisor;
+#     sentinel get a temporary directory of this supervisor's own; a process counts as a leftover
+#     only if its session's leader is a check.sh in that directory, or is gone (an orphan of a
+#     dead check). Other checks are logged and left alone. A leftover that survives SIGKILL stops
+#     the supervisor;
 #   * the sentinel runs (before every run, so a resume finds the same checker);
 #   * the phase's command runs; once a minute watch.py looks for a reason to stop (oom, disk,
 #     cap, served model, build lap); on the first one the run gets SIGINT, then SIGKILL after
-#     120 s, and the loop stops. Cells that started and wrote no record are charged their full
+#     120 s, and the loop stops. Served model and build lap look only at records written since
+#     this supervisor started: starting it again is the owner's decision to go on. Cells that started and wrote no record are charged their full
 #     reservation, as the protocol's budget does: before and after a run all of them
 #     (--settled), during a run those left by earlier runs (--base-usd). Three watchdog crashes
 #     in a row during a run stop it too; before or after a run one stops the loop;
 #   * exit 0: the sentinel runs again and the loop stops (the log says whether the phase is done
 #     or the budget stopped it);
 #   * exit 3 (a harness error, such as an API outage): resume after 5 minutes, unless the LTS
-#     checker is broken (a check could not be stopped: the machine is unfit), a cell has 3
+#     checker is broken (a check could not be stopped: the machine is unfit), the run ended
+#     before any cell started (nothing was recorded or reserved: not an outage), a cell has 3
 #     harness-error records and no valid one (it is then missing, section 8), or 20 runs;
 #   * anything else, or a TERM, HUP or INT to the supervisor: stop. Every stop after a run
 #     started stops the run (SIGINT, SIGKILL after 120 s) and kills its leftover checks first.
@@ -61,15 +65,23 @@ export HARNESSLAB_LTS_REFS
 # the checkout the adapter uses: HARNESSLAB_LTS_FC, else its cache directory (XDG_CACHE_HOME)
 FC=${HARNESSLAB_LTS_FC:-$("$PY" -I -c 'from harnesslab.domains.lean_lts.workspace import default_fc_dir; print(default_fc_dir())')}
 [ -d "$FC" ] || { echo "no formal-conjectures checkout at $FC" >&2; exit 2; }
+FC=$(cd "$FC" && pwd)  # the CLI runs in $REPO and the sentinel in $HERE: same paths for both
+export HARNESSLAB_LTS_FC=$FC
+if [ -n "${HARNESSLAB_LTS_ROOT:-}" ]; then
+  [ -d "$HARNESSLAB_LTS_ROOT" ] || { echo "no LTS checkout at $HARNESSLAB_LTS_ROOT" >&2; exit 2; }
+  HARNESSLAB_LTS_ROOT=$(cd "$HARNESSLAB_LTS_ROOT" && pwd)
+  export HARNESSLAB_LTS_ROOT
+fi
 if [ "$PHASE" = heldout ] && [ -z "$(git -C "$REPO" branch -r --contains HEAD 2> /dev/null)" ]; then
   echo "HEAD is not on a remote branch: push the committed freeze first (REGISTRATION.md 7.4)" >&2
   exit 2
 fi
-# The runs and the sentinel make their check directories here, and the cleanup looks only here.
-# The checker refuses paths outside [A-Za-z0-9_./-], so the dots are the only regex characters.
-OWN_TMP=${TMPDIR:-/tmp}/harnesslab-supervisor
+# The runs and the sentinel make their check directories here (one per study directory), and the
+# cleanup looks only here. The checker refuses paths outside [A-Za-z0-9_./-], so the dots are the
+# only regex characters. Normalized as Python's tempfile normalizes it (no // or ..).
+OWN_TMP=${TMPDIR:-/tmp}/harnesslab-supervisor-$(printf '%s' "$HERE" | sha256sum | cut -c1-12)
+mkdir -p "$OWN_TMP" && OWN_TMP=$(cd "$OWN_TMP" && pwd) || exit 2
 case "$OWN_TMP" in *[!A-Za-z0-9_./-]*) echo "TMPDIR has characters the checker refuses" >&2; exit 2 ;; esac
-mkdir -p "$OWN_TMP" || exit 2
 OWN_RE=$(printf '%s' "$OWN_TMP" | sed 's/[.]/[.]/g')
 LEFT="$OWN_RE/harnesslab-lts-[^ /]*/tools/check[.]sh"
 SUBMISSION='OMASubmission_[0-9]+[.]lean'  # the file check.sh hands to lake build and lean
@@ -85,10 +97,29 @@ guard() {
 }
 guard || exit 2
 
+MY_SID=$(ps -o sid= -p $$ | tr -d ' ')
+is_ours() {  # $1: a pid. Ours: its session's leader is our check.sh, or is gone (an orphan)
+  local sid
+  sid=$(ps -o sid= -p "$1" 2> /dev/null | tr -d ' ')
+  case "$sid" in '' | *[!0-9]*) return 1 ;; esac
+  [ "$sid" -gt 1 ] && [ "$sid" != "$MY_SID" ] || return 1
+  [ -r "/proc/$sid/cmdline" ] || return 0
+  tr '\0' ' ' < "/proc/$sid/cmdline" | grep -Eq "$LEFT"
+}
+leftovers() {  # our leftover check processes; others are logged once and left alone
+  local pid
+  for pid in $(pgrep -f "$LEFT|$SUBMISSION"); do
+    if is_ours "$pid"; then
+      echo "$pid"
+    elif [ "${1:-}" = log ]; then
+      ps -o pid=,sid=,args= -p "$pid" 2> /dev/null | sed 's/^/--- not ours, left alone: /' >> "$LOG"
+    fi
+  done
+}
 kill_leftovers() {  # returns 1 if a leftover check survives
   local pids sid f pid
-  # check.sh of our runs, and any Lean or Lake process still working on a submission file
-  pids=$(pgrep -f "$LEFT|$SUBMISSION")
+  # check.sh of our runs, and Lean or Lake processes still working on a submission file
+  pids=$(leftovers log)
   if [ -n "$pids" ]; then
     say "check processes left by the last run; killing their sessions"
     for pid in $pids; do
@@ -97,7 +128,7 @@ kill_leftovers() {  # returns 1 if a leftover check survives
       [ -n "$sid" ] && pkill -KILL -s "$sid"
     done
     sleep 5
-    if pgrep -f "$LEFT|$SUBMISSION" > /dev/null; then
+    if [ -n "$(leftovers)" ]; then
       say "STOPPED: check processes from the last run survive SIGKILL; the machine needs attention"
       return 1
     fi
@@ -156,7 +187,8 @@ stop_run() {  # SIGINT to the run, SIGKILL after 120 s; sets code
 }
 on_exit() {
   local rc=$?
-  trap - EXIT TERM HUP INT
+  trap - EXIT
+  trap '' TERM HUP INT  # a second signal must not cut the cleanup short
   if [ -n "$STARTED" ]; then
     stop_run
     kill_leftovers || rc=1
@@ -172,15 +204,25 @@ pause() { sleep "$1" & wait $!; }  # a signal is handled at once, not after the 
 
 watch() {  # watch.py with this phase's arguments; 0 fine, 10 an objection, else a crash
   "$PY" -I "$HERE/watch.py" --phase "$PHASE" --model "$MODEL" --cap-usd "$CAP_USD" \
-    --oom-base "$OOM_BASE" --fc-dir "$FC" "$@"
+    --oom-base "$OOM_BASE" --after "$AFTER" --fc-dir "$FC" "$@"
+}
+sizes() {  # the phase's record and reservation files' sizes: did a run start any cell?
+  local f
+  for f in attempts.jsonl reservations.jsonl; do
+    stat -c %s "$HERE/$RECORDS/$f" 2> /dev/null || echo 0
+  done | tr '\n' ' '
 }
 
 OOM_BASE=$("$PY" -I "$HERE/watch.py" --oom-now) || { echo "cannot read the oom counter" >&2; exit 2; }
-say "phase $PHASE approved, cap \$$CAP_USD, model $MODEL, commit $(git -C "$REPO" rev-parse HEAD)"
+AFTER=$("$PY" -I "$HERE/watch.py" --count-records "$RECORDS") || { echo "cannot count the records" >&2; exit 2; }
+case "$(trap -p INT)" in
+  *"''"*) say "note: SIGINT was ignored when the supervisor started (a background start); stop it with TERM" ;;
+esac
+say "phase $PHASE approved, cap \$$CAP_USD, model $MODEL, commit $(git -C "$REPO" rev-parse HEAD), $AFTER earlier records"
 run=0
 while true; do
   run=$((run + 1))
-  guard || exit 1
+  guard || { STARTED=; exit 1; }  # touch nothing while another study command runs
   kill_leftovers || exit 1
   if ! sentinel; then say "STOPPED: the sentinel failed (RUNBOOK.md); nothing was run"; exit 1; fi
   if ! why=$(watch --settled 2>&1); then
@@ -193,8 +235,12 @@ while true; do
     exit 1
   fi
   say "run $run start (reservations already charged with no record: \$$base)"
+  before=$(sizes)
   STARTED=1
-  (cd "$REPO" && TMPDIR=$OWN_TMP exec "$PY" -m harnesslab.cli "${CMD[@]}") 9>&- >> "$LOG" 2>&1 &
+  # env --default-signal: a shell that starts the supervisor in the background ignores SIGINT,
+  # and the CLI would inherit that; the watchdog's SIGINT must reach it
+  (cd "$REPO" && TMPDIR=$OWN_TMP exec env --default-signal=INT "$PY" -m harnesslab.cli "${CMD[@]}") \
+    9>&- >> "$LOG" 2>&1 &
   cpid=$!
   stopped=
   crashes=0
@@ -237,6 +283,10 @@ while true; do
   fi
   if [ "$code" -ne 3 ]; then
     say "STOPPED: exit $code; needs attention"
+    exit 1
+  fi
+  if [ "$(sizes)" = "$before" ]; then
+    say "STOPPED: exit 3 before any cell started (nothing recorded or reserved); needs attention"
     exit 1
   fi
   n=$(strikes)

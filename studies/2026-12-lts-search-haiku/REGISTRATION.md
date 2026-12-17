@@ -143,8 +143,20 @@ module, kind and hashes. It holds no problem text.
 - **Leakage.** A dev candidate is skipped if its prompt names a held-out problem's declaration,
   or if it sits in a held-out file. This is the adapter's `audit_split` rule, which `study check`
   applies again.
-- **The result.** [split counts per stratum, the '(Lean)' count and the candidates skipped, from
-  `split.json`'s `selection`, to be filled in from the final split.]
+- **The result** (`split.json`, which `select_tasks.py split --check` reproduces):
+
+  | | Problems | known | open | warmup | "(Lean)" | Reference disproofs |
+  |---|---|---|---|---|---|---|
+  | Held-out | 240 | 193 | 24 | 23 | 64 | 16 |
+  | Dev | 48 | 39 | 5 | 4 | 9 | 2 |
+
+  - One problem per file: 288 files. Every quota was filled in its own stratum.
+  - The walk passed over 19 candidates whose reference check did not qualify (4.4): 10 peaked
+    over 2,500 MB, 3 took over 150 s, 4 went over the 5,000 MB cap and 2 over 300 s. Four of
+    their files got an alternate; 14 files were skipped.
+  - No dev candidate was skipped for leakage.
+  - Sensitivity flags: short reference proofs, 2 held-out and 0 dev; a polarity that
+    contradicts the catalogue, 20 held-out and 2 dev.
 
 ### 4.4 Reference checks ($0, before any model call)
 
@@ -166,10 +178,11 @@ later, can run alone). Limits: 300 s, 5,000 MB.
 - **What it records** for each problem:
   - the proof's size and SHA-256;
   - the polarity (proof or disproof);
-  - whether the proof is short: at most 5 lines of code after the imports;
-  - whether the polarity contradicts the catalogue.
+  - whether the proof is short: at most 5 lines of code after the imports.
 
-  The last two flags feed a sensitivity analysis.
+  `select_tasks.py` adds to `split.json` whether the polarity contradicts the catalogue (from
+  that polarity, the problem's kind and the catalogue's state). The short and contradiction
+  flags feed a sensitivity analysis.
 - **Machine faults are never exclusions.**
   - A check that ends without a verdict of LTS's checker (no verdict, an error, a stuck check, an
     LTS `fault`) is set aside and runs again on the next invocation.
@@ -178,19 +191,30 @@ later, can run alone). Limits: 300 s, 5,000 MB.
   - A candidate the walk (4.3) reaches before it has a valid check is pending: the walk lists
     it, goes on, and `split.json` is written only once every candidate it reached was checked.
 - **What stops a run** of `refcheck.py`, which then resumes where it stopped: a stuck check, more
-  than 5% of its builds failing, more than 10% of its checks ending without a verdict, or less
-  than 2 GB of free disk (checked before every check).
+  than 5% of its builds failing or more than 10% of its checks ending without a verdict (each
+  rule once at least 20 builds or checks have run in that invocation), or less than 2 GB of free
+  disk (checked before every check).
 - **No overlap.** `refcheck.py` holds the study's lock, which the study commands and the sentinel
   take too, so no two runs that time checks overlap.
-- **The result.** [the number of candidates checked, passed and eligible, to be filled in.]
+- **The result** (`refcheck.json`):
+  - 355 candidates (the 339 representatives `plan --depth 1.15` listed, and 16 alternates the
+    walk asked for), all modules built on the first try;
+  - 349 passed, 6 were unverifiable (4 over the 5,000 MB cap, 2 over 300 s); none was rejected;
+  - 334 were eligible;
+  - no fault, no solo retry, no stop;
+  - passed checks took 19 s at the median (90th percentile 40 s, longest 209 s) and peaked at
+    609 MB at the median (largest 4,664 MB); no build lap was over 11 s;
+  - the 288 problems of the split took at most 76 s and 2,461 MB each.
 
 ### 4.5 Smoke problems
 
 Three dev problems, chosen from reference data only (`split.json`'s `smoke`):
 
-- the warm-up with the shortest reference check, which shows the pass path;
-- the known problem with the longest merged proof, where every round is likely to run;
-- the top-ranked open problem, which shows the open prompt.
+- the warm-up with the shortest reference check, which shows the pass path
+  (`MaximalPrimeGap.infinite_maximalPrimeGapIndex`);
+- the known problem with the longest merged proof, where every round is likely to run
+  (`Erdos785.erdos_785.variants.chen_fang`);
+- the top-ranked open problem, which shows the open prompt (`Erdos701.erdos_701`).
 
 ## 5. System under test
 
@@ -205,8 +229,10 @@ The adapter's options are fixed in `study.yaml` and hashed with the adapter's pr
   and its catalogue title and statement.
 - **Model output:** the model writes a whole Lean file.
 - **Per-attempt caps:** 12 calls, 3,600 s and $1.00 (or less: section 12). The time cap does not
-  count waits for a free Lean slot. Before every call, the prover checks the call's worst case,
-  by the adapter's bound, against what is left of the cost cap.
+  count waits for a free Lean slot. Before every call, the prover checks that call's own worst
+  case against what is left of the cost cap: the request's UTF-8 bytes plus a 2,048-token
+  allowance as input (at the long-prompt price above 100,000), and `max_tokens` of output. The
+  adapter's looser bound sets only the attempt's reservation and cost cap (section 12).
 - **Checks:** in-loop 300 s; final 3,300 s (check.sh's own 20 + 30 minute limits decide);
   5,000 MB per check; 2 checks at a time.
 - **Refusals** are failures and are counted. No fallback model is used.
@@ -217,9 +243,11 @@ The adapter's options are fixed in `study.yaml` and hashed with the adapter's pr
 
 A try is an optional planning call, then up to `1 + feedback_rounds` rounds. Each round is one
 call that writes a file. Every round but the attempt's last is checked in the loop; a pass ends
-the attempt. A feedback round shows the try's earlier failed files, newest first, as many as fit
-the 32,000-token prompt limit, each with the checker's reason and the last 3,000 characters of
-its log.
+the attempt. A feedback round shows the try's earlier failed rounds in the order they were made:
+files that failed, each with the checker's reason and the last 3,000 characters of its log, and
+replies that gave no file, with the reason. They are kept from the newest back, as many as fit
+the 32,000-token prompt limit (estimated at 4 characters a token); the problem is always sent
+whole.
 
 - **Calls.** An attempt makes at most `retries × (planning + 1 + feedback_rounds)` calls: from 1
   (no plan, no feedback, 1 try) to 10 (plan, 3 feedback rounds, 2 tries).
@@ -253,7 +281,8 @@ its log.
   retry.
 - **Before every paid run, and on every resume, the sentinel must pass** (`sentinel.py`):
   - `lake build --no-build` over every study module succeeds;
-  - 10 dev reference proofs pass again, each in 0.5 to 2 times its reference time.
+  - 10 dev reference proofs pass again, each in at most twice its reference time plus 10 s (a
+    faster check is fine: it must still pass).
 
 ## 7. Procedure
 
@@ -365,8 +394,9 @@ As in section 2. `analysis.json` gives the criterion's inputs and its value.
   - solo retries;
   - final checks with a build lap over 30 s, and the largest lap.
 
-  Also usable and complete problems, missing cells, and repetitions without a match in the
-  other arm.
+  Also usable and complete problems; the missing cells, listed by arm, problem and
+  repetition; the problems left out of H1; the (problem, repetition) pairs without a valid
+  record in both arms; and, per arm, the records left out because the other arm has none.
 - **Sensitivity of H1,** each with the same test and intervals:
   1. repetitions where either arm's attempt is unverifiable dropped, in both arms;
   2. problems with any unverifiable attempt dropped;
@@ -483,24 +513,33 @@ Paid phases run only under `run_phase.sh` (`RUNBOOK.md`).
   - A final check spent over 30 s building.
 - **A harness error** (exit 3, such as an API outage) is resumed after 5 minutes. The run stops
   instead when the LTS checker is broken (a check could not be stopped: the machine is unfit),
+  when the run ended before any cell started (nothing recorded or reserved: not an outage),
   when a cell has failed 3 times with no valid record, or after 20 runs.
 - **Leftovers.** Each check runs in a session of its own. Before every run, and on every stop
-  after a run started, the supervisor kills the checks a run left behind and removes their
-  files, only in its own temporary directory. A check process that survives SIGKILL stops it.
+  after a run started, the supervisor kills the checks a run left behind, with their sessions.
+  A process counts as a leftover only if its session's leader is a `check.sh` in the
+  supervisor's own temporary directory, or is gone (an orphan of a dead check); other checks
+  are logged and left alone. It removes its own temporary directories, and the
+  `OMASubmission_<pid>` files of checks whose process is gone from the formal-conjectures
+  checkout. A leftover that survives SIGKILL stops it.
 - **Everything else stops** for the owner: another exit code, a watchdog that crashes 3 times in
   a row during a run (or once before or after one), or a TERM, HUP or INT to the supervisor. A
   stop sends the run SIGINT, then SIGKILL after 120 s.
 - **Resumes.** A phase stopped by an outage or a crash is resumed from its recorded cells, with
   nothing about the design changed. A phase stopped by the cap resumes only after the owner
-  approves a higher cap, recorded in `DEVIATIONS.md` and committed first.
+  approves a higher cap, recorded in `DEVIATIONS.md` and committed first. A stop on a served
+  model or a build lap resumes only when the owner, having looked at the record, starts the
+  supervisor again (recorded in `RUNLOG.md`): those two reasons look only at records written
+  since the supervisor started.
 
 ## 12. Budget and cost projection
 
 - **Prices** (`pricing.py`, read 2026-11-24): $0.10 per million input tokens and $0.50 per
   million output tokens. They are re-checked against the live pricing page on the day of the
   first paid call, and recorded in `price_check.md`.
-- **Worst case per call:** $0.02 at these prices, a full 32,000-token prompt and every output
-  token used; at most $0.20 for an attempt of 10 calls.
+- **Worst case per call:** about $0.02 at these prices, for a prompt at its 32,000-token limit
+  and every output token used; about $0.20 for an attempt of 10 calls. The limit is estimated
+  at 4 characters a token, and Lean's symbols can take more tokens, so this is approximate.
 - **The adapter's bound** is looser: it bounds a prompt by its bytes, at the long-prompt price,
   about $0.43–0.48 a call. It sets each attempt's reservation and cost cap: the lesser of $1 and
   the configuration's calls times the bound (about $0.45 for 1 call, $0.90 for 2, $1.00 for 3
@@ -510,7 +549,8 @@ Paid phases run only under `run_phase.sh` (`RUNBOOK.md`).
   - Each attempt reserves its cost cap while it runs. A cell that started and wrote no record
     (a stopped run) is charged that reservation for good; a re-run reserves again.
   - The owner's hard cap is $150.
-- **The owner's cap per phase** is approved at each gate, at or below the spec's cap.
+- **The owner's cap** is approved at each gate as a total for all phases so far (`CAP_USD`), at
+  or below the spec's cap: the watchdog compares it with all charges of the study.
 - **Design projection** (before any call; assumed token counts, not measurements):
 
   | Phases | Attempts | Central | Pessimistic | Machine time |

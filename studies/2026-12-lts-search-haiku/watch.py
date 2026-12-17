@@ -14,9 +14,13 @@ one line per reason to stop and exits 10 if there is any, else exits 0 silently.
   so the supervisor passes ``--base-usd``: the dangling total it measured before the run
   (``--dangling-usd``);
 * ``served model``: a call in the phase's records was served by another model than
-  ``--model`` (the prover already invalidates that attempt; one is enough to stop);
+  ``--model`` (the attempt ends with no file; one is enough to stop);
 * ``build lap``: a final check of the phase spent more than 30 s in ``lake build`` (the module
   was not prebuilt; the sentinel and the reference checks assume it is).
+
+Served model and build lap look only at records after the first ``--after`` of the phase (the
+supervisor passes the count when it starts), so a record the owner has seen does not block a
+supervisor the owner started again. Records are only ever appended.
 
 Exit codes: 0 no reason, 10 a reason to stop (printed), anything else a crash of the watchdog
 itself, which the supervisor tells apart from an objection. Records hold model output, so run
@@ -28,6 +32,7 @@ Usage::
         --fc-dir <formal-conjectures checkout> [--settled | --base-usd 3.0]
     python -I watch.py --oom-now        # print the kernel's oom_kill counter
     python -I watch.py --dangling-usd   # print the reservations of cells with no record
+    python -I watch.py --count-records dev   # print the number of records of a phase
 """
 
 from __future__ import annotations
@@ -99,7 +104,7 @@ def reasons(args: argparse.Namespace) -> list[str]:
     phase_dir = (
         "smoke" if args.phase == "smoke" else "held_out" if args.phase == "heldout" else "dev"
     )
-    for r in records(phase_dir):
+    for r in records(phase_dir)[args.after :]:
         cell = f"{r.get('task_id')} {str(r.get('config_hash'))[:8]} rep {r.get('repetition')}"
         details = (r.get("attempt") or {}).get("details") or {}
         served = {c.get("model") for c in details.get("calls") or [] if c.get("model")}
@@ -119,6 +124,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cap-usd", type=float, required=True)
     ap.add_argument("--oom-base", type=int, required=True)
     ap.add_argument("--fc-dir", type=Path, required=True)
+    ap.add_argument(
+        "--after",
+        type=int,
+        default=0,
+        help="served model and build lap: skip the phase's first N records (--count-records)",
+    )
     when = ap.add_mutually_exclusive_group()
     when.add_argument("--settled", action="store_true", help="no run in progress")
     when.add_argument(
@@ -141,6 +152,9 @@ if __name__ == "__main__":
             sys.exit(0)
         if sys.argv[1:] == ["--dangling-usd"]:
             print(f"{dangling_usd():.6f}")
+            sys.exit(0)
+        if sys.argv[1:2] == ["--count-records"] and len(sys.argv) == 3 and sys.argv[2] in PHASES:
+            print(len(records(sys.argv[2])))
             sys.exit(0)
         sys.exit(main())
     except Exception as exc:  # a crash, not an objection: the supervisor tells them apart

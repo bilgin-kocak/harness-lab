@@ -121,6 +121,8 @@ def write_study(
     seed: int,
     freeze: bool = True,
     plans: bool = False,
+    confirm_decision: str = "run",
+    drop_dev_cell: bool = False,
 ) -> Path:
     rng = random.Random(seed)
     held = [item(f"H{i}", k, rng) for i, k in enumerate(KINDS)]
@@ -146,6 +148,15 @@ def write_study(
             for k in range(reps):
                 p = (0.3 + bonus) if easy[t["id"]] else 0.0
                 lines.append(record(t["id"], cfg, k, rng.random() < p, rng))
+    if drop_dev_cell:  # one planned confirm cell (the baseline's last repetition) never recorded
+        last = next(
+            i
+            for i, x in enumerate(lines)
+            if x["task_id"] == dev[0]["id"]
+            and x["config_hash"] == chash(BASE)
+            and x["repetition"] == 2
+        )
+        del lines[last]
     (root / "dev").mkdir()
     (root / "dev" / "attempts.jsonl").write_text(
         "".join(json.dumps(x) + "\n" for x in lines), "utf-8"
@@ -157,8 +168,13 @@ def write_study(
         def entry(cfg: dict) -> dict:
             return {"values": cfg, "label": "", "config_hash": chash(cfg)}
 
-        grid = {"tasks": ids, "configs": [entry(c) for c in OTHERS], "repetitions": 1}
-        confirm = {
+        # the header the protocol writes (protocol._new_plan): "decision": "run" for a stage
+        # with cells, "nothing_to_run" or "skipped" for one without
+        grid = {"stage": "grid", "phase": "dev", "kind": "grid", "decision": "run"}
+        grid |= {"tasks": ids, "configs": [entry(c) for c in OTHERS], "repetitions": 1}
+        confirm = {"stage": "confirm", "phase": "dev", "kind": "confirm"}
+        confirm |= {
+            "decision": confirm_decision,
             "tasks": ids,
             "configs": [entry(BASE), entry(frozen)],
             "repetitions": 2,
@@ -222,10 +238,16 @@ def main() -> int:
             results[name] = run(write_study(base / name, **kw))
         g, n, o = results["gain"], results["null"], results["one_call"]
         gates = {}
-        for name, plans in (("no_plans", False), ("plans", True)):
+        gate_cases = {
+            "no_plans": dict(plans=False),
+            "plans": dict(plans=True),
+            "confirm_skipped": dict(plans=True, confirm_decision="skipped"),
+            "cell_missing": dict(plans=True, drop_dev_cell=True),
+        }
+        for name, kw in gate_cases.items():
             (base / name).mkdir()
             root = write_study(
-                base / name, gain=0.0, base_p=0.15, frozen=FROZEN, seed=6, freeze=False, plans=plans
+                base / name, gain=0.0, base_p=0.15, frozen=FROZEN, seed=6, freeze=False, **kw
             )
             gates[name] = gate(root)
         checks = {
@@ -244,6 +266,13 @@ def main() -> int:
             and "dev_cost" in results["s2"],
             "gate refuses without stage plans": gates["no_plans"] == (1, False),
             "gate allows a complete search": gates["plans"] == (0, False),
+            "gate refuses a skipped confirm stage": gates["confirm_skipped"] == (1, False),
+            "gate refuses a missing dev cell": gates["cell_missing"] == (1, False),
+            "missing cells listed": len(g["integrity"]["missing_cell_list"]) == 3
+            and g["integrity"]["missing_cells_by_arm"] == {"frozen": 2, "baseline": 1},
+            "records without a match, by arm": g["integrity"]["records_without_a_match"]
+            == {"frozen": 0, "baseline": 1},
+            "no problem left out of H1": g["integrity"]["problems_left_out_of_H1"] == [],
             "1-round frozen: parity from the final check": o["parity_rescue_disproofs"][
                 "first_call_parity"
             ]["frozen"]

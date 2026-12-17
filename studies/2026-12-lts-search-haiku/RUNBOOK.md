@@ -49,7 +49,7 @@ toolchain must be on `PATH` (`~/.elan/bin`).
 ## G1: smoke test (paid, about $1)
 
 ```bash
-APPROVED=smoke CAP_USD=<approved> HARNESSLAB_LTS_REFS=<refs dir> \
+APPROVED=smoke CAP_USD=<approved total for all phases so far> HARNESSLAB_LTS_REFS=<refs dir> \
   studies/2026-12-lts-search-haiku/run_phase.sh smoke <log>
 ```
 
@@ -70,7 +70,7 @@ nothing is changed because of what the smoke test accepted.
 ## Search (paid)
 
 ```bash
-APPROVED=grid CAP_USD=<approved> HARNESSLAB_LTS_REFS=<refs dir> \
+APPROVED=grid CAP_USD=<approved total for all phases so far> HARNESSLAB_LTS_REFS=<refs dir> \
   studies/2026-12-lts-search-haiku/run_phase.sh grid <log>
 ```
 
@@ -79,7 +79,7 @@ the confirm stage and the held-out phase from the grid's records. If the project
 the approved cap, the confirm stage runs:
 
 ```bash
-APPROVED=confirm CAP_USD=<approved> HARNESSLAB_LTS_REFS=<refs dir> \
+APPROVED=confirm CAP_USD=<approved total for all phases so far> HARNESSLAB_LTS_REFS=<refs dir> \
   studies/2026-12-lts-search-haiku/run_phase.sh confirm <log>
 ```
 
@@ -104,7 +104,7 @@ approves the held-out phase and its cap (or not; then the study ends here and sa
 ## G3: held-out (paid, once)
 
 ```bash
-APPROVED=heldout CAP_USD=<approved> HARNESSLAB_LTS_REFS=<refs dir> \
+APPROVED=heldout CAP_USD=<approved total for all phases so far> HARNESSLAB_LTS_REFS=<refs dir> \
   studies/2026-12-lts-search-haiku/run_phase.sh heldout <log>
 ```
 
@@ -118,7 +118,13 @@ Then `PY S/analyze.py` writes `analysis.json`. The registered results are its ou
   also refuses while another supervisor, study command (`harnesslab.cli` or the `harnesslab`
   script), reference check or sentinel runs.
 - **Its own temporary directory.** The runs and the sentinel make their check directories in
-  `$TMPDIR/harnesslab-supervisor`; the cleanup touches nothing else.
+  `$TMPDIR/harnesslab-supervisor-<hash of the study directory>`. A process counts as a leftover
+  only if its session's leader is a `check.sh` there, or is gone (an orphan of a dead check);
+  other checks are logged and left alone. It also removes `OMASubmission_<pid>` files of checks
+  whose process is gone from the formal-conjectures checkout.
+- **Start it in the foreground or with `setsid`.** A shell that starts it in the background
+  ignores SIGINT for it (the log notes this); stop it with TERM then. The CLI always gets the
+  default SIGINT, so the watchdog's stop reaches it.
 - **Before every run**, including resumes:
   - it checks again that no other study command, reference check or sentinel runs;
   - it kills check processes a stopped run left behind, with their files; one that survives
@@ -133,11 +139,15 @@ Then `PY S/analyze.py` writes `analysis.json`. The registered results are its ou
     `CAP_USD`;
   - a call was served by another model;
   - a final check spent over 30 s building.
-  The watchdog exits 10 for a reason to stop and anything else when it crashes. During a run,
+
+  The last two look only at records written since the supervisor started: after such a stop,
+  the owner looks at the record and, to go on, starts the supervisor again (noted in
+  `RUNLOG.md`). The watchdog exits 10 for a reason to stop and anything else when it crashes. During a run,
   3 crashes in a row stop the run; before or after a run, one stops the supervisor.
 - **Exit 3** is a harness error, such as an API outage. The run resumes after 5 minutes. It
-  stops instead when the LTS checker is broken (a check could not be stopped), when a cell has
-  failed 3 times with no valid record, or after 20 runs.
+  stops instead when the LTS checker is broken (a check could not be stopped), when the run
+  ended before any cell started (nothing recorded or reserved, such as two valid records for a
+  cell), when a cell has failed 3 times with no valid record, or after 20 runs.
 - **Anything else stops,** and so does a TERM, HUP or INT to the supervisor: the run gets
   SIGINT, then SIGKILL after 120 s, and its leftover checks are killed. The log's last line says
   why; the owner decides what happens next.

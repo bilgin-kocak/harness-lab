@@ -6,7 +6,8 @@ Run before every paid phase, after it, and on every resume (RUNBOOK.md). Two che
    modules) must succeed: no module would be rebuilt inside a check's time limit.
 2. The merged LTS proofs of SENTINEL_N dev problems (the first in split order) are checked again
    with the adapter's own runner at the reference-check limits, two at a time. Each must pass
-   again, in 0.5 to 2 times its refcheck.json time.
+   again, in at most twice its refcheck.json time plus SLACK_S. A faster check is fine: it must
+   still pass LTS's checker, and the reference times were taken on a loaded machine.
 
 Exit 0 when both hold, 1 otherwise; 2 if the study's ``.lock`` is held (a study command or a
 reference check runs, and its checks would distort these timings). Writes nothing but
@@ -42,7 +43,7 @@ from harnesslab.domains.lean_lts.workspace import (
 
 HERE = Path(__file__).resolve().parent
 SENTINEL_N = 10
-LOW, HIGH = 0.5, 2.0
+HIGH, SLACK_S = 2.0, 10.0
 
 
 async def recheck(ids, entries, refs, proofs, runner, timeout_s, memory_mb):
@@ -129,7 +130,7 @@ def main(argv: list[str] | None = None) -> int:
     for pid, status, seconds, reason in rows:
         then = float(refcheck["problems"][pid]["check"]["check_seconds"])
         ratio = seconds / then if then else None
-        ok = status == "pass" and ratio is not None and LOW <= ratio <= HIGH
+        ok = status == "pass" and seconds <= HIGH * then + SLACK_S
         checks.append({"id": pid, "status": status, "seconds": seconds, "refcheck_seconds": then,
                        "ratio": round(ratio, 2) if ratio else None, "ok": ok})  # fmt: skip
         if not ok:

@@ -1,0 +1,83 @@
+# Pre-registered study: does a configuration chosen by a registered dev search hold up on fresh
+# Left to Solve problems, and what does an accepted proof cost? Claude Haiku 5.5, lean-lts
+# adapter v1. Registration: REGISTRATION.md (it fixes the hypotheses and the analysis; this
+# spec fixes what runs). Runbook: RUNBOOK.md.
+# Order: check -> smoke (stop: the owner sees the measured cost and the projection) -> grid ->
+# checkpoint -> confirm -> gate G2 (stop: owner) -> freeze -> commit the freeze -> held-out once
+# -> analyze.py.
+name: 2026-12-lts-search-haiku
+adapter: lean-lts
+adapter_options:
+  # The workspace (pinned LTS checkout and formal-conjectures project with Mathlib built) is
+  # prepared before the study: the adapter's cache directory, or HARNESSLAB_LTS_ROOT and
+  # HARNESSLAB_LTS_FC. No machine path goes into the options (they are hashed).
+  fetch: false
+  model: claude-haiku-5-5
+  effort: medium
+  max_tokens: 32000
+  context_limit_tokens: 32000
+  verify_timeout_s: 3300      # the final check: check.sh's own 20 + 30 minute limits decide
+  inloop_timeout_s: 300       # reference checks were required to finish within 150 s
+  memory_cap_mb: 5000         # 2 checks x 5 GB fit in 15 GB with no swap
+  lean_workers: 2
+  max_calls_per_attempt: 12   # the largest configuration makes 10
+  max_attempt_seconds: 3600
+  selfcheck: true
+
+split:
+  file: split.json
+  dev: [dev]
+  held_out: [held_out]
+  hashes: [dev, held_out]
+
+parallelism: 8                # cells in flight, so both Lean slots stay busy during API calls
+keep_dev_artifacts: false
+
+search:
+  seed: 20261218
+  stages:
+    # Smoke test (paid; REGISTRATION.md section 10): the 3 smoke problems of split.json x all 12
+    # configurations x 1 repetition = 36 attempts. A separate phase: selection never reads it.
+    - name: smoke
+      kind: grid
+      phase: smoke
+      knobs: [planning, feedback_rounds, retries]
+      tasks: [SMOKE_WARMUP, SMOKE_KNOWN, SMOKE_OPEN]
+    # The search: every configuration on the 48 dev problems, 1 repetition (576 cells).
+    - name: grid
+      kind: grid
+      knobs: [planning, feedback_rounds, retries]
+    # The 3 best feasible configurations and the baseline, 2 more repetitions each (<= 384 cells).
+    # Only these are eligible at the freeze, ranked on 3 repetitions. No if_budget_allows: a skipped
+    # confirm stage would leave the freeze ranking 12 configurations on one repetition.
+    - name: confirm
+      kind: confirm
+      top_k: 3
+      repetitions: 2
+      include_baseline: true
+
+objective:
+  kind: pass_rate
+  cost_cap_multiple: 3.0      # feasible: mean cost per attempt <= 3x the baseline's
+  tie_tolerance: 0.02         # within 2 points of the best rate, the lowest cost per pass wins
+
+budget:
+  # REGISTRATION.md section 12. The cap stops every phase; the owner's hard cap is $150.
+  max_cost_usd: 140.0
+  cost_limit_per_attempt_usd: 1.0
+  held_out_reserve_usd: 60.0
+  max_attempts: 1100          # the search's backstop: 996 planned cells plus re-runs
+
+held_out:
+  # The frozen configuration and the baseline x 240 problems x 2 repetitions = 960 cells, in one
+  # seeded order (arms interleaved in time). Runs once; a crash may be resumed.
+  repetitions: 2
+  order_seed: 20261218
+  require_committed_freeze: true
+
+stats:
+  resamples: 10000
+  seed: 20261218
+  level: 0.95
+  report_metrics: [cost_usd, llm_calls, output_tokens, check_seconds, verify_seconds, wall_time_s]
+  tag_groups: [warmup, known, open]

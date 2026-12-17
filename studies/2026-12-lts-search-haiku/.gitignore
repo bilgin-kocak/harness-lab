@@ -1,0 +1,13 @@
+# Attempt records and transcripts hold prompts, model files and plans: third-party problem texts
+# and model output (REGISTRATION.md section 15). Only ids, hashes and numbers are committed.
+*.jsonl
+*.jsonl.gz
+artifacts/
+transcripts/
+# Locks and caches
+.lock
+.supervisor.lock
+__pycache__/
+# The merged LTS proofs are fetched to a directory outside the repository; never copy them here
+refs/
+*.lean

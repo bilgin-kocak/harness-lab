@@ -49,7 +49,14 @@ passes.
 If Lean was killed by a signal, check.sh reports `does not compile (exit N: killed)`. LTS does
 not charge that to the author; it checks the file again, alone. The adapter does the same: it
 checks the file once more with no other check running. If Lean is killed again, the result is
-`unverifiable`.
+`unverifiable`. The first run's reason, times, memory and log tail are kept with the verdict, and
+the verdict's duration counts both runs. A check waiting to run alone holds no slot, and checks
+queued after it do not start before it.
+
+If a process of a check survives 30 s of kills, the check is `stuck`. The runner then starts no
+further check, every later attempt is `unavailable` and every later verdict raises a harness
+error, so the study stops. check.sh's output goes to a file, not a pipe, so a surviving process
+cannot keep the check from returning.
 
 LTS's own limits stay LTS's verdicts. For example, `timeout: over 30 minutes` is a rejection on
 LTS, so it is a failure here.
@@ -59,8 +66,10 @@ LTS, so it is a failure here.
 Before its first attempt, and before any model call, the adapter checks two files. The control
 proof `ComplexityTheory.coP_eq_P` must pass, and a file that cannot compile must fail.
 
-If either check gives another result, the adapter raises a harness error, which stops the study.
-The failure is final: every later attempt and verdict raises the same error. A broken workspace
+If either check gives another result, the attempt is `unavailable`: no model call is made and
+nothing is charged. The core records no outcome for it, stops the phase, and runs the cell again
+once the checker is fixed. The failure is final for the adapter: every later attempt is
+`unavailable` in the same way, and every later verdict raises a harness error. A broken workspace
 therefore cannot turn attempts into silent failures. The self-check does not count against any
 attempt's time.
 
@@ -82,15 +91,19 @@ Lean.
 - Included: catalogue problems of kind `open`, `known` or `warmup`.
 - Excluded: value problems, whose answer is a placeholder; reductions; and new statements under
   `statements/`.
-- A split that lists a value problem is refused before anything runs. Every task of the split
-  is loaded when the adapter starts.
+- A split that lists a value problem is refused before anything runs. Tasks are loaded
+  (`load_tasks`) per phase, as the core asks for them. Before the freeze, held-out tasks are
+  touched only by `audit_split`, which checks that each one's source still has its pinned hash;
+  nothing from them reaches a prompt or the cost bound.
 - The search space has 12 configurations: planning (off/on), in-loop check rounds (0, 1 or 3) and
   tries (1 or 2).
 - A planning call asks for an informal plan only, not a file.
 - Time spent waiting for a free checker slot does not count against an attempt's time.
-- The cost bound per attempt covers the largest problem of the split, which is always sent whole.
+- The cost bound per attempt covers the largest problem loaded so far, which is always sent
+  whole. The held-out phase loads its tasks before its first reservation, so its bound covers them.
 - A task's kind is the one LTS's lint uses. Lint makes an `open` main statement whose Erdős
-  problem is settled `known`; the catalogue's raw kind is kept as `catalogue_kind`.
+  problem is settled `known`; the catalogue's raw kind is kept as `catalogue_kind`. Some of
+  these were disproved, so the prompt says "proved or disproved" and does not suggest which.
 - Problems LTS already had a merged proof of at the pin are tagged `solved_on_lts`. The prompt
   for an open problem says only that no proof or disproof was known when it was stated.
 - Prompts give the FC source file whole. `audit_split` reports:

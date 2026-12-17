@@ -12,6 +12,7 @@ import dataclasses
 import hashlib
 import json
 import os
+import signal
 import subprocess
 import sys
 import time
@@ -347,6 +348,26 @@ def test_kinds_follow_lts_and_solved_problems_are_tagged():
     assert lts_tasks.lts_kind({"id": "W.x", "kind": "warmup"}) == "warmup"
 
 
+def test_a_settled_open_problem_is_known_in_the_snapshot_and_the_prompt(tmp_path):
+    lts, fc = make_workspace(tmp_path)
+    catalog_path = lts / "data" / "catalog.json"
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    for item in catalog["problems"]:
+        if item["id"] == "Toy.toy_other":
+            item["erdosState"] = "disproved"
+    catalog_path.write_text(json.dumps(catalog), encoding="utf-8")
+    path, snapshot = make_split(tmp_path, lts, fc, dev=("Toy.toy_other",))
+    (problem,) = [p for p in snapshot["problems"] if p["id"] == "Toy.toy_other"]
+    assert problem["kind"] == "known" and problem["catalogue_kind"] == "open"
+    entries, _, _ = load_split(path)
+    task = lts_tasks.make_task(entries["Toy.toy_other"], fc, {})
+    assert "known" in task.tags and "open" not in task.tags
+    assert lts_prompts.KIND_TEXT["known"] in lts_prompts.problem_text(task.data)
+    # some were disproved: the text must not say which way
+    assert "disproved" in lts_prompts.KIND_TEXT["known"]
+    assert "result" not in lts_prompts.KIND_TEXT["known"]
+
+
 def test_a_problem_lts_had_solved_is_tagged(tmp_path):
     lts, fc = make_workspace(tmp_path)
     path, snapshot = make_split(tmp_path, lts, fc)
@@ -504,6 +525,66 @@ async def test_the_runner_builds_a_private_checkout_and_scrubs_the_environment(
     assert next(fc.glob("file.*")).read_text(encoding="utf-8") == GOOD_FILE
 
 
+SURVIVOR = """#!/usr/bin/env bash
+echo $$ > "$OMA_FC/sid"
+sleep 37.5 &
+sleep 37.5
+"""
+
+
+async def test_a_check_whose_processes_survive_the_kills_breaks_the_runner(tmp_path, monkeypatch):
+    from harnesslab.domains.lean_lts import checker as lts_checker
+
+    lts, fc = _stub_lts(tmp_path, SURVIVOR)
+    runner = CheckScriptRunner(lts, fc, lake=Path("/usr/bin/true"), workers=1, memory_cap_mb=None)
+    kill_all = lts_checker._kill_session
+
+    def leader_only(sid):  # stands in for processes that SIGKILL cannot stop (stuck in I/O)
+        with contextlib.suppress(ProcessLookupError):
+            os.kill(sid, signal.SIGKILL)
+
+    monkeypatch.setattr(lts_checker, "_kill_session", leader_only)
+    monkeypatch.setattr(lts_checker, "REAP_S", 1.0)
+    sessions: list[int] = []
+    try:
+        run = await asyncio.wait_for(
+            runner.check("Toy.toy_true", GOOD_FILE, timeout_s=1), timeout=15
+        )
+        sessions.append(int((fc / "sid").read_text()))
+        (fc / "sid").unlink()
+        # the survivors still hold check.sh's stderr: the check returns all the same
+        assert run.outcome == "stuck" and run.duration_s < 10
+        assert run.error.startswith("after timeout") and runner.broken == run.error
+        again = await runner.check("Toy.toy_true", GOOD_FILE, timeout_s=1)
+        assert again.outcome == "stuck" and again.error == runner.broken
+        assert not (fc / "sid").exists()  # check.sh never ran again
+    finally:
+        if (fc / "sid").exists():
+            sessions.append(int((fc / "sid").read_text()))
+        for sid in sessions:
+            kill_all(sid)
+
+
+async def test_a_child_left_behind_by_check_sh_neither_delays_nor_changes_the_verdict(tmp_path):
+    lingering = STUB_CHECK.replace(
+        "echo 'check", 'sleep 37.25 &\necho $! > "$OMA_FC/child"\necho \'check'
+    )
+    lts, fc = _stub_lts(tmp_path, lingering)
+    runner = CheckScriptRunner(lts, fc, lake=Path("/usr/bin/true"), workers=1, memory_cap_mb=None)
+    run = await asyncio.wait_for(runner.check("Toy.toy_true", GOOD_FILE, timeout_s=20), timeout=25)
+    assert run.outcome == "verdict" and run.verdict["verdict"] == "accepted"
+    assert run.duration_s < 10 and not _alive(int((fc / "child").read_text()))
+
+
+async def test_a_broken_runner_starts_no_further_check(tmp_path):
+    lts, fc = _stub_lts(tmp_path, STUB_CHECK)
+    runner = CheckScriptRunner(lts, fc, lake=Path("/usr/bin/true"), workers=1, memory_cap_mb=None)
+    runner.broken = "after timeout: a process of the check survived 30 s of kills"
+    run = await runner.check("Toy.toy_true", GOOD_FILE, timeout_s=30)
+    assert run.outcome == "stuck" and run.error == runner.broken
+    assert not list(fc.glob("env.*"))  # check.sh never ran
+
+
 async def test_the_runner_refuses_an_unsafe_problem_id(tmp_path):
     lts, fc = _stub_lts(tmp_path, STUB_CHECK)
     runner = CheckScriptRunner(lts, fc, lake=Path("/usr/bin/true"), workers=1, memory_cap_mb=None)
@@ -571,14 +652,17 @@ async def test_a_check_over_the_memory_cap_is_killed_with_every_process_of_its_s
 async def test_at_most_workers_checks_run_and_an_exclusive_check_runs_alone(tmp_path):
     lts, fc = _stub_lts(tmp_path, STUB_CHECK.replace("echo 'check", "sleep 0.3\necho 'check"))
     runner = CheckScriptRunner(lts, fc, lake=Path("/usr/bin/true"), workers=2, memory_cap_mb=None)
-    seen: list[tuple[bool, int]] = []
+    events: list[tuple[str, bool, int]] = []
     original = runner._slot
 
     @contextlib.asynccontextmanager
     async def watched(exclusive):
         async with original(exclusive):
-            seen.append((exclusive, runner.running))
-            yield
+            events.append(("start", exclusive, runner.running))
+            try:
+                yield
+            finally:
+                events.append(("end", exclusive, runner.running))
 
     runner._slot = watched
     runs = await asyncio.gather(
@@ -589,7 +673,40 @@ async def test_at_most_workers_checks_run_and_an_exclusive_check_runs_alone(tmp_
     )
     assert all(r.outcome == "verdict" for r in runs)
     assert runner.max_running == 2
-    assert [running for exclusive, running in seen if exclusive] == [1]
+    alone = events.index(("start", True, 1))
+    assert events[alone + 1] == ("end", True, 1)  # nothing started while it ran
+
+
+async def test_checks_queued_after_an_exclusive_check_do_not_overtake_it(tmp_path):
+    # each file says how long its check takes; a slot frees up while the exclusive check waits
+    sleepy = STUB_CHECK.replace(
+        "echo 'check", 'S=$(sed -n "s/^-- sleep //p" "$ROOT/$1"); sleep "${S:-0}"\necho \'check'
+    )
+    lts, fc = _stub_lts(tmp_path, sleepy)
+    runner = CheckScriptRunner(lts, fc, lake=Path("/usr/bin/true"), workers=2, memory_cap_mb=None)
+    order: list[str] = []
+    original = runner._slot
+
+    @contextlib.asynccontextmanager
+    async def watched(exclusive, name):
+        async with original(exclusive):
+            order.append(name)
+            yield
+
+    async def check(name, seconds, exclusive=False):
+        runner._slot = lambda e: watched(e, name)
+        text = f"-- sleep {seconds}\n{GOOD_FILE}"
+        return await runner.check("Toy.toy_true", text, timeout_s=30, exclusive=exclusive)
+
+    runs = await asyncio.gather(
+        check("long", 1.0),
+        check("short", 0.1),
+        check("alone", 0, True),
+        check("c", 0),
+        check("d", 0),
+    )
+    assert all(r.outcome == "verdict" for r in runs)
+    assert order == ["long", "short", "alone", "c", "d"]
 
 
 async def test_the_process_layer_reports_exit_without_verdict(tmp_path):
@@ -644,6 +761,8 @@ def test_every_fixed_text_the_model_sees_is_hashed():
     for text in (lts_prompts.FEEDBACK, lts_prompts.FEEDBACK_TIMEOUT, lts_prompts.FEEDBACK_MEMORY):
         assert text in texts["feedback"]
     assert texts["plan_request"] == lts_prompts.PLAN_REQUEST
+    for reason in lts_prompts.CHECK_REASONS.values():
+        assert reason in texts["check_reasons"]
 
 
 def test_the_config_knobs_are_validated():
@@ -782,6 +901,19 @@ async def test_an_in_loop_timeout_is_feedback_not_a_crash(tmp_path):
     assert attempt.details["rounds"][0]["inloop"]["outcome"] == "timeout"
 
 
+async def test_an_in_loop_memory_cap_is_feedback_not_a_crash(tmp_path):
+    adapter, client, _ = make_adapter(
+        tmp_path,
+        script=[file_reply(GOOD_FILE), file_reply(GOOD_FILE)],
+        checks=[CheckRun(outcome="memory", duration_s=5.0, peak_rss_mb=9000.0)],
+    )
+    (task,) = adapter.load_tasks(["Toy.toy_true"])
+    attempt = await adapter.run(task, adapter.baseline_config(), run_ctx(tmp_path))
+    assert attempt.status == AttemptStatus.COMPLETED and attempt.error is None
+    assert lts_prompts.FEEDBACK_MEMORY in client.requests[1]["messages"][0]["content"]
+    assert attempt.details["rounds"][0]["inloop"]["outcome"] == "memory"
+
+
 class _QueuedRunner(FakeCheckRunner):
     """Each check first waits ``queue_s`` for a slot, as behind other attempts' checks."""
 
@@ -827,13 +959,29 @@ async def test_a_file_whose_lean_was_killed_is_checked_again_alone(tmp_path):
     verdict = await adapter.verify(task, attempt, verify_ctx(tmp_path))
     assert verdict.status == VerdictStatus.PASS
     assert [r["exclusive"] for r in runner.requests] == [False, True]
-    assert verdict.details["solo_retry"]["first_reason"] == "does not compile (exit 137: killed)"
+    first = verdict.details["solo_retry"]
+    assert first["first_reason"] == "does not compile (exit 137: killed)"
+    assert first["first_check_seconds"] == 1.0 and "unsolved goals" in first["first_log_tail"]
+    assert verdict.duration_s == 2.0  # both checks
     again, _, _ = make_adapter(
         tmp_path / "again", script=[file_reply(GOOD_FILE)], checks=[killed, killed]
     )
     attempt = await again.run(task, config, run_ctx(tmp_path))
     verdict = await again.verify(task, attempt, verify_ctx(tmp_path))
     assert verdict.status == VerdictStatus.UNVERIFIABLE and "Lean was killed" in verdict.reason
+
+
+@pytest.mark.parametrize("killed_first", [False, True])
+async def test_a_stuck_final_check_is_a_harness_error_not_a_verdict(tmp_path, killed_first):
+    stuck = CheckRun(outcome="stuck", error="after timeout: a process of the check survived")
+    checks = [rejected("does not compile (exit 137: killed)"), stuck] if killed_first else [stuck]
+    adapter, _, _ = make_adapter(tmp_path, script=[file_reply(GOOD_FILE)], checks=checks)
+    (task,) = adapter.load_tasks(["Toy.toy_true"])
+    config = Config(values={"planning": False, "feedback_rounds": 0, "retries": 1})
+    attempt = await adapter.run(task, config, run_ctx(tmp_path))
+    assert attempt.status == AttemptStatus.COMPLETED
+    with pytest.raises(HarnessError, match="checker is broken"):
+        await adapter.verify(task, attempt, verify_ctx(tmp_path))
 
 
 # --------------------------------------------------------------------------- cost bound, provenance
@@ -935,12 +1083,13 @@ async def test_the_self_check_runs_once_before_the_first_check(tmp_path, monkeyp
         [CheckRun(outcome="memory"), accepted(), rejected()],  # the control cannot be checked
     ],
 )
-async def test_a_failed_self_check_stops_the_study_for_good(tmp_path, monkeypatch, checks):
+async def test_a_failed_self_check_makes_every_attempt_unavailable(tmp_path, monkeypatch, checks):
     adapter, client, runner = _with_control(tmp_path, monkeypatch, checks)
     (task,) = adapter.load_tasks(["Toy.toy_true"])
     for _ in range(2):  # the first failure is final: no second self-check, no model call
-        with pytest.raises(HarnessError, match="self-check failed"):
-            await adapter.run(task, adapter.baseline_config(), run_ctx(tmp_path))
+        attempt = await adapter.run(task, adapter.baseline_config(), run_ctx(tmp_path))
+        assert attempt.status == AttemptStatus.UNAVAILABLE
+        assert "self-check failed" in attempt.error and attempt.usage.cost_usd == 0.0
     used = len(runner.requests)
     attempt = Attempt(
         task_id=task.id,
@@ -958,6 +1107,51 @@ async def test_a_changed_control_proof_stops_the_self_check(tmp_path, monkeypatc
     adapter, client, runner = _with_control(tmp_path, monkeypatch, [])
     (tmp_path / "lts" / "proofs" / "Toy.toy_true.lean").write_text("changed\n", encoding="utf-8")
     (task,) = adapter.load_tasks(["Toy.toy_true"])
-    with pytest.raises(HarnessError, match="has changed"):
-        await adapter.run(task, adapter.baseline_config(), run_ctx(tmp_path))
+    attempt = await adapter.run(task, adapter.baseline_config(), run_ctx(tmp_path))
+    assert attempt.status == AttemptStatus.UNAVAILABLE and "has changed" in attempt.error
     assert runner.requests == [] and client.requests == []
+
+
+async def test_the_core_stops_on_a_failed_self_check_and_charges_nothing(tmp_path, monkeypatch):
+    from harnesslab.study.budget import Budget
+    from harnesslab.study.runner import Cell, run_cells
+    from harnesslab.study.store import StudyStore
+
+    adapter, client, _ = _with_control(tmp_path, monkeypatch, [rejected("lint: missing")])
+    (task,) = adapter.load_tasks(["Toy.toy_true"])
+    config = adapter.baseline_config()
+    cells = [Cell(task=task, config=config, repetition=r, stage="s") for r in range(3)]
+    store = StudyStore(tmp_path / "records")
+    budget = Budget(max_cost_usd=10.0)
+    with store.locked():
+        with pytest.raises(HarnessError, match="unavailable: the LTS checker self-check failed"):
+            await run_cells(
+                adapter,
+                store,
+                study="fixture",
+                phase="dev",
+                cells=cells,
+                budget=budget,
+                parallelism=1,
+                keep_artifacts=False,
+            )
+        records = store.records("dev")
+    assert len(records) == 1  # the phase stopped at the first cell
+    (record,) = records
+    assert record["harness_error"].startswith("unavailable: ") and record["verdict"] is None
+    assert record["charged_usd"] == 0.0 and budget.spent_usd == 0.0
+    assert client.requests == []
+
+
+async def test_a_stuck_check_makes_the_attempt_unavailable_and_stops_verdicts(tmp_path):
+    stuck = CheckRun(outcome="stuck", error="after timeout: a process of the check survived")
+    adapter, client, runner = make_adapter(tmp_path, script=[file_reply(GOOD_FILE)], checks=[stuck])
+    (task,) = adapter.load_tasks(["Toy.toy_true"])
+    attempt = await adapter.run(task, adapter.baseline_config(), run_ctx(tmp_path))
+    assert attempt.status == AttemptStatus.UNAVAILABLE and "checker is broken" in attempt.error
+    assert len(client.requests) == 1 and attempt.usage.cost_usd > 0  # what it spent is kept
+    with pytest.raises(HarnessError, match="checker is broken"):
+        await adapter.verify(task, attempt, verify_ctx(tmp_path))
+    again = await adapter.run(task, adapter.baseline_config(), run_ctx(tmp_path))
+    assert again.status == AttemptStatus.UNAVAILABLE and len(client.requests) == 1
+    assert len(runner.requests) == 1

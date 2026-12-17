@@ -89,6 +89,10 @@ class FileProverConfig:
         return config
 
 
+class CheckerBroken(RuntimeError):
+    """An in-loop check could not be stopped; the adapter makes the attempt unavailable."""
+
+
 class FileProver(Prover):
     """The file-mode prover. ``problem`` is the task's data dict (see :mod:`.tasks`)."""
 
@@ -233,6 +237,8 @@ class FileProver(Prover):
             raise CapReached("time", f"{self.limits.max_attempt_seconds:g} s used")
         timeout = min(self.limits.inloop_timeout_s, remaining)
         run = await self.check_runner.check(problem["id"], file, timeout_s=timeout)
+        if run.outcome == "stuck":
+            raise CheckerBroken(run.error or "a process of the check survived every kill")
         state.deadline += run.wait_s  # the queue is other attempts' time, not this one's
         state.lean_seconds += run.duration_s
         state.lean_wait_seconds = getattr(state, "lean_wait_seconds", 0.0) + run.wait_s

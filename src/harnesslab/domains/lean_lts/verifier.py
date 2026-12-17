@@ -27,7 +27,9 @@ fault                  UNVERIFIABLE    infrastructure (could not build, out of m
 killed: time limit     UNVERIFIABLE    the outer limit, above check.sh's own 20 + 30 minutes
 killed: memory cap     UNVERIFIABLE    over the cap set for this machine
 no verdict / error     UNVERIFIABLE    check.sh wrote nothing, or could not start
-stuck                  UNVERIFIABLE    a process of the check could not be killed
+stuck                  (none)          a process of the check could not be killed: the
+                                       runner starts no more checks and ``verify``
+                                       raises a harness error (the study stops)
 =====================  ==============  =====================================================
 
 LTS's own limits stay LTS's verdicts: ``timeout: over 30 minutes`` (Lean's run inside check.sh)
@@ -100,32 +102,22 @@ def judge(
         "peak_rss_mb": run.peak_rss_mb,
         "check_times": run.times,
     }
-    if run.outcome == "timeout":
-        return (
-            VerdictStatus.UNVERIFIABLE,
-            f"the check did not finish within {timeout_s:g} s",
-            details,
+    reasons = prompts.CHECK_REASONS
+    if run.outcome in ("timeout", "memory", "error", "stuck"):
+        reason = reasons[run.outcome].format(
+            timeout_s=timeout_s,
+            memory_cap_mb=memory_cap_mb if memory_cap_mb is not None else float("nan"),
+            error=run.error,
         )
-    if run.outcome == "memory":
-        return (
-            VerdictStatus.UNVERIFIABLE,
-            f"the check went over the memory cap of {memory_cap_mb:g} MB",
-            details,
-        )
-    if run.outcome == "error":
-        return VerdictStatus.UNVERIFIABLE, f"the check could not start: {run.error}", details
-    if run.outcome == "stuck":
-        return (
-            VerdictStatus.UNVERIFIABLE,
-            "a process of the check survived every kill",
-            details,
-        )
+        if run.outcome == "stuck":
+            details["stuck"] = run.error
+        return VerdictStatus.UNVERIFIABLE, reason, details
     verdict = run.verdict
     if run.outcome != "verdict" or verdict is None:
         details["stderr_tail"] = run.stderr_tail[-1000:]
         return (
             VerdictStatus.UNVERIFIABLE,
-            f"check.sh wrote no verdict (exit {run.returncode})",
+            reasons["no_verdict"].format(returncode=run.returncode),
             details,
         )
     value = verdict.get("verdict")
@@ -138,22 +130,18 @@ def judge(
             details[key] = verdict[key]
     if value == "rejected":
         if lean_was_killed(run):
-            return (
-                VerdictStatus.UNVERIFIABLE,
-                f"Lean was killed, not judged: {reason}",
-                details,
-            )
+            return VerdictStatus.UNVERIFIABLE, reasons["killed"].format(reason=reason), details
         return VerdictStatus.FAIL, reason or "rejected", details
     if value == "fault":
-        return VerdictStatus.UNVERIFIABLE, f"LTS checker fault: {reason}", details
+        return VerdictStatus.UNVERIFIABLE, reasons["fault"].format(reason=reason), details
     if value != "accepted":
-        return VerdictStatus.UNVERIFIABLE, f"unknown verdict {value!r}", details
+        return VerdictStatus.UNVERIFIABLE, reasons["unknown"].format(value=value), details
     problems = consistency_problems(entry, verdict)
     details["consistency"] = problems or "ok"
     if problems:
         return (
             VerdictStatus.UNVERIFIABLE,
-            "accepted, but not as this task: " + "; ".join(problems),
+            reasons["inconsistent"].format(problems="; ".join(problems)),
             details,
         )
     return VerdictStatus.PASS, reason, details

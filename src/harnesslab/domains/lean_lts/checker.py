@@ -16,7 +16,9 @@ What this module adds is resource control, which ``check.sh`` leaves to the mach
   runners; here several attempts share one machine);
 * killing means every process of the session, not one process group: check.sh starts Lake and
   Lean under GNU ``timeout``, which puts them in process groups of their own. A check returns
-  only once its session is empty, so a killed check leaves no compiler running;
+  only once its session is empty, so a killed check leaves no compiler running. If a process
+  survives 30 seconds of kills, the check is ``stuck`` and the runner is marked broken (the
+  adapter then stops the study);
 * at most ``workers`` checks at a time for the whole adapter, and an ``exclusive`` check that
   runs alone (LTS checks a file whose Lean was killed again, alone);
 * a scrubbed environment: ``PATH`` and the few variables Lean, Lake and git need, plus
@@ -93,6 +95,9 @@ def _session_of(pid_dir: str) -> tuple[int, bytes] | None:
         return int(fields[3]), fields[0]
     except (IndexError, ValueError):
         return None
+
+
+STDERR_KEEP = 4 * 2**20  # the end of check.sh's stderr that is read back
 
 
 def session_pids(sid: int) -> list[int]:
@@ -175,62 +180,68 @@ async def run_check_process(
     """Run ``cmd`` in its own session under both limits.
 
     Returns ``(how, returncode, stderr, peak_rss_mb, seconds)`` with ``how`` one of ``exited``,
-    ``timeout``, ``memory`` and ``stuck`` (a process of the session survived every kill). The
-    whole session is killed on a limit, on cancellation and after a normal exit, and the call
-    returns only once it is empty.
+    ``timeout`` and ``memory``, prefixed ``stuck:`` when a process of the session survived
+    ``REAP_S`` seconds of kills. The whole session is killed on a limit, on cancellation and
+    after a normal exit, and the call returns once it is empty (or stuck).
     """
     start = time.monotonic()
-    proc = await asyncio.create_subprocess_exec(
-        *cmd,
-        cwd=str(cwd),
-        env=env,
-        stdin=asyncio.subprocess.DEVNULL,
-        stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE,
-        start_new_session=True,
-    )
-    peak: float | None = None
-    capped = False
+    # Output goes to a file, not a pipe: asyncio's wait() returns only once every pipe is closed,
+    # so a process that survives the kills and still holds one would keep this call from returning.
+    with tempfile.TemporaryFile() as errors:
+        proc = await asyncio.create_subprocess_exec(
+            *cmd,
+            cwd=str(cwd),
+            env=env,
+            stdin=asyncio.subprocess.DEVNULL,
+            stdout=asyncio.subprocess.DEVNULL,
+            stderr=errors,
+            start_new_session=True,
+        )
+        peak: float | None = None
+        capped = False
 
-    async def watch() -> None:
-        nonlocal peak, capped
-        while True:
-            rss = session_rss_bytes(proc.pid)
-            if rss is None:
-                return
-            mb = rss / 2**20
-            peak = mb if peak is None else max(peak, mb)
-            if memory_cap_mb is not None and mb > memory_cap_mb:
-                capped = True
-                _kill_session(proc.pid)
-                return
-            await asyncio.sleep(POLL_S)
+        async def watch() -> None:
+            nonlocal peak, capped
+            while True:
+                rss = session_rss_bytes(proc.pid)
+                if rss is None:
+                    return
+                mb = rss / 2**20
+                peak = mb if peak is None else max(peak, mb)
+                if memory_cap_mb is not None and mb > memory_cap_mb:
+                    capped = True
+                    _kill_session(proc.pid)
+                    return
+                await asyncio.sleep(POLL_S)
 
-    watcher = asyncio.ensure_future(watch())
-    how = "exited"
-    try:
-        _out, err = await asyncio.wait_for(proc.communicate(), timeout=timeout_s)
-    except TimeoutError:
-        how = "timeout"
-        _kill_session(proc.pid)
-        err = b""
-        with contextlib.suppress(Exception):
-            await proc.wait()
-    except BaseException:
-        _kill_session(proc.pid)
-        with contextlib.suppress(BaseException):
-            await asyncio.shield(reap_session(proc.pid))
-        raise
-    finally:
-        watcher.cancel()
-        with contextlib.suppress(BaseException):
-            await watcher
-    # a session member left behind (check.sh exited, a child did not) goes too
-    emptied = await reap_session(proc.pid)
+        watcher = asyncio.ensure_future(watch())
+        how = "exited"
+        try:
+            await asyncio.wait_for(proc.wait(), timeout=timeout_s)
+        except TimeoutError:
+            how = "timeout"
+            _kill_session(proc.pid)
+        except BaseException:
+            _kill_session(proc.pid)
+            with contextlib.suppress(BaseException):
+                await asyncio.shield(reap_session(proc.pid, within_s=REAP_S))
+            raise
+        finally:
+            watcher.cancel()
+            with contextlib.suppress(BaseException):
+                await watcher
+        # a session member left behind (check.sh exited, a child did not) goes too
+        emptied = await reap_session(proc.pid, within_s=REAP_S)
+        if proc.returncode is None:  # killed above: collect its status, if it died
+            with contextlib.suppress(TimeoutError):
+                await asyncio.wait_for(proc.wait(), timeout=REAP_S)
+        size = errors.seek(0, os.SEEK_END)
+        errors.seek(max(0, size - STDERR_KEEP))
+        err = errors.read()
     if capped:
         how = "memory"
     if not emptied:
-        how = "stuck"
+        how = f"stuck:{how}"
     stderr = err.decode("utf-8", errors="replace")
     return how, proc.returncode, stderr, peak, time.monotonic() - start
 
@@ -262,42 +273,53 @@ class CheckScriptRunner:
         self.tmp_root = tmp_root
         self._env = check_environment(lake, self.fc_dir)
         self._loop: asyncio.AbstractEventLoop | None = None
-        self._slots: asyncio.Semaphore | None = None
-        self._alone: asyncio.Lock | None = None
+        self._changed: asyncio.Condition | None = None
+        self._exclusive_waiting = 0
+        self.broken: str | None = None  # set when a check got stuck
         self.running = 0  # checks running now (tests read it)
         self.max_running = 0
+        self._alone = False  # an exclusive check is running
 
-    def _semaphore(self) -> tuple[asyncio.Semaphore, asyncio.Lock]:
+    def _condition(self) -> asyncio.Condition:
         loop = asyncio.get_running_loop()
-        if self._slots is None or self._alone is None or self._loop is not loop:
-            self._loop, self._slots = loop, asyncio.Semaphore(self.workers)
-            self._alone = asyncio.Lock()
-        return self._slots, self._alone
+        if self._changed is None or self._loop is not loop:
+            self._loop, self._changed = loop, asyncio.Condition()
+        return self._changed
 
     @contextlib.asynccontextmanager
     async def _slot(self, exclusive: bool) -> Any:
-        """One of the ``workers`` slots, or all of them for an exclusive check."""
-        slots, alone = self._semaphore()
-        need = self.workers if exclusive else 1
-        taken = 0
-        try:
+        """One of the ``workers`` slots, or the whole runner for an exclusive check.
+
+        An exclusive check waits until nothing runs and holds no slot meanwhile; while one waits,
+        no new check starts, so it is not overtaken."""
+        changed = self._condition()
+        async with changed:
             if exclusive:
-                async with alone:  # two exclusive checks never hold part of the slots each
-                    for _ in range(need):
-                        await slots.acquire()
-                        taken += 1
+                self._exclusive_waiting += 1
+                try:
+                    await changed.wait_for(lambda: self.running == 0)
+                finally:
+                    self._exclusive_waiting -= 1
+                    changed.notify_all()
+                self._alone = True
             else:
-                await slots.acquire()
-                taken = 1
+                await changed.wait_for(
+                    lambda: (
+                        not self._alone
+                        and self.running < self.workers
+                        and self._exclusive_waiting == 0
+                    )
+                )
             self.running += 1
             self.max_running = max(self.max_running, self.running)
-            try:
-                yield
-            finally:
-                self.running -= 1
+        try:
+            yield
         finally:
-            for _ in range(taken):
-                slots.release()
+            async with changed:
+                self.running -= 1
+                if exclusive:
+                    self._alone = False
+                changed.notify_all()
 
     async def check(
         self, problem_id: str, text: str, *, timeout_s: float, exclusive: bool = False
@@ -307,6 +329,8 @@ class CheckScriptRunner:
         queued = time.monotonic()
         async with self._slot(exclusive):
             wait_s = time.monotonic() - queued
+            if self.broken:  # a check got stuck earlier: start nothing more on this machine
+                return CheckRun(outcome="stuck", wait_s=wait_s, error=self.broken)
             tmp = Path(tempfile.mkdtemp(prefix="harnesslab-lts-", dir=self.tmp_root))
             try:
                 if not _SAFE_PATH.fullmatch(str(tmp)):
@@ -335,7 +359,13 @@ class CheckScriptRunner:
                 verdict = _read_verdict(verdict_path) if how == "exited" else None
             finally:
                 shutil.rmtree(tmp, ignore_errors=True)
-        if how != "exited":
+        error = ""
+        if how.startswith("stuck:"):
+            # the machine is not fit for verdicts: the adapter stops the study
+            error = f"after {how[6:]}: a process of the check survived {REAP_S:g} s of kills"
+            self.broken = error
+            outcome = "stuck"
+        elif how != "exited":
             outcome = how
         elif verdict is None:
             outcome = "no_verdict"
@@ -352,6 +382,7 @@ class CheckScriptRunner:
             peak_rss_mb=None if peak is None else round(peak, 1),
             stderr_tail=stderr[-2000:],
             times=_times_line(stderr),
+            error=error,
         )
 
     def _cleanup_after(self, stderr: str) -> None:
@@ -394,6 +425,7 @@ class FakeCheckRunner:
         self._script = list(script)
         self.default = default
         self.requests: list[dict[str, Any]] = []
+        self.broken: str | None = None  # set, as by the real runner, by a "stuck" outcome
 
     async def check(
         self, problem_id: str, text: str, *, timeout_s: float, exclusive: bool = False
@@ -411,6 +443,8 @@ class FakeCheckRunner:
             item = item(problem_id, text)
         if isinstance(item, dict):
             return CheckRun(outcome="verdict", verdict=dict(item), returncode=0, duration_s=1.0)
+        if item.outcome == "stuck":
+            self.broken = item.error or "a process of the check survived every kill"
         return item
 
 

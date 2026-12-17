@@ -203,8 +203,10 @@ def inspect_workspace(lts_root: Path, fc_dir: Path) -> WorkspaceInfo:
     if lts_head is not None and lts_head != LTS_COMMIT:
         problems.append(f"LTS checkout is at {lts_head}, pinned {LTS_COMMIT}")
     if lts_head is not None:
-        changed = git_changes(lts_root) or []
-        if changed:
+        changed = git_changes(lts_root)
+        if changed is None:
+            problems.append("LTS checkout: git status failed")
+        elif changed:
             problems.append(f"LTS checkout has local changes: {', '.join(changed[:10])}")
     for name in ("statements", "reductions"):
         if (lts_root / name).exists():
@@ -227,8 +229,10 @@ def inspect_workspace(lts_root: Path, fc_dir: Path) -> WorkspaceInfo:
     if fc_head != FC_COMMIT:
         problems.append(f"formal-conjectures checkout is at {fc_head}, pinned {FC_COMMIT}")
     else:
-        changed = git_changes(fc_dir) or []
-        if changed:
+        changed = git_changes(fc_dir)
+        if changed is None:
+            problems.append("formal-conjectures checkout: git status failed")
+        elif changed:
             problems.append(
                 f"formal-conjectures checkout has local changes: {', '.join(changed[:10])}"
             )

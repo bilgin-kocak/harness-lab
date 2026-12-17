@@ -60,7 +60,7 @@ PLAN_REQUEST = """Write an informal plan for this problem, as described. Do not 
 
 KIND_TEXT = {
     "warmup": "a warm-up problem (a known result, a good first exercise)",
-    "known": "a known result (proved in the literature, not yet in Lean here)",
+    "known": "settled in the literature (proved or disproved there), not yet in Lean here",
     "open": "catalogued as open (no proof or disproof was known when it was stated)",
 }
 
@@ -90,6 +90,19 @@ FEEDBACK_LOG = "\nLog (end):\n{log}"
 FEEDBACK_LOG_CHARS = 3000
 FEEDBACK_TIMEOUT = "the check did not finish in the time allowed for in-loop checks"
 FEEDBACK_MEMORY = "the check used more memory than allowed"
+
+# The verifier's own reasons (verdicts and, after an in-loop check, the model's feedback).
+CHECK_REASONS = {
+    "timeout": "the check did not finish within {timeout_s:g} s",
+    "memory": "the check went over the memory cap of {memory_cap_mb:g} MB",
+    "error": "the check could not start: {error}",
+    "stuck": "a process of the check survived every kill",
+    "no_verdict": "check.sh wrote no verdict (exit {returncode})",
+    "killed": "Lean was killed, not judged: {reason}",
+    "fault": "LTS checker fault: {reason}",
+    "unknown": "unknown verdict {value!r}",
+    "inconsistent": "accepted, but not as this task: {problems}",
+}
 
 CLOSING = "Reply with the complete file in a ```lean code block at the end of your answer."
 
@@ -207,4 +220,5 @@ def static_texts() -> dict[str, str]:
         "feedback": "\n".join(
             (FEEDBACK, FEEDBACK_LOG, str(FEEDBACK_LOG_CHARS), FEEDBACK_TIMEOUT, FEEDBACK_MEMORY)
         ),
+        "check_reasons": "\n".join(f"{k}: {v}" for k, v in sorted(CHECK_REASONS.items())),
     }

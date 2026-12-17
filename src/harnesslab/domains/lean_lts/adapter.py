@@ -23,6 +23,7 @@ option                 meaning                                                  
 ``max_attempt_seconds``    wall clock per attempt (calls and in-loop checks)         3600
 ``selfcheck``          before the first attempt: a control proof must pass and a     true
                        file that cannot compile must fail; a failure stops the study
+                       (attempts are ``unavailable``: no outcome, nothing charged)
 =====================  ============================================================  =========
 
 The search space: ``planning`` (an informal plan first), ``feedback_rounds`` (rounds that show
@@ -52,6 +53,7 @@ from harnesslab.domains.lean.prover import ProverLimits, _utf8_len
 from harnesslab.domains.lean.toolchain import find_lake
 from harnesslab.study.contract import (
     Attempt,
+    AttemptStatus,
     Config,
     DomainAdapterBase,
     Knob,
@@ -220,16 +222,10 @@ class LtsAdapter(DomainAdapterBase):
         self.split_sha256 = hashlib.sha256(self.split_path.read_bytes()).hexdigest()
         self.snapshot_sha256 = str((split_data.get("snapshot") or {}).get("sha256"))
         self._texts: dict[str, dict[str, str]] | None = None
-        # Every task of the split must load (both roles, before anything is spent), and the
-        # largest one bounds the cost of a call.
+        # The largest problem request among the tasks loaded so far bounds a call's cost. The
+        # core loads a phase's tasks before it reserves money for them; held-out tasks go through
+        # load_tasks (and so this bound) only in the held-out phase.
         self._largest_request = 0
-        for task in self.load_tasks(sorted(self._split)):
-            for system, text in (
-                (prompts.SYSTEM, prompts.problem_text(task.data)),
-                (prompts.PLANNER_SYSTEM, prompts.plan_text(task.data)),
-            ):
-                size = _utf8_len(system) + _utf8_len([{"role": "user", "content": text}])
-                self._largest_request = max(self._largest_request, size)
 
         # The model.
         if client is None:
@@ -268,7 +264,14 @@ class LtsAdapter(DomainAdapterBase):
             entry = self._split.get(task_id)
             if entry is None:
                 raise KeyError(f"{task_id!r} is not in {self.split_path}")
-            tasks.append(make_task(entry, self.fc_dir, texts.get(task_id, {})))
+            task = make_task(entry, self.fc_dir, texts.get(task_id, {}))
+            for system, text in (
+                (prompts.SYSTEM, prompts.problem_text(task.data)),
+                (prompts.PLANNER_SYSTEM, prompts.plan_text(task.data)),
+            ):
+                size = _utf8_len(system) + _utf8_len([{"role": "user", "content": text}])
+                self._largest_request = max(self._largest_request, size)
+            tasks.append(task)
         return tasks
 
     def search_space(self) -> SearchSpace:
@@ -305,7 +308,8 @@ class LtsAdapter(DomainAdapterBase):
         """The self-check, once, before the first attempt and before any verdict: the control
         proof must be accepted and a file that cannot compile must be rejected, so a broken
         workspace cannot turn every attempt into a silent failure. A failure is final: every
-        later call raises :class:`HarnessError`, which stops the study."""
+        later call raises :class:`HarnessError`; ``run`` turns it into an unavailable attempt
+        (nothing charged) and ``verify`` lets it through, and either way the phase stops."""
         if self._checker_ok:
             return
         if self._checker_error is not None:
@@ -361,8 +365,22 @@ class LtsAdapter(DomainAdapterBase):
     async def run(self, task: Task, config: Config, ctx: RunContext) -> Attempt:
         prover_config = FileProverConfig.from_values(config.values)
         task_entry(task)  # the task is the hashed one
-        # before the attempt's clock starts: the self-check is not the configuration's time
-        await self._ensure_checker()
+        # Before the attempt's clock starts (the self-check is not the configuration's time).
+        # A broken checker makes the attempt unavailable: the core records no outcome, charges
+        # what was spent (nothing here) and stops the phase; the cell runs again once fixed.
+        try:
+            await self._ensure_checker()
+            self._require_runner()
+        except HarnessError as exc:
+            return Attempt(
+                task_id=task.id,
+                config_hash=config.config_hash,
+                repetition=ctx.repetition,
+                status=AttemptStatus.UNAVAILABLE,
+                error=str(exc),
+                wall_time_s=0.0,
+                details={"phase": ctx.phase, "seed": ctx.seed, "selfcheck": self.selfcheck},
+            )
         transcript = ctx.attempt_dir / "transcript.jsonl" if ctx.keep_artifacts else None
         outcome = await self.prover.prove(
             task.data,  # type: ignore[arg-type]
@@ -370,6 +388,10 @@ class LtsAdapter(DomainAdapterBase):
             cost_limit_usd=ctx.cost_limit_usd,
             transcript=transcript,
         )
+        status, error = outcome.status, outcome.error
+        broken = getattr(self.runner, "broken", None)
+        if broken:  # an in-loop check could not be stopped: the machine is not fit for checks
+            status, error = AttemptStatus.UNAVAILABLE, f"the LTS checker is broken: {broken}"
         file = outcome.output.get("file")
         if ctx.keep_artifacts and isinstance(file, str):
             ctx.attempt_dir.mkdir(parents=True, exist_ok=True)
@@ -378,11 +400,11 @@ class LtsAdapter(DomainAdapterBase):
             task_id=task.id,
             config_hash=config.config_hash,
             repetition=ctx.repetition,
-            status=outcome.status,
+            status=status,
             output=outcome.output,
             usage=outcome.usage,
             wall_time_s=outcome.wall_time_s,
-            error=outcome.error,
+            error=error,
             details={**outcome.details, "phase": ctx.phase, "seed": ctx.seed},
         )
 
@@ -398,19 +420,30 @@ class LtsAdapter(DomainAdapterBase):
                 duration_s=0.0,
             )
         await self._ensure_checker()
+        self._require_runner()
         run = await self.runner.check(task.id, file, timeout_s=self.verify_timeout_s)
-        first_killed = None
+        first = None
         if lean_was_killed(run):
             # as LTS does (tools/batch_check.sh needs_solo_retry): once more, alone
-            first_killed = str((run.verdict or {}).get("reason"))
+            first = run
             run = await self.runner.check(
                 task.id, file, timeout_s=self.verify_timeout_s, exclusive=True
             )
+        self._require_runner()
         status, reason, details = judge(
             entry, run, timeout_s=self.verify_timeout_s, memory_cap_mb=self.memory_cap_mb
         )
-        if first_killed is not None:
-            details["solo_retry"] = {"first_reason": first_killed}
+        seconds = run.duration_s
+        if first is not None:
+            details["solo_retry"] = {
+                "first_reason": str((first.verdict or {}).get("reason")),
+                "first_check_seconds": round(first.duration_s, 3),
+                "first_wait_seconds": round(first.wait_s, 3),
+                "first_peak_rss_mb": first.peak_rss_mb,
+                "first_check_times": first.times,
+                "first_log_tail": str((first.verdict or {}).get("log", ""))[-1000:],
+            }
+            seconds += first.duration_s
         details.update(
             file_present=True,
             file_sha256=hashlib.sha256(file.encode("utf-8")).hexdigest(),
@@ -424,13 +457,22 @@ class LtsAdapter(DomainAdapterBase):
                 (folder / "verdict.json").write_text(
                     json.dumps(run.verdict, ensure_ascii=False, indent=1), encoding="utf-8"
                 )
+            if first is not None and first.verdict is not None:
+                (folder / "verdict.killed.json").write_text(
+                    json.dumps(first.verdict, ensure_ascii=False, indent=1), encoding="utf-8"
+                )
         return Verdict(
             status=status,
             reason=reason,
             checker=CHECKER,
             details=details,
-            duration_s=run.duration_s,
+            duration_s=seconds,
         )
+
+    def _require_runner(self) -> None:
+        broken = getattr(self.runner, "broken", None)
+        if broken:
+            raise HarnessError(f"the LTS checker is broken: {broken}")
 
     def metrics(self, task: Task, attempt: Attempt, verdict: Verdict) -> Metrics:
         details = attempt.details or {}
@@ -546,7 +588,8 @@ class LtsAdapter(DomainAdapterBase):
 
         Calls: per try, an optional planning call plus ``1 + feedback_rounds`` rounds of one call
         each; at most ``max_calls_per_attempt`` in all. Each call is bounded as in the prover (by
-        UTF-8 bytes): the largest problem request of the split, which is always sent whole, plus
+        UTF-8 bytes): the largest problem request among the tasks loaded so far (the core loads
+        a phase's tasks before it reserves for them), which is always sent whole, plus
         everything else the context limit lets in at 4 characters per token and up to 4 bytes
         per character, plus a whole previous output and a fixed allowance.
         """

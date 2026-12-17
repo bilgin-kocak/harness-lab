@@ -50,16 +50,18 @@ formal-conjectures library (file `{file}`, line {line}). The whole file:
 
 ```lean
 {source}
-```
+```"""
 
-Write a complete Lean 4 file whose first line is `import {module}` and which contains either \
-`theorem OMA.solution : type_of% @{decl} := ...` or `theorem OMA.disproof : ¬ (type_of% @{decl}) \
-:= ...`."""
+FILE_REQUEST = """Write a complete Lean 4 file whose first line is `import {module}` and which \
+contains either `theorem OMA.solution : type_of% @{decl} := ...` or \
+`theorem OMA.disproof : ¬ (type_of% @{decl}) := ...`."""
+
+PLAN_REQUEST = """Write an informal plan for this problem, as described. Do not write Lean code."""
 
 KIND_TEXT = {
     "warmup": "a warm-up problem (a known result, a good first exercise)",
     "known": "a known result (proved in the literature, not yet in Lean here)",
-    "open": "an open problem (no proof or disproof is known)",
+    "open": "catalogued as open (no proof or disproof was known when it was stated)",
 }
 
 PLAN_BLOCK = """An informal plan written earlier for this problem:
@@ -72,6 +74,22 @@ ATTEMPT_BLOCK = """Earlier file {number} did not pass the checker.
 {feedback}"""
 
 NO_FILE_BLOCK = """Earlier reply {number} gave no file: {feedback}"""
+
+# What a failed round adds to the next prompt (``AttemptNote.feedback``).
+ROUND_NOTES = {
+    "refusal": "the reply was declined ({category}).",
+    "max_tokens": "the reply hit the output token limit.",
+    "stop": "the reply stopped early ({stop_reason}).",
+    "no_file": "the reply had no ```lean code block.",
+    "too_long": "the file was longer than 512 KiB.",
+}
+
+# The checker's answer after a failed in-loop check, as a contributor would read it.
+FEEDBACK = "Checker verdict: {verdict}. Reason: {reason}"
+FEEDBACK_LOG = "\nLog (end):\n{log}"
+FEEDBACK_LOG_CHARS = 3000
+FEEDBACK_TIMEOUT = "the check did not finish in the time allowed for in-loop checks"
+FEEDBACK_MEMORY = "the check used more memory than allowed"
 
 CLOSING = "Reply with the complete file in a ```lean code block at the end of your answer."
 
@@ -100,7 +118,9 @@ class RoundPrompt:
     dropped: tuple[str, ...]
 
 
-def problem_text(data: dict[str, Any]) -> str:
+def problem_body(data: dict[str, Any]) -> str:
+    """The problem as shown to the model: title, kind, informal statement and the whole source
+    file of the formal statement."""
     return PROBLEM.format(
         title=data.get("title") or data["id"],
         kind_text=KIND_TEXT.get(str(data.get("kind")), str(data.get("kind"))),
@@ -111,6 +131,17 @@ def problem_text(data: dict[str, Any]) -> str:
         line=data["line"],
         source=str(data["source"]).rstrip(),
     )
+
+
+def problem_text(data: dict[str, Any]) -> str:
+    """The problem and the request for a file (the start of every round's prompt)."""
+    request = FILE_REQUEST.format(module=data["module"], decl=data["decl"])
+    return problem_body(data) + "\n\n" + request
+
+
+def plan_text(data: dict[str, Any]) -> str:
+    """The planning call's message: the problem and the request for a plan (no file)."""
+    return problem_body(data) + "\n\n" + PLAN_REQUEST
 
 
 def build_round_prompt(
@@ -165,9 +196,15 @@ def static_texts() -> dict[str, str]:
         "system": SYSTEM,
         "planner_system": PLANNER_SYSTEM,
         "problem": PROBLEM,
+        "file_request": FILE_REQUEST,
+        "plan_request": PLAN_REQUEST,
         "kind_text": "\n".join(f"{k}: {v}" for k, v in sorted(KIND_TEXT.items())),
         "plan_block": PLAN_BLOCK,
         "attempt_block": ATTEMPT_BLOCK,
         "no_file_block": NO_FILE_BLOCK,
         "closing": CLOSING,
+        "round_notes": "\n".join(f"{k}: {v}" for k, v in sorted(ROUND_NOTES.items())),
+        "feedback": "\n".join(
+            (FEEDBACK, FEEDBACK_LOG, str(FEEDBACK_LOG_CHARS), FEEDBACK_TIMEOUT, FEEDBACK_MEMORY)
+        ),
     }

@@ -75,6 +75,37 @@ async def test_every_control_proof_is_accepted():
         assert details["polarity"] == "proof" and details["peak_rss_mb"] < 7000
 
 
+def _check_processes() -> list[str]:
+    """Live processes of an LTS check: its submission file or a Lake build in formal-conjectures."""
+    found = []
+    for proc in Path("/proc").iterdir():
+        if not proc.name.isdigit():
+            continue
+        try:
+            stat = (proc / "stat").read_text()
+            if stat[stat.rfind(")") + 2] in "ZX":
+                continue
+            cmd = (proc / "cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace")
+        except OSError:
+            continue
+        if "OMASubmission_" in cmd or "harnesslab-lts-" in cmd or cmd.startswith("lake "):
+            found.append(f"{proc.name}: {cmd[:120]}")
+    return found
+
+
+@pytest.mark.parametrize(
+    ("memory_cap_mb", "timeout_s", "outcome"), [(300, 3300, "memory"), (7000, 4, "timeout")]
+)
+async def test_a_killed_check_leaves_no_lean_or_lake_running(memory_cap_mb, timeout_s, outcome):
+    assert _check_processes() == []
+    runner = CheckScriptRunner(
+        Path(LTS), Path(FC), lake=find_lake(None), workers=1, memory_cap_mb=memory_cap_mb
+    )
+    run = await runner.check(SELFCHECK_CONTROL, _control(SELFCHECK_CONTROL), timeout_s=timeout_s)
+    assert run.outcome == outcome, (run.outcome, run.verdict, run.stderr_tail[-500:])
+    assert _check_processes() == []
+
+
 def _mutations() -> dict[str, tuple[str, str]]:
     pid = SELFCHECK_CONTROL
     entry = _catalogue()[pid]

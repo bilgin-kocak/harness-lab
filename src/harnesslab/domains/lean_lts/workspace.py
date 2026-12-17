@@ -122,6 +122,33 @@ def git_head(repo: Path) -> str | None:
     return result.stdout.strip() if result.returncode == 0 else None
 
 
+def git_changes(repo: Path) -> list[str] | None:
+    """Tracked files of ``repo`` changed in its working tree (``None`` if it is not a git
+    checkout). Untracked files (builds, check.sh's temporary files) are not changes."""
+    try:
+        result = subprocess.run(
+            [
+                "git",
+                "-c",
+                "core.fsmonitor=false",
+                "-C",
+                str(repo),
+                "status",
+                "--porcelain",
+                "--untracked-files=no",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=300,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return ["(git status did not finish)"]
+    if result.returncode != 0:
+        return None
+    return [line[3:] for line in result.stdout.splitlines() if line.strip()]
+
+
 @dataclass(frozen=True)
 class WorkspaceInfo:
     """What :func:`inspect_workspace` found; ``problems`` is empty when everything matches."""
@@ -175,6 +202,10 @@ def inspect_workspace(lts_root: Path, fc_dir: Path) -> WorkspaceInfo:
     lts_head = git_head(lts_root)
     if lts_head is not None and lts_head != LTS_COMMIT:
         problems.append(f"LTS checkout is at {lts_head}, pinned {LTS_COMMIT}")
+    if lts_head is not None:
+        changed = git_changes(lts_root) or []
+        if changed:
+            problems.append(f"LTS checkout has local changes: {', '.join(changed[:10])}")
     for name in ("statements", "reductions"):
         if (lts_root / name).exists():
             problems.append(
@@ -195,6 +226,12 @@ def inspect_workspace(lts_root: Path, fc_dir: Path) -> WorkspaceInfo:
     fc_head = git_head(fc_dir)
     if fc_head != FC_COMMIT:
         problems.append(f"formal-conjectures checkout is at {fc_head}, pinned {FC_COMMIT}")
+    else:
+        changed = git_changes(fc_dir) or []
+        if changed:
+            problems.append(
+                f"formal-conjectures checkout has local changes: {', '.join(changed[:10])}"
+            )
     toolchain_file = fc_dir / "lean-toolchain"
     toolchain = (
         toolchain_file.read_text(encoding="utf-8").strip() if toolchain_file.is_file() else None

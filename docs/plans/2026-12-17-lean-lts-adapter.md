@@ -34,6 +34,11 @@ exactly as LTS runs it:
 3. The process runs in its own session. It is killed on the wall-clock limit, or when the
    session's anonymous memory (RssAnon + RssShmem, which does not count Mathlib's mapped `.olean`
    files) passes the cap.
+   - A kill reaches every process of the session. check.sh starts Lake and Lean under GNU
+     `timeout`, which gives them process groups of their own, so killing check.sh's group alone
+     would leave Lean running.
+   - A check returns only once its session is empty.
+   - The runner needs Linux, because it reads `/proc`.
 4. The verdict is `accepted`, `rejected` or `fault`. A pass also needs the verdict to match the
    task: same problem, same declaration and module, `OMA.solution` or `OMA.disproof`, and LTS's
    exact accepted reason. Anything else accepted is `unverifiable`, never a pass.
@@ -41,12 +46,23 @@ exactly as LTS runs it:
 Timeouts, memory kills, faults and a missing verdict are `unverifiable`, not failures and not
 passes.
 
+If Lean was killed by a signal, check.sh reports `does not compile (exit N: killed)`. LTS does
+not charge that to the author; it checks the file again, alone. The adapter does the same: it
+checks the file once more with no other check running. If Lean is killed again, the result is
+`unverifiable`.
+
+LTS's own limits stay LTS's verdicts. For example, `timeout: over 30 minutes` is a rejection on
+LTS, so it is a failure here.
+
 ### Self-check
 
-Before its first check, the adapter checks two files. The control proof
-`ComplexityTheory.coP_eq_P` must pass, and a file that cannot compile must fail. If either check
-gives another result, the adapter stops. A broken workspace therefore cannot turn every attempt
-into a silent failure.
+Before its first attempt, and before any model call, the adapter checks two files. The control
+proof `ComplexityTheory.coP_eq_P` must pass, and a file that cannot compile must fail.
+
+If either check gives another result, the adapter raises a harness error, which stops the study.
+The failure is final: every later attempt and verdict raises the same error. A broken workspace
+therefore cannot turn attempts into silent failures. The self-check does not count against any
+attempt's time.
 
 ### Checks done here (no model, $0)
 
@@ -54,6 +70,7 @@ into a silent failure.
 |---|---|
 | 8 merged warm-up proofs | All accepted. 12–56 s each; peak anonymous memory about 550–750 MB. |
 | 7 broken files | All rejected. `sorry`, `axiom`, `native_decide`, a string literal and a changed target were caught by lint; a shadowed statement by LTS's statement guard; a wrong proof by Lean. |
+| A check killed by the memory cap or the time limit | No Lean or Lake process left. With the earlier kill (check.sh's process group only), `lake env lean` kept running. |
 
 `tests/test_domain_lean_lts_real.py` repeats these checks, plus the adapter path with a scripted
 model. It runs only when `HARNESSLAB_LTS_ROOT` and `HARNESSLAB_LTS_FC` point to a prepared
@@ -65,17 +82,35 @@ Lean.
 - Included: catalogue problems of kind `open`, `known` or `warmup`.
 - Excluded: value problems, whose answer is a placeholder; reductions; and new statements under
   `statements/`.
+- A split that lists a value problem is refused before anything runs. Every task of the split
+  is loaded when the adapter starts.
 - The search space has 12 configurations: planning (off/on), in-loop check rounds (0, 1 or 3) and
   tries (1 or 2).
-- Prompts give the FC source file whole. They do not contain any held-out declaration
-  (`audit_split` checks this). A dev task whose FC file also states a held-out problem is
-  reported.
+- A planning call asks for an informal plan only, not a file.
+- Time spent waiting for a free checker slot does not count against an attempt's time.
+- The cost bound per attempt covers the largest problem of the split, which is always sent whole.
+- A task's kind is the one LTS's lint uses. Lint makes an `open` main statement whose Erdős
+  problem is settled `known`; the catalogue's raw kind is kept as `catalogue_kind`.
+- Problems LTS already had a merged proof of at the pin are tagged `solved_on_lts`. The prompt
+  for an open problem says only that no proof or disproof was known when it was stated.
+- Prompts give the FC source file whole. `audit_split` reports:
+  - a dev prompt (source file, title or informal statement) that names a held-out declaration;
+  - a dev task whose FC file also states a held-out problem;
+  - a held-out declaration in the fixed prompt texts;
+  - a held-out task that no longer loads.
+- Every fixed text the model sees is hashed into the provenance: round notes, the checker
+  feedback template and its length limit.
 
 ## Snapshot and licences
 
 `python -m harnesslab.domains.lean_lts.tasks snapshot` writes `snapshot.json`. It holds ids,
 declarations, modules, file paths, kinds, whether LTS had a proof at the pin, and the SHA-256 of
 each FC source file. It holds no problem texts.
+
+The snapshot is built only from checkouts at the pins: the catalogue, placeholders and extra
+files must have their pinned SHA-256. A split is refused if its snapshot names other pins.
+
+`inspect_workspace` also refuses checkouts with local changes to tracked files.
 
 The reason is licensing. In LTS's NOTICE:
 

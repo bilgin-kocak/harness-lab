@@ -6,14 +6,22 @@ formal-conjectures declaration and module, their kind: ``warmup``, ``known`` or 
 changes every few minutes; the catalogue at a pinned commit does not, and it is what the checker
 itself reads.
 
+A problem's ``kind`` is the one LTS's checker uses: lint turns an ``open`` main statement whose
+Erdős problem is proved, disproved or solved into ``known`` (``catalogue_kind`` keeps the raw
+value). A problem LTS already had a merged proof or disproof of at the pin is tagged
+``solved_on_lts``.
+
 A **snapshot** lists every catalogue problem with metadata and hashes only: no problem text, so
 nothing under the sources' licences (OEIS and MathOverflow texts are CC BY-SA, erdosproblems.com
 texts belong to their authors) is copied into a study. Per problem it records the SHA-256 of the
 formal-conjectures source file that states it, whether LTS already had a merged proof of it at
 the pinned commit, and an entry hash that becomes the task's ``content_hash``.
 
-A **split** names the snapshot (path and SHA-256) and lists ``dev`` and ``held_out`` problems with
-their entry hashes. :func:`load_split` refuses a split whose snapshot or entries changed.
+A snapshot is built only from checkouts at the pins: the catalogue files must have the pinned
+SHA-256 (and git HEADs, where there is git, the pinned commits). A **split** names the snapshot
+(path and SHA-256) and lists ``dev`` and ``held_out`` problems with their entry hashes.
+:func:`load_split` refuses a split whose snapshot, pins or entries changed, or that lists a value
+problem.
 
 At run time a task carries the formal-conjectures source (read from the pinned checkout and
 hash-checked) and the catalogue's title and informal statement (from the pinned catalogue), which
@@ -33,6 +41,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from collections.abc import Sequence
@@ -42,7 +51,15 @@ from typing import Any
 
 from harnesslab.study.contract import Task, canonical_json, sha256_json
 
-from .workspace import FC_COMMIT, LEAN_TOOLCHAIN, LTS_COMMIT, MATHLIB_REV, sha256_file
+from .workspace import (
+    CHECKER_FILES,
+    FC_COMMIT,
+    LEAN_TOOLCHAIN,
+    LTS_COMMIT,
+    MATHLIB_REV,
+    git_head,
+    sha256_file,
+)
 
 SNAPSHOT_FORMAT = "harnesslab-lean-lts-snapshot/1"
 SPLIT_FORMAT = "harnesslab-lean-lts-split/1"
@@ -53,10 +70,36 @@ ENTRY_KEYS = (
     "file",
     "line",
     "kind",
+    "catalogue_kind",
     "value_problem",
     "lts_proof_at_pin",
     "source_sha256",
 )
+
+
+# The catalogue files a snapshot is built from, by snapshot field, with their pinned SHA-256.
+DATA_PINS_PINNED: dict[str, tuple[str, str]] = {
+    "catalog_sha256": ("data/catalog.json", CHECKER_FILES["data/catalog.json"]),
+    "placeholders_sha256": ("data/placeholders.json", CHECKER_FILES["data/placeholders.json"]),
+    "extra_sha256": ("data/extra.json", CHECKER_FILES["data/extra.json"]),
+}
+# What is checked (tests that build snapshots of a fixture catalogue set this to None).
+DATA_PINS: dict[str, tuple[str, str]] | None = DATA_PINS_PINNED
+_SETTLED = re.compile(r"(proved|disproved|solved)\b")
+_VARIANT = re.compile(r"\.variants?\.")
+
+
+def lts_kind(item: dict[str, Any]) -> str:
+    """The kind LTS's lint gives a catalogue problem (``tools/lint.py``, same rule in the site's
+    build): an ``open`` main statement whose Erdős problem is settled is ``known``."""
+    kind = str(item["kind"])
+    if (
+        kind == "open"
+        and _SETTLED.match(str(item.get("erdosState") or ""))
+        and not _VARIANT.search(str(item["id"]))
+    ):
+        return "known"
+    return kind
 
 
 def entry_hash(entry: dict[str, Any]) -> str:
@@ -85,8 +128,29 @@ def _merged_proof_ids(lts_root: Path) -> set[str] | None:
     return ids
 
 
+def _pin_problems(lts_root: Path, fc_dir: Path) -> list[str]:
+    problems = []
+    for field, (rel, want) in (DATA_PINS or {}).items():
+        path = lts_root / rel
+        found = sha256_file(path) if path.is_file() else None
+        if found != want:
+            problems.append(f"{rel}: SHA-256 {found}, pinned {want} ({field})")
+    if DATA_PINS is not None:
+        for name, repo, want in (
+            ("LTS", lts_root, LTS_COMMIT),
+            ("formal-conjectures", fc_dir, FC_COMMIT),
+        ):
+            head = git_head(repo)
+            if head is not None and head != want:
+                problems.append(f"{name} checkout at {head}, pinned {want}")
+    return problems
+
+
 def build_snapshot(lts_root: Path, fc_dir: Path) -> dict[str, Any]:
-    """The snapshot of every catalogue problem at the checkouts' pinned commits."""
+    """The snapshot of every catalogue problem; the checkouts must be at the pins."""
+    problems_found = _pin_problems(lts_root, fc_dir)
+    if problems_found:
+        raise ValueError("not the pinned checkouts: " + "; ".join(problems_found))
     catalog_path = lts_root / "data" / "catalog.json"
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     if catalog["meta"]["upstreamCommit"] != FC_COMMIT:
@@ -108,7 +172,8 @@ def build_snapshot(lts_root: Path, fc_dir: Path) -> dict[str, Any]:
             "module": str(item["module"]),
             "file": rel,
             "line": int(item["line"]),
-            "kind": str(item["kind"]),
+            "kind": lts_kind(item),
+            "catalogue_kind": str(item["kind"]),
             "value_problem": item["id"] in placeholders,
             "lts_proof_at_pin": None if merged is None else item["id"] in merged,
             "source_sha256": source_hashes[rel],
@@ -125,6 +190,12 @@ def build_snapshot(lts_root: Path, fc_dir: Path) -> dict[str, Any]:
         "lean_toolchain": LEAN_TOOLCHAIN,
         "mathlib_rev": MATHLIB_REV,
         "catalog_sha256": sha256_file(catalog_path),
+        "placeholders_sha256": sha256_file(lts_root / "data" / "placeholders.json"),
+        "extra_sha256": (
+            sha256_file(lts_root / "data" / "extra.json")
+            if (lts_root / "data" / "extra.json").is_file()
+            else None
+        ),
         "counts": {
             kind: sum(1 for p in problems if p["kind"] == kind)
             for kind in sorted({p["kind"] for p in problems})
@@ -159,7 +230,14 @@ def load_split(path: Path) -> tuple[dict[str, SplitEntry], dict[str, Any], dict[
     snapshot = json.loads(raw.decode("utf-8"))
     if snapshot.get("format") != SNAPSHOT_FORMAT:
         raise ValueError(f"{snapshot_path}: format {snapshot.get('format')!r}")
-    for key, want in (("lts_commit", LTS_COMMIT), ("fc_commit", FC_COMMIT)):
+    pins = {
+        "lts_commit": LTS_COMMIT,
+        "fc_commit": FC_COMMIT,
+        "lean_toolchain": LEAN_TOOLCHAIN,
+        "mathlib_rev": MATHLIB_REV,
+        **{field: want for field, (_rel, want) in (DATA_PINS or {}).items()},
+    }
+    for key, want in pins.items():
         if snapshot.get(key) != want:
             raise ValueError(f"{snapshot_path}: {key} {snapshot.get(key)}, pinned {want}")
     by_id = {p["id"]: p for p in snapshot["problems"]}
@@ -174,6 +252,10 @@ def load_split(path: Path) -> tuple[dict[str, SplitEntry], dict[str, Any], dict[
                 raise ValueError(f"{path}: {task_id} is not in the snapshot")
             if entry_hash(entry) != entry["sha256"] or entry["sha256"] != item.get("sha256"):
                 raise ValueError(f"{path}: {task_id} does not match its snapshot entry hash")
+            if entry["value_problem"]:
+                raise ValueError(
+                    f"{path}: {task_id} asks for a value, which this version does not support"
+                )
             entries[task_id] = SplitEntry(task_id, role, entry)
     return entries, data, snapshot
 
@@ -213,7 +295,8 @@ def make_task(split_entry: SplitEntry, fc_dir: Path, texts: dict[str, str]) -> T
             "title": texts.get("title", ""),
             "informal": texts.get("statement", ""),
         },
-        tags=(split_entry.role, entry["kind"]),
+        tags=(split_entry.role, entry["kind"])
+        + (("solved_on_lts",) if entry["lts_proof_at_pin"] else ()),
     )
 
 

@@ -21,8 +21,8 @@ option                 meaning                                                  
 ``lean_workers``       checks at a time, for the whole adapter                       2
 ``max_calls_per_attempt``  API calls per attempt                                     12
 ``max_attempt_seconds``    wall clock per attempt (calls and in-loop checks)         3600
-``selfcheck``          before the first check: a control proof must pass and a       true
-                       file that cannot compile must fail
+``selfcheck``          before the first attempt: a control proof must pass and a     true
+                       file that cannot compile must fail; a failure stops the study
 =====================  ============================================================  =========
 
 The search space: ``planning`` (an informal plan first), ``feedback_rounds`` (rounds that show
@@ -48,7 +48,7 @@ from harnesslab.domains.lean.llm import (
     AnthropicMessagesClient,
     LLMClient,
 )
-from harnesslab.domains.lean.prover import ProverLimits
+from harnesslab.domains.lean.prover import ProverLimits, _utf8_len
 from harnesslab.domains.lean.toolchain import find_lake
 from harnesslab.study.contract import (
     Attempt,
@@ -63,12 +63,13 @@ from harnesslab.study.contract import (
     VerdictStatus,
     VerifyContext,
 )
+from harnesslab.study.runner import HarnessError
 
 from . import prompts
 from .checker import CheckRunner, CheckScriptRunner
 from .prover import FileProver, FileProverConfig
 from .tasks import catalogue_texts, load_split, make_task, task_entry
-from .verifier import CHECKER, judge
+from .verifier import CHECKER, judge, lean_was_killed
 from .workspace import (
     CHECKER_FILES,
     CONTROL_PROOFS,
@@ -183,6 +184,7 @@ class LtsAdapter(DomainAdapterBase):
             if not isinstance(value, bool):
                 raise ValueError(f"option {key} must be true or false")
         self._checker_ok = not selfcheck
+        self._checker_error: str | None = None
         self._checker_lock = _PerLoop(asyncio.Lock)
         self.selfcheck: dict[str, Any] | None = None
 
@@ -218,6 +220,16 @@ class LtsAdapter(DomainAdapterBase):
         self.split_sha256 = hashlib.sha256(self.split_path.read_bytes()).hexdigest()
         self.snapshot_sha256 = str((split_data.get("snapshot") or {}).get("sha256"))
         self._texts: dict[str, dict[str, str]] | None = None
+        # Every task of the split must load (both roles, before anything is spent), and the
+        # largest one bounds the cost of a call.
+        self._largest_request = 0
+        for task in self.load_tasks(sorted(self._split)):
+            for system, text in (
+                (prompts.SYSTEM, prompts.problem_text(task.data)),
+                (prompts.PLANNER_SYSTEM, prompts.plan_text(task.data)),
+            ):
+                size = _utf8_len(system) + _utf8_len([{"role": "user", "content": text}])
+                self._largest_request = max(self._largest_request, size)
 
         # The model.
         if client is None:
@@ -237,7 +249,6 @@ class LtsAdapter(DomainAdapterBase):
             checker=self.runner,
             limits=self.limits,
             context_limit_tokens=self.context_limit_tokens,
-            before_check=self._ensure_checker,
         )
 
     # ------------------------------------------------------------------ tasks and search space
@@ -291,44 +302,54 @@ class LtsAdapter(DomainAdapterBase):
     # ------------------------------------------------------------------ run and verify
 
     async def _ensure_checker(self) -> None:
-        """The self-check, once, before the first check (in-loop or verdict): the control proof
-        must be accepted and a file that cannot compile must be rejected, so a broken workspace
-        cannot turn every attempt into a silent failure."""
+        """The self-check, once, before the first attempt and before any verdict: the control
+        proof must be accepted and a file that cannot compile must be rejected, so a broken
+        workspace cannot turn every attempt into a silent failure. A failure is final: every
+        later call raises :class:`HarnessError`, which stops the study."""
         if self._checker_ok:
             return
+        if self._checker_error is not None:
+            raise HarnessError(self._checker_error)
         async with self._checker_lock.get():
             if self._checker_ok:
                 return
-            entry = self._control_entry()
-            good = (self.lts_root / "proofs" / f"{SELFCHECK_CONTROL}.lean").read_bytes()
-            if hashlib.sha256(good).hexdigest() != CONTROL_PROOFS[SELFCHECK_CONTROL]:
-                raise RuntimeError(f"the control proof of {SELFCHECK_CONTROL} has changed")
-            bad = (
-                f"import {entry['module']}\n\n"
-                f"theorem OMA.solution : type_of% @{entry['decl']} := by\n  exact Nat.le_refl\n"
-            )
-            results = {}
-            for label, text, want in (
-                ("control", good.decode("utf-8"), VerdictStatus.PASS),
-                ("broken", bad, VerdictStatus.FAIL),
-            ):
-                run = await self.runner.check(entry["id"], text, timeout_s=SELFCHECK_TIMEOUT_S)
-                status, reason, _ = judge(
-                    entry, run, timeout_s=SELFCHECK_TIMEOUT_S, memory_cap_mb=self.memory_cap_mb
-                )
-                results[label] = {
-                    "status": status.value,
-                    "reason": reason[:300],
-                    "seconds": round(run.duration_s, 1),
-                }
-                if status != want:
-                    self.selfcheck = results
-                    raise RuntimeError(
-                        f"the LTS checker self-check failed: the {label} file got {status.value} "
-                        f"({reason[:300]}), expected {want.value}"
-                    )
-            self.selfcheck = results
+            if self._checker_error is not None:
+                raise HarnessError(self._checker_error)
+            try:
+                await self._selfcheck()
+            except Exception as exc:
+                self._checker_error = f"the LTS checker self-check failed: {exc}"
+                raise HarnessError(self._checker_error) from exc
             self._checker_ok = True
+
+    async def _selfcheck(self) -> None:
+        entry = self._control_entry()
+        good = (self.lts_root / "proofs" / f"{SELFCHECK_CONTROL}.lean").read_bytes()
+        if hashlib.sha256(good).hexdigest() != CONTROL_PROOFS[SELFCHECK_CONTROL]:
+            raise RuntimeError(f"the control proof of {SELFCHECK_CONTROL} has changed")
+        bad = (
+            f"import {entry['module']}\n\n"
+            f"theorem OMA.solution : type_of% @{entry['decl']} := by\n  exact Nat.le_refl\n"
+        )
+        results: dict[str, Any] = {}
+        self.selfcheck = results
+        for label, text, want in (
+            ("control", good.decode("utf-8"), VerdictStatus.PASS),
+            ("broken", bad, VerdictStatus.FAIL),
+        ):
+            run = await self.runner.check(entry["id"], text, timeout_s=SELFCHECK_TIMEOUT_S)
+            status, reason, _ = judge(
+                entry, run, timeout_s=SELFCHECK_TIMEOUT_S, memory_cap_mb=self.memory_cap_mb
+            )
+            results[label] = {
+                "status": status.value,
+                "reason": reason[:300],
+                "seconds": round(run.duration_s, 1),
+            }
+            if status != want:
+                raise RuntimeError(
+                    f"the {label} file got {status.value} ({reason[:300]}), expected {want.value}"
+                )
 
     def _control_entry(self) -> dict[str, Any]:
         catalog = json.loads((self.lts_root / "data" / "catalog.json").read_text(encoding="utf-8"))
@@ -340,6 +361,8 @@ class LtsAdapter(DomainAdapterBase):
     async def run(self, task: Task, config: Config, ctx: RunContext) -> Attempt:
         prover_config = FileProverConfig.from_values(config.values)
         task_entry(task)  # the task is the hashed one
+        # before the attempt's clock starts: the self-check is not the configuration's time
+        await self._ensure_checker()
         transcript = ctx.attempt_dir / "transcript.jsonl" if ctx.keep_artifacts else None
         outcome = await self.prover.prove(
             task.data,  # type: ignore[arg-type]
@@ -376,9 +399,18 @@ class LtsAdapter(DomainAdapterBase):
             )
         await self._ensure_checker()
         run = await self.runner.check(task.id, file, timeout_s=self.verify_timeout_s)
+        first_killed = None
+        if lean_was_killed(run):
+            # as LTS does (tools/batch_check.sh needs_solo_retry): once more, alone
+            first_killed = str((run.verdict or {}).get("reason"))
+            run = await self.runner.check(
+                task.id, file, timeout_s=self.verify_timeout_s, exclusive=True
+            )
         status, reason, details = judge(
             entry, run, timeout_s=self.verify_timeout_s, memory_cap_mb=self.memory_cap_mb
         )
+        if first_killed is not None:
+            details["solo_retry"] = {"first_reason": first_killed}
         details.update(
             file_present=True,
             file_sha256=hashlib.sha256(file.encode("utf-8")).hexdigest(),
@@ -427,9 +459,10 @@ class LtsAdapter(DomainAdapterBase):
     # ------------------------------------------------------------------ audit and provenance
 
     def audit_split(self, dev: list[Task], held_out_ids: Sequence[str]) -> list[str]:
-        """Leakage checks: no problem both dev and held-out; no held-out problem stated in a file
-        a dev prompt shows (formal-conjectures files often state several problems); no held-out
-        declaration in the prompts' fixed texts."""
+        """Leakage checks: no problem both dev and held-out; every held-out problem loads; no
+        held-out problem stated in a file a dev prompt shows (formal-conjectures files often
+        state several problems); no held-out declaration named anywhere in a dev prompt (its
+        source file, title or informal statement) or in the prompts' fixed texts."""
         problems: list[str] = []
         held = list(held_out_ids)
         overlap = sorted({task.id for task in dev} & set(held))
@@ -442,6 +475,10 @@ class LtsAdapter(DomainAdapterBase):
             if entry is None or entry.role != "held_out":
                 problems.append(f"{held_id} is not a held-out problem of {self.split_path}")
                 continue
+            try:
+                make_task(entry, self.fc_dir, {})
+            except (OSError, ValueError, KeyError) as exc:
+                problems.append(f"held-out {held_id} cannot be loaded: {exc}")
             held_files.setdefault(entry.entry["file"], held_id)
             decls[entry.entry["decl"]] = held_id
         for task in dev:
@@ -455,6 +492,11 @@ class LtsAdapter(DomainAdapterBase):
             for decl, pattern in patterns.items():
                 if pattern.search(text):
                     problems.append(f"held-out declaration {decl} appears in prompt text {label}")
+        for task in dev:
+            shown = prompts.problem_text(task.data) + "\n" + prompts.plan_text(task.data)
+            for decl, pattern in patterns.items():
+                if pattern.search(shown):
+                    problems.append(f"dev {task.id}'s prompt names held-out declaration {decl}")
         return problems
 
     def provenance(self) -> dict[str, Any]:
@@ -503,14 +545,17 @@ class LtsAdapter(DomainAdapterBase):
         """An upper bound on one attempt's spend (the core reserves it).
 
         Calls: per try, an optional planning call plus ``1 + feedback_rounds`` rounds of one call
-        each; at most ``max_calls_per_attempt`` in all. Each call is bounded as in the prover, with
-        a generous input bound: the context limit at 4 characters per token and up to 3 UTF-8
-        bytes per character, plus a whole previous output and a fixed allowance.
+        each; at most ``max_calls_per_attempt`` in all. Each call is bounded as in the prover (by
+        UTF-8 bytes): the largest problem request of the split, which is always sent whole, plus
+        everything else the context limit lets in at 4 characters per token and up to 4 bytes
+        per character, plus a whole previous output and a fixed allowance.
         """
         c = FileProverConfig.from_values(config.values)
         calls = c.retries * ((1 if c.planning else 0) + 1 + c.feedback_rounds)
         calls = min(calls, self.limits.max_calls_per_attempt)
-        input_bound = 12 * self.context_limit_tokens + self.max_tokens + 16_384
+        input_bound = (
+            self._largest_request + 16 * self.context_limit_tokens + self.max_tokens + 16_384
+        )
         per_call = pricing.worst_case_cost(
             self.model, input_tokens=input_bound, max_tokens=self.max_tokens
         )

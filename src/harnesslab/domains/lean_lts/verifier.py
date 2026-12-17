@@ -20,25 +20,46 @@ check.sh / limits      status          reason
 =====================  ==============  =====================================================
 accepted + consistent  PASS            the checker's reason; ``polarity`` proof or disproof
 rejected               FAIL            the checker's reason (lint, compile error, axioms...)
+rejected, Lean killed  UNVERIFIABLE    ``does not compile (exit N: killed)``: a signal (the
+                                       kernel's out-of-memory killer...), not the file; LTS
+                                       checks such files again, alone (``verify`` does too)
 fault                  UNVERIFIABLE    infrastructure (could not build, out of memory...)
 killed: time limit     UNVERIFIABLE    the outer limit, above check.sh's own 20 + 30 minutes
 killed: memory cap     UNVERIFIABLE    over the cap set for this machine
 no verdict / error     UNVERIFIABLE    check.sh wrote nothing, or could not start
+stuck                  UNVERIFIABLE    a process of the check could not be killed
 =====================  ==============  =====================================================
+
+LTS's own limits stay LTS's verdicts: ``timeout: over 30 minutes`` (Lean's run inside check.sh)
+is a rejection there, so it is a FAIL here.
 """
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from harnesslab.study.contract import VerdictStatus
 
+from . import prompts
 from .checker import CheckRun
 from .workspace import LTS_COMMIT
 
 CHECKER = f"lefttosolve tools/check.sh @ {LTS_COMMIT[:12]}"
 ACCEPTED_REASON = "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
 LOG_TAIL_CHARS = 4000
+# check.sh's reason when Lean died from a signal; LTS does not charge it to the file
+KILLED_REASON = re.compile(r"does not compile \(exit \d+: killed\)")
+
+
+def lean_was_killed(run: CheckRun) -> bool:
+    """Whether check.sh rejected the file only because Lean was killed by a signal."""
+    verdict = run.verdict or {}
+    return (
+        run.outcome == "verdict"
+        and verdict.get("verdict") == "rejected"
+        and KILLED_REASON.fullmatch(str(verdict.get("reason", ""))) is not None
+    )
 
 
 def consistency_problems(entry: dict[str, Any], verdict: dict[str, Any]) -> list[str]:
@@ -93,6 +114,12 @@ def judge(
         )
     if run.outcome == "error":
         return VerdictStatus.UNVERIFIABLE, f"the check could not start: {run.error}", details
+    if run.outcome == "stuck":
+        return (
+            VerdictStatus.UNVERIFIABLE,
+            "a process of the check survived every kill",
+            details,
+        )
     verdict = run.verdict
     if run.outcome != "verdict" or verdict is None:
         details["stderr_tail"] = run.stderr_tail[-1000:]
@@ -110,6 +137,12 @@ def judge(
         if key in verdict:
             details[key] = verdict[key]
     if value == "rejected":
+        if lean_was_killed(run):
+            return (
+                VerdictStatus.UNVERIFIABLE,
+                f"Lean was killed, not judged: {reason}",
+                details,
+            )
         return VerdictStatus.FAIL, reason or "rejected", details
     if value == "fault":
         return VerdictStatus.UNVERIFIABLE, f"LTS checker fault: {reason}", details
@@ -126,16 +159,18 @@ def judge(
     return VerdictStatus.PASS, reason, details
 
 
-def feedback_text(entry: dict[str, Any], run: CheckRun, *, limit: int = 3000) -> str:
+def feedback_text(entry: dict[str, Any], run: CheckRun) -> str:
     """What the prover is shown after a failed in-loop check: the checker's reason and the end
-    of its log, as a contributor would read them."""
+    of its log, as a contributor would read them (texts in :mod:`.prompts`)."""
     status, reason, details = judge(entry, run, timeout_s=0, memory_cap_mb=None)
     if run.outcome == "timeout":
-        reason = "the check did not finish in the time allowed for in-loop checks"
+        reason = prompts.FEEDBACK_TIMEOUT
     elif run.outcome == "memory":
-        reason = "the check used more memory than allowed"
-    text = f"Checker verdict: {details.get('lts_verdict') or status.value}. Reason: {reason}"
+        reason = prompts.FEEDBACK_MEMORY
+    text = prompts.FEEDBACK.format(
+        verdict=details.get("lts_verdict") or status.value, reason=reason
+    )
     log = str(details.get("log_tail") or "").strip()
     if log:
-        text += "\nLog (end):\n" + log[-limit:]
+        text += prompts.FEEDBACK_LOG.format(log=log[-prompts.FEEDBACK_LOG_CHARS :])
     return text

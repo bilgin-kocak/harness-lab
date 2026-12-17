@@ -14,12 +14,16 @@ What this module adds is resource control, which ``check.sh`` leaves to the mach
 * a memory cap: the anonymous resident memory of every process in the check's session is summed
   every half second, and the whole session is killed when it exceeds the cap (LTS checks run on GitHub
   runners; here several attempts share one machine);
-* at most ``workers`` checks at a time for the whole adapter;
+* killing means every process of the session, not one process group: check.sh starts Lake and
+  Lean under GNU ``timeout``, which puts them in process groups of their own. A check returns
+  only once its session is empty, so a killed check leaves no compiler running;
+* at most ``workers`` checks at a time for the whole adapter, and an ``exclusive`` check that
+  runs alone (LTS checks a file whose Lean was killed again, alone);
 * a scrubbed environment: ``PATH`` and the few variables Lean, Lake and git need, plus
   ``OMA_FC``. No API keys, tokens or proxy settings reach a process that compiles model output.
 
 A check killed by either limit has no verdict; :mod:`.verifier` decides what that means.
-:class:`FakeCheckRunner` returns scripted verdicts for tests.
+:class:`FakeCheckRunner` returns scripted verdicts for tests. The runner needs Linux (``/proc``).
 """
 
 from __future__ import annotations
@@ -45,6 +49,7 @@ PROBLEM_ID = re.compile(r"[A-Za-z0-9_.\-]+")
 _SAFE_PATH = re.compile(r"[A-Za-z0-9_./\-]+")
 _ENV_KEEP = ("HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "ELAN_HOME")
 POLL_S = 0.5
+REAP_S = 30.0  # how long to keep killing a session until it is empty
 
 
 @dataclass
@@ -52,7 +57,8 @@ class CheckRun:
     """One run of ``tools/check.sh``.
 
     ``outcome``: ``verdict`` (check.sh wrote a verdict), ``timeout`` or ``memory`` (killed by a
-    limit here), ``no_verdict`` (it exited without one), ``error`` (it could not start).
+    limit here), ``no_verdict`` (it exited without one), ``error`` (it could not start), ``stuck``
+    (a process of its session survived every kill).
     """
 
     outcome: str
@@ -60,7 +66,7 @@ class CheckRun:
     returncode: int | None = None
     duration_s: float = 0.0
     wait_s: float = 0.0
-    peak_rss_mb: float | None = None  # None: not measured (no /proc)
+    peak_rss_mb: float | None = None  # None: not measured
     stderr_tail: str = ""
     times: str = ""  # check.sh's own "check times: ..." line
     error: str = ""
@@ -69,12 +75,58 @@ class CheckRun:
 class CheckRunner(Protocol):
     """Checks one file as ``proofs/<problem_id>.lean``."""
 
-    async def check(self, problem_id: str, text: str, *, timeout_s: float) -> CheckRun: ...
+    async def check(
+        self, problem_id: str, text: str, *, timeout_s: float, exclusive: bool = False
+    ) -> CheckRun: ...
 
 
-def _kill_session(pid: int) -> None:
+def _session_of(pid_dir: str) -> tuple[int, bytes] | None:
+    """``(session id, state)`` of one ``/proc`` entry, or ``None`` if it is gone or unreadable."""
+    try:
+        with open(f"/proc/{pid_dir}/stat", "rb") as handle:
+            stat = handle.read()
+    except OSError:
+        return None
+    # after the command name, which may hold spaces and ')': state ppid pgrp session ...
+    fields = stat[stat.rfind(b")") + 2 :].split()
+    try:
+        return int(fields[3]), fields[0]
+    except (IndexError, ValueError):
+        return None
+
+
+def session_pids(sid: int) -> list[int]:
+    """The live processes of session ``sid`` (zombies hold no memory and are left out)."""
+    pids = []
+    for entry in os.scandir("/proc"):
+        if entry.name.isdigit():
+            found = _session_of(entry.name)
+            if found is not None and found[0] == sid and found[1] not in (b"Z", b"X"):
+                pids.append(int(entry.name))
+    return pids
+
+
+def _kill_session(sid: int) -> None:
+    """SIGKILL every process of session ``sid``, whatever its process group."""
     with contextlib.suppress(ProcessLookupError, PermissionError):
-        os.killpg(pid, signal.SIGKILL)
+        os.killpg(sid, signal.SIGKILL)
+    for pid in session_pids(sid):
+        with contextlib.suppress(ProcessLookupError, PermissionError):
+            os.kill(pid, signal.SIGKILL)
+
+
+async def reap_session(sid: int, *, within_s: float = REAP_S) -> bool:
+    """Kill session ``sid`` until no live process is left; ``False`` if some survived
+    ``within_s`` seconds. The session id stays reserved while any member lives, so it cannot
+    name another session meanwhile."""
+    deadline = time.monotonic() + within_s
+    while True:
+        _kill_session(sid)
+        if not session_pids(sid):
+            return True
+        if time.monotonic() > deadline:
+            return False
+        await asyncio.sleep(0.05)
 
 
 def session_rss_bytes(sid: int) -> int | None:
@@ -85,23 +137,19 @@ def session_rss_bytes(sid: int) -> int | None:
     maps them would count those shared, reclaimable pages again (a plain RSS sum read 8 GB for a
     check whose processes held far less of their own).
     """
-    proc = Path("/proc")
-    if not proc.is_dir():
+    if not Path("/proc").is_dir():
         return None
     total = 0
-    for entry in os.scandir(proc):
+    for entry in os.scandir("/proc"):
         if not entry.name.isdigit():
             continue
+        found = _session_of(entry.name)
+        if found is None or found[0] != sid:
+            continue
         try:
-            with open(f"/proc/{entry.name}/stat", "rb") as handle:
-                stat = handle.read()
-            fields = stat[stat.rfind(b")") + 2 :].split()
-            # after the command name: state ppid pgrp session ... (session is field 6)
-            if len(fields) < 4 or int(fields[3]) != sid:
-                continue
             with open(f"/proc/{entry.name}/status", "rb") as handle:
                 status = handle.read()
-        except (OSError, ValueError):
+        except OSError:
             continue
         for line in status.split(b"\n"):
             if line.startswith((b"RssAnon:", b"RssShmem:")):
@@ -127,7 +175,9 @@ async def run_check_process(
     """Run ``cmd`` in its own session under both limits.
 
     Returns ``(how, returncode, stderr, peak_rss_mb, seconds)`` with ``how`` one of ``exited``,
-    ``timeout`` and ``memory``. The whole session is killed on a limit or on cancellation.
+    ``timeout``, ``memory`` and ``stuck`` (a process of the session survived every kill). The
+    whole session is killed on a limit, on cancellation and after a normal exit, and the call
+    returns only once it is empty.
     """
     start = time.monotonic()
     proc = await asyncio.create_subprocess_exec(
@@ -168,15 +218,19 @@ async def run_check_process(
             await proc.wait()
     except BaseException:
         _kill_session(proc.pid)
+        with contextlib.suppress(BaseException):
+            await asyncio.shield(reap_session(proc.pid))
         raise
     finally:
         watcher.cancel()
         with contextlib.suppress(BaseException):
             await watcher
     # a session member left behind (check.sh exited, a child did not) goes too
-    _kill_session(proc.pid)
+    emptied = await reap_session(proc.pid)
     if capped:
         how = "memory"
+    if not emptied:
+        how = "stuck"
     stderr = err.decode("utf-8", errors="replace")
     return how, proc.returncode, stderr, peak, time.monotonic() - start
 
@@ -196,6 +250,10 @@ class CheckScriptRunner:
     ) -> None:
         if workers < 1:
             raise ValueError("lean_workers must be at least 1")
+        if not Path("/proc/self/stat").exists():
+            raise RuntimeError(
+                "the LTS checker runner needs Linux: its memory cap and its kills read /proc"
+            )
         self.lts_root = lts_root.resolve()
         self.fc_dir = fc_dir.resolve()
         self.lake = lake
@@ -205,19 +263,49 @@ class CheckScriptRunner:
         self._env = check_environment(lake, self.fc_dir)
         self._loop: asyncio.AbstractEventLoop | None = None
         self._slots: asyncio.Semaphore | None = None
+        self._alone: asyncio.Lock | None = None
+        self.running = 0  # checks running now (tests read it)
+        self.max_running = 0
 
-    def _semaphore(self) -> asyncio.Semaphore:
+    def _semaphore(self) -> tuple[asyncio.Semaphore, asyncio.Lock]:
         loop = asyncio.get_running_loop()
-        if self._slots is None or self._loop is not loop:
+        if self._slots is None or self._alone is None or self._loop is not loop:
             self._loop, self._slots = loop, asyncio.Semaphore(self.workers)
-        return self._slots
+            self._alone = asyncio.Lock()
+        return self._slots, self._alone
 
-    async def check(self, problem_id: str, text: str, *, timeout_s: float) -> CheckRun:
+    @contextlib.asynccontextmanager
+    async def _slot(self, exclusive: bool) -> Any:
+        """One of the ``workers`` slots, or all of them for an exclusive check."""
+        slots, alone = self._semaphore()
+        need = self.workers if exclusive else 1
+        taken = 0
+        try:
+            if exclusive:
+                async with alone:  # two exclusive checks never hold part of the slots each
+                    for _ in range(need):
+                        await slots.acquire()
+                        taken += 1
+            else:
+                await slots.acquire()
+                taken = 1
+            self.running += 1
+            self.max_running = max(self.max_running, self.running)
+            try:
+                yield
+            finally:
+                self.running -= 1
+        finally:
+            for _ in range(taken):
+                slots.release()
+
+    async def check(
+        self, problem_id: str, text: str, *, timeout_s: float, exclusive: bool = False
+    ) -> CheckRun:
         if not PROBLEM_ID.fullmatch(problem_id):
             return CheckRun(outcome="error", error=f"unsafe problem id {problem_id!r}")
-        slots = self._semaphore()
         queued = time.monotonic()
-        async with slots:
+        async with self._slot(exclusive):
             wait_s = time.monotonic() - queued
             tmp = Path(tempfile.mkdtemp(prefix="harnesslab-lts-", dir=self.tmp_root))
             try:
@@ -307,8 +395,12 @@ class FakeCheckRunner:
         self.default = default
         self.requests: list[dict[str, Any]] = []
 
-    async def check(self, problem_id: str, text: str, *, timeout_s: float) -> CheckRun:
-        self.requests.append({"problem_id": problem_id, "text": text, "timeout_s": timeout_s})
+    async def check(
+        self, problem_id: str, text: str, *, timeout_s: float, exclusive: bool = False
+    ) -> CheckRun:
+        self.requests.append(
+            {"problem_id": problem_id, "text": text, "timeout_s": timeout_s, "exclusive": exclusive}
+        )
         if self._script:
             item = self._script.pop(0)
         elif self.default is not None:

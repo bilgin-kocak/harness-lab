@@ -16,6 +16,9 @@ transcript. See the miniF2F prover's docstring for those rules.
 One attempt is up to ``retries`` tries; a try is an optional planning call, then up to
 ``1 + feedback_rounds`` rounds. A round's file is checked in-loop unless it is the very last round
 of the attempt; a pass ends the attempt with that file. The verifier checks the final file again.
+
+Time spent waiting for a free checker slot (other attempts' checks) is not the attempt's: its
+deadline moves by that wait, so whether an attempt is capped does not depend on the others.
 """
 
 from __future__ import annotations
@@ -96,10 +99,9 @@ class FileProver(Prover):
         checker: CheckRunner,
         limits: ProverLimits,
         context_limit_tokens: int,
-        before_check: Any = None,
     ) -> None:
         # the inherited miniF2F checker is not used: in-loop checks go to ``check_runner``
-        super().__init__(client=client, checker=None, limits=limits, before_lean=before_check)  # type: ignore[arg-type]
+        super().__init__(client=client, checker=None, limits=limits)  # type: ignore[arg-type]
         self.check_runner = checker
         self.context_limit_tokens = context_limit_tokens
 
@@ -129,6 +131,7 @@ class FileProver(Prover):
                     "verdict": (run.verdict or {}).get("verdict"),
                     "reason": str((run.verdict or {}).get("reason", ""))[:500],
                     "check_seconds": round(run.duration_s, 3),
+                    "wait_seconds": round(run.wait_s, 3),
                 }
                 state.inloop_passed = passed
                 if passed:
@@ -140,7 +143,7 @@ class FileProver(Prover):
         state.stop = "exhausted"
 
     async def _plan(self, state: _State, problem: Any, try_no: int) -> str | None:
-        messages = [{"role": "user", "content": prompts.problem_text(problem)}]
+        messages = [{"role": "user", "content": prompts.plan_text(problem)}]
         response = await self._call(
             state,
             kind="plan",
@@ -203,35 +206,36 @@ class FileProver(Prover):
             self._count_refusal(state, response)
             record["outcome"] = "refusal"
             category = response.stop_category or "unspecified"
-            return _RoundResult(None, "refusal", f"the reply was declined ({category}).")
+            note = prompts.ROUND_NOTES["refusal"].format(category=category)
+            return _RoundResult(None, "refusal", note)
         if response.stop_reason == "max_tokens":
             state.max_tokens_stops += 1
             record["outcome"] = "max_tokens"
-            return _RoundResult(None, "max_tokens", "the reply hit the output token limit.")
+            return _RoundResult(None, "max_tokens", prompts.ROUND_NOTES["max_tokens"])
         if response.stop_reason not in ("end_turn", "stop_sequence"):
             state.other_stops[str(response.stop_reason)] += 1
             record["outcome"] = f"stop:{response.stop_reason}"
-            return _RoundResult(
-                None, record["outcome"], f"the reply stopped early ({response.stop_reason})."
-            )
+            note = prompts.ROUND_NOTES["stop"].format(stop_reason=response.stop_reason)
+            return _RoundResult(None, record["outcome"], note)
         file = extract_file(response.text)
         if file is None:
             record["outcome"] = "no_file"
-            return _RoundResult(None, "no_file", "the reply had no ```lean code block.")
+            return _RoundResult(None, "no_file", prompts.ROUND_NOTES["no_file"])
         if len(file) > MAX_FILE_CHARS:
             record["outcome"] = "too_long"
-            return _RoundResult(None, "too_long", "the file was longer than 512 KiB.")
+            return _RoundResult(None, "too_long", prompts.ROUND_NOTES["too_long"])
         record.update(outcome="file", file=file[:20_000], file_sha256=_sha256(file))
         return _RoundResult(file, "file")
 
     async def _check(self, state: _State, problem: Any, file: str) -> CheckRun:
-        await self._lean_ready()
         remaining = state.remaining()
         if remaining <= 0:
             raise CapReached("time", f"{self.limits.max_attempt_seconds:g} s used")
         timeout = min(self.limits.inloop_timeout_s, remaining)
         run = await self.check_runner.check(problem["id"], file, timeout_s=timeout)
+        state.deadline += run.wait_s  # the queue is other attempts' time, not this one's
         state.lean_seconds += run.duration_s
+        state.lean_wait_seconds = getattr(state, "lean_wait_seconds", 0.0) + run.wait_s
         if run.outcome == "timeout" and timeout < self.limits.inloop_timeout_s:
             raise CapReached("time", f"{self.limits.max_attempt_seconds:g} s used")
         return run
@@ -281,6 +285,7 @@ class FileProver(Prover):
             "other_stops": dict(sorted(state.other_stops.items())),
             "api_errors": state.api_errors,
             "check_seconds": round(state.lean_seconds, 3),
+            "check_wait_seconds": round(getattr(state, "lean_wait_seconds", 0.0), 3),
             "api_seconds": round(state.api_seconds, 3),
             "worst_case_exceeded": state.worst_case_exceeded,
         }

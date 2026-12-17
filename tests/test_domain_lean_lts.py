@@ -6,11 +6,15 @@ layer, by a stub ``tools/check.sh`` written into a temporary LTS-shaped director
 
 from __future__ import annotations
 
+import asyncio
+import contextlib
+import dataclasses
 import hashlib
 import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -18,6 +22,7 @@ import pytest
 from harnesslab.domains.lean.llm import FakeLLMClient, fake_response
 from harnesslab.domains.lean_lts import create_adapter
 from harnesslab.domains.lean_lts import prompts as lts_prompts
+from harnesslab.domains.lean_lts import tasks as lts_tasks
 from harnesslab.domains.lean_lts.adapter import LtsAdapter
 from harnesslab.domains.lean_lts.checker import (
     CheckRun,
@@ -43,14 +48,25 @@ from harnesslab.domains.lean_lts.workspace import (
     inspect_workspace,
 )
 from harnesslab.study.contract import (
+    Attempt,
     AttemptStatus,
     Config,
     RunContext,
     VerdictStatus,
     VerifyContext,
 )
+from harnesslab.study.runner import HarnessError
 
 MODEL = "claude-opus-5-5"
+
+
+@pytest.fixture(autouse=True)
+def fixture_catalogue_is_not_pinned(monkeypatch):
+    """The fixture catalogue is not the pinned one: snapshots of it skip the data pins (one
+    test below puts them back)."""
+    monkeypatch.setattr(lts_tasks, "DATA_PINS", None)
+
+
 TOY = "FormalConjectures/Fixture/Toy.lean"
 TOY_SOURCE = (
     "import Mathlib\n\nnamespace Toy\n\n/-- One plus one is two. -/\n"
@@ -276,10 +292,13 @@ def test_a_changed_snapshot_or_entry_is_refused(tmp_path):
         load_split(split2)
 
 
-def test_value_problems_are_not_tasks_in_this_version(tmp_path):
-    adapter, _, _ = make_adapter(tmp_path, split_ids={"dev": ("Val.asks",), "held": ()})
+@pytest.mark.parametrize(
+    "split_ids",
+    [{"dev": ("Val.asks",), "held": ()}, {"dev": ("Toy.toy_true",), "held": ("Val.asks",)}],
+)
+def test_a_split_with_a_value_problem_is_refused_before_anything_runs(tmp_path, split_ids):
     with pytest.raises(ValueError, match="asks for a value"):
-        adapter.load_tasks(["Val.asks"])
+        make_adapter(tmp_path, split_ids=split_ids)
 
 
 def test_the_audit_finds_a_held_out_problem_shown_by_a_dev_prompt(tmp_path):
@@ -292,6 +311,87 @@ def test_the_audit_finds_a_held_out_problem_shown_by_a_dev_prompt(tmp_path):
     clean, _, _ = make_adapter(tmp_path / "clean")
     assert clean.audit_split(clean.load_tasks(["Toy.toy_true"]), ["Other.thm"]) == []
     assert clean.audit_split(clean.load_tasks(["Toy.toy_true"]), ["Toy.toy_true"])
+
+
+def test_the_audit_finds_a_held_out_declaration_named_in_a_dev_prompt(tmp_path):
+    adapter, _, _ = make_adapter(tmp_path)  # dev Toy.toy_true, held-out Other.thm
+    (dev,) = adapter.load_tasks(["Toy.toy_true"])
+    named = dev.model_copy(
+        update={"data": {**dev.data, "informal": "This follows from Other.thm, see there."}}
+    )
+    problems = adapter.audit_split([named], ["Other.thm"])
+    assert problems == ["dev Toy.toy_true's prompt names held-out declaration Other.thm"]
+    source = dev.model_copy(
+        update={"data": {**dev.data, "source": dev.data["source"] + "\n-- uses Other.thm\n"}}
+    )
+    assert adapter.audit_split([source], ["Other.thm"])
+
+
+def test_the_audit_finds_a_held_out_problem_that_no_longer_loads(tmp_path):
+    adapter, _, _ = make_adapter(tmp_path)
+    (tmp_path / "fc" / OTHER).write_text(OTHER_SOURCE + "-- edited\n", encoding="utf-8")
+    problems = adapter.audit_split(adapter.load_tasks(["Toy.toy_true"]), ["Other.thm"])
+    assert len(problems) == 1 and "held-out Other.thm cannot be loaded" in problems[0]
+
+
+def test_kinds_follow_lts_and_solved_problems_are_tagged():
+    assert lts_tasks.lts_kind({"id": "Erdos1.erdos_1", "kind": "open", "erdosState": "proved"}) == (
+        "known"
+    )
+    assert (
+        lts_tasks.lts_kind({"id": "E.x", "kind": "open", "erdosState": "solved (2020)"}) == "known"
+    )
+    assert lts_tasks.lts_kind({"id": "E.x", "kind": "open", "erdosState": "open"}) == "open"
+    variant = {"id": "Erdos1.variants.weak", "kind": "open", "erdosState": "proved"}
+    assert lts_tasks.lts_kind(variant) == "open"  # lint leaves variants alone
+    assert lts_tasks.lts_kind({"id": "W.x", "kind": "warmup"}) == "warmup"
+
+
+def test_a_problem_lts_had_solved_is_tagged(tmp_path):
+    lts, fc = make_workspace(tmp_path)
+    path, snapshot = make_split(tmp_path, lts, fc)
+    entries, _, _ = load_split(path)
+    entry = entries["Toy.toy_true"]
+    solved = lts_tasks.SplitEntry(entry.id, entry.role, {**entry.entry, "lts_proof_at_pin": True})
+    task = lts_tasks.make_task(solved, fc, {})
+    assert task.tags == ("dev", "warmup", "solved_on_lts")
+    assert "no proof or disproof is known" not in lts_prompts.KIND_TEXT["open"]
+
+
+def test_a_snapshot_needs_the_pinned_catalogue_and_a_split_checks_it(tmp_path, monkeypatch):
+    lts, fc = make_workspace(tmp_path)
+    monkeypatch.setattr(lts_tasks, "DATA_PINS", lts_tasks.DATA_PINS_PINNED)
+    with pytest.raises(ValueError, match="not the pinned checkouts"):
+        build_snapshot(lts, fc)
+    fixture_pins = {
+        "catalog_sha256": ("data/catalog.json", sha256_of(lts / "data" / "catalog.json")),
+        "placeholders_sha256": (
+            "data/placeholders.json",
+            sha256_of(lts / "data" / "placeholders.json"),
+        ),
+    }
+    monkeypatch.setattr(lts_tasks, "DATA_PINS", fixture_pins)
+    path, _ = make_split(tmp_path, lts, fc)
+    assert load_split(path)
+    other = {**fixture_pins, "catalog_sha256": ("data/catalog.json", "0" * 64)}
+    monkeypatch.setattr(lts_tasks, "DATA_PINS", other)
+    with pytest.raises(ValueError, match="catalog_sha256"):
+        load_split(path)
+
+
+def sha256_of(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_a_workspace_off_the_pins_is_refused(tmp_path):
+    lts, fc = make_workspace(tmp_path)
+    split, _ = make_split(tmp_path, lts, fc)
+    with pytest.raises(ValueError, match="lean-lts workspace: .*tools/check.sh is missing"):
+        create_adapter(
+            {"lts_root": str(lts), "fc_dir": str(fc), "split": str(split), "lake": "/usr/bin/true"},
+            tmp_path / "study",
+            client=FakeLLMClient([]),
+        )
 
 
 # --------------------------------------------------------------------------- the verdict
@@ -315,7 +415,15 @@ def _run(verdict=None, outcome="verdict", **kwargs):
         (_run(outcome="memory"), VerdictStatus.UNVERIFIABLE, "memory cap of 7000 MB"),
         (_run(outcome="no_verdict"), VerdictStatus.UNVERIFIABLE, "no verdict"),
         (_run(outcome="error", error="boom"), VerdictStatus.UNVERIFIABLE, "could not start"),
+        (_run(outcome="stuck"), VerdictStatus.UNVERIFIABLE, "survived every kill"),
         (_run({"verdict": "maybe"}), VerdictStatus.UNVERIFIABLE, "unknown verdict"),
+        (
+            _run(rejected("does not compile (exit 137: killed)")),
+            VerdictStatus.UNVERIFIABLE,
+            "Lean was killed",
+        ),
+        (_run(rejected("does not compile (exit 3)")), VerdictStatus.FAIL, "exit 3"),
+        (_run(rejected("timeout: over 30 minutes")), VerdictStatus.FAIL, "over 30 minutes"),
     ],
 )
 def test_the_verdict_mapping(run, status, reason):
@@ -403,24 +511,85 @@ async def test_the_runner_refuses_an_unsafe_problem_id(tmp_path):
     assert run.outcome == "error" and "unsafe problem id" in run.error
 
 
-async def test_a_check_over_the_time_limit_is_killed_with_its_children(tmp_path):
+def _alive(pid: int) -> bool:
+    """Whether ``pid`` runs (a zombie, killed and waiting to be reaped, does not)."""
+    try:
+        stat = Path(f"/proc/{pid}/stat").read_text()
+    except OSError:
+        return False
+    return stat[stat.rfind(")") + 2] not in "ZX"
+
+
+# check.sh runs Lake and Lean under GNU timeout, which moves them to a process group of their own
+# (setpgid): killing check.sh's group alone would leave them running.
+TIMEOUT_CHILD = """#!/usr/bin/env bash
+timeout 60 {command} &
+echo $! > "$OMA_FC/child"
+wait
+"""
+
+
+async def test_a_check_over_the_time_limit_is_killed_with_every_process_of_its_session(tmp_path):
     lts, fc = _stub_lts(
-        tmp_path, '#!/usr/bin/env bash\nsleep 30 &\necho $! > "$OMA_FC/child"\nwait\n'
+        tmp_path, TIMEOUT_CHILD.format(command=f"{sys.executable} -c 'import time; time.sleep(60)'")
     )
     runner = CheckScriptRunner(lts, fc, lake=Path("/usr/bin/true"), workers=1, memory_cap_mb=None)
+    started = time.monotonic()
     run = await runner.check("Toy.toy_true", GOOD_FILE, timeout_s=1)
+    # a survivor would hold check.sh's pipes open, and the check would wait for it
+    assert time.monotonic() - started < 15
     assert run.outcome == "timeout" and run.verdict is None
-    child = int((fc / "child").read_text())
-    assert not Path(f"/proc/{child}").exists() or "Z" in Path(f"/proc/{child}/stat").read_text()
+    child = int((fc / "child").read_text())  # GNU timeout, in its own process group
+    assert os.getpgid(child) != child if _alive(child) else True
+    assert not _alive(child)
+    assert not [
+        p for p in Path("/proc").iterdir() if p.name.isdigit() and _cmd_has(p, "time.sleep(60)")
+    ]
 
 
-@pytest.mark.skipif(not Path("/proc").is_dir(), reason="needs /proc")
-async def test_a_check_over_the_memory_cap_is_killed(tmp_path):
-    hog = f"{sys.executable} -c 'import time; b = bytearray(400 * 2**20); time.sleep(30)'"
-    lts, fc = _stub_lts(tmp_path, f"#!/usr/bin/env bash\n{hog}\n")
+def _cmd_has(proc: Path, needle: str) -> bool:
+    try:
+        return needle in (proc / "cmdline").read_bytes().decode(errors="replace") and _alive(
+            int(proc.name)
+        )
+    except OSError:
+        return False
+
+
+async def test_a_check_over_the_memory_cap_is_killed_with_every_process_of_its_session(tmp_path):
+    hog = f"{sys.executable} -c 'import time; b = bytearray(400 * 2**20); time.sleep(59)'"
+    lts, fc = _stub_lts(tmp_path, TIMEOUT_CHILD.format(command=hog))
     runner = CheckScriptRunner(lts, fc, lake=Path("/usr/bin/true"), workers=1, memory_cap_mb=100)
     run = await runner.check("Toy.toy_true", GOOD_FILE, timeout_s=20)
     assert run.outcome == "memory" and run.peak_rss_mb > 100 and run.duration_s < 15
+    assert not _alive(int((fc / "child").read_text()))
+    assert not [
+        p for p in Path("/proc").iterdir() if p.name.isdigit() and _cmd_has(p, "time.sleep(59)")
+    ]
+
+
+async def test_at_most_workers_checks_run_and_an_exclusive_check_runs_alone(tmp_path):
+    lts, fc = _stub_lts(tmp_path, STUB_CHECK.replace("echo 'check", "sleep 0.3\necho 'check"))
+    runner = CheckScriptRunner(lts, fc, lake=Path("/usr/bin/true"), workers=2, memory_cap_mb=None)
+    seen: list[tuple[bool, int]] = []
+    original = runner._slot
+
+    @contextlib.asynccontextmanager
+    async def watched(exclusive):
+        async with original(exclusive):
+            seen.append((exclusive, runner.running))
+            yield
+
+    runner._slot = watched
+    runs = await asyncio.gather(
+        *(
+            runner.check("Toy.toy_true", GOOD_FILE, timeout_s=30, exclusive=e)
+            for e in (False, False, True, False, False)
+        )
+    )
+    assert all(r.outcome == "verdict" for r in runs)
+    assert runner.max_running == 2
+    assert [running for exclusive, running in seen if exclusive] == [1]
 
 
 async def test_the_process_layer_reports_exit_without_verdict(tmp_path):
@@ -466,6 +635,15 @@ def test_the_prompts_carry_the_task_and_the_rules(tmp_path):
     assert "`Toy.toy_true`" in text and TOY_SOURCE.rstrip() in text
     assert "import FormalConjectures.Fixture.Toy" in text and "warm-up" in text
     assert "double-quote" in lts_prompts.SYSTEM and "OMA.disproof" in lts_prompts.SYSTEM
+
+
+def test_every_fixed_text_the_model_sees_is_hashed():
+    texts = lts_prompts.static_texts()
+    for note in lts_prompts.ROUND_NOTES.values():
+        assert note in texts["round_notes"]
+    for text in (lts_prompts.FEEDBACK, lts_prompts.FEEDBACK_TIMEOUT, lts_prompts.FEEDBACK_MEMORY):
+        assert text in texts["feedback"]
+    assert texts["plan_request"] == lts_prompts.PLAN_REQUEST
 
 
 def test_the_config_knobs_are_validated():
@@ -530,7 +708,23 @@ async def test_planning_adds_a_call_and_the_plan_reaches_the_round(tmp_path):
     attempt = await adapter.run(task, config, run_ctx(tmp_path))
     assert attempt.usage.llm_calls == 2
     assert client.requests[0]["system"] == lts_prompts.PLANNER_SYSTEM
+    plan_request = client.requests[0]["messages"][0]["content"]
+    assert plan_request.endswith(lts_prompts.PLAN_REQUEST)
+    assert "Write a complete Lean 4 file" not in plan_request  # a plan, not a file
     assert "Use norm_num." in client.requests[1]["messages"][0]["content"]
+    assert "Write a complete Lean 4 file" in client.requests[1]["messages"][0]["content"]
+
+
+async def test_a_refused_plan_is_counted_and_the_try_goes_on_without_it(tmp_path):
+    refusal = fake_response("", stop_reason="refusal", refusal_category="cyber")
+    adapter, client, _ = make_adapter(tmp_path, script=[refusal, file_reply(GOOD_FILE)])
+    (task,) = adapter.load_tasks(["Toy.toy_true"])
+    config = Config(values={"planning": True, "feedback_rounds": 0, "retries": 1})
+    attempt = await adapter.run(task, config, run_ctx(tmp_path))
+    assert attempt.status == AttemptStatus.COMPLETED and attempt.output["file"] == GOOD_FILE
+    assert attempt.details["refusals"] == {"count": 1, "categories": {"cyber": 1}}
+    assert attempt.details["plans"][0]["stop_reason"] == "refusal"
+    assert "An informal plan" not in client.requests[1]["messages"][0]["content"]
 
 
 async def test_refusals_are_counted_and_an_all_refusal_attempt_is_refused(tmp_path):
@@ -588,6 +782,60 @@ async def test_an_in_loop_timeout_is_feedback_not_a_crash(tmp_path):
     assert attempt.details["rounds"][0]["inloop"]["outcome"] == "timeout"
 
 
+class _QueuedRunner(FakeCheckRunner):
+    """Each check first waits ``queue_s`` for a slot, as behind other attempts' checks."""
+
+    queue_s = 0.6
+
+    async def check(self, problem_id, text, *, timeout_s, exclusive=False):
+        await asyncio.sleep(self.queue_s)
+        run = await super().check(problem_id, text, timeout_s=timeout_s, exclusive=exclusive)
+        return dataclasses.replace(run, wait_s=self.queue_s)
+
+
+async def test_waiting_for_a_checker_slot_does_not_use_the_attempt_s_time(tmp_path):
+    lts, fc = make_workspace(tmp_path)
+    split, _ = make_split(tmp_path, lts, fc)
+    client = FakeLLMClient([file_reply(GOOD_FILE), file_reply(GOOD_FILE)])
+    adapter = create_adapter(
+        {
+            "lts_root": str(lts),
+            "fc_dir": str(fc),
+            "split": str(split),
+            "selfcheck": False,
+            "max_attempt_seconds": 0.5,  # less than the wait for the slot
+        },
+        tmp_path / "study",
+        client=client,
+        runner=_QueuedRunner([rejected()]),
+    )
+    (task,) = adapter.load_tasks(["Toy.toy_true"])
+    attempt = await adapter.run(task, adapter.baseline_config(), run_ctx(tmp_path))
+    assert attempt.status == AttemptStatus.COMPLETED and len(client.requests) == 2
+    assert attempt.details["rounds"][0]["inloop"]["wait_seconds"] == 0.6
+    assert attempt.details["check_wait_seconds"] == 0.6
+
+
+async def test_a_file_whose_lean_was_killed_is_checked_again_alone(tmp_path):
+    killed = rejected("does not compile (exit 137: killed)")
+    adapter, _, runner = make_adapter(
+        tmp_path, script=[file_reply(GOOD_FILE)], checks=[killed, accepted()]
+    )
+    (task,) = adapter.load_tasks(["Toy.toy_true"])
+    config = Config(values={"planning": False, "feedback_rounds": 0, "retries": 1})
+    attempt = await adapter.run(task, config, run_ctx(tmp_path))
+    verdict = await adapter.verify(task, attempt, verify_ctx(tmp_path))
+    assert verdict.status == VerdictStatus.PASS
+    assert [r["exclusive"] for r in runner.requests] == [False, True]
+    assert verdict.details["solo_retry"]["first_reason"] == "does not compile (exit 137: killed)"
+    again, _, _ = make_adapter(
+        tmp_path / "again", script=[file_reply(GOOD_FILE)], checks=[killed, killed]
+    )
+    attempt = await again.run(task, config, run_ctx(tmp_path))
+    verdict = await again.verify(task, attempt, verify_ctx(tmp_path))
+    assert verdict.status == VerdictStatus.UNVERIFIABLE and "Lean was killed" in verdict.reason
+
+
 # --------------------------------------------------------------------------- cost bound, provenance
 
 
@@ -602,6 +850,32 @@ def test_the_cost_bound_counts_calls_per_config(tmp_path):
     assert capped.max_attempt_cost_usd(
         Config(values={"planning": True, "feedback_rounds": 3, "retries": 2})
     ) == pytest.approx(base / 2 * 3)
+
+
+async def test_the_cost_bound_covers_a_problem_larger_than_the_context_limit(tmp_path):
+    lts, fc = make_workspace(tmp_path)
+    big = TOY_SOURCE + "\n/-\n" + "A long docstring. " * 4000 + "\n-/\n"  # ~72,000 chars
+    (fc / TOY).write_text(big, encoding="utf-8")
+    split, _ = make_split(tmp_path, lts, fc)
+    client = FakeLLMClient([file_reply(GOOD_FILE)], max_tokens=64)
+    adapter = create_adapter(
+        {
+            "lts_root": str(lts),
+            "fc_dir": str(fc),
+            "split": str(split),
+            "selfcheck": False,
+            "context_limit_tokens": 1,  # the problem alone is far over the limit
+            "max_tokens": 64,
+        },
+        tmp_path / "study",
+        client=client,
+        runner=FakeCheckRunner([]),
+    )
+    (task,) = adapter.load_tasks(["Toy.toy_true"])
+    config = Config(values={"planning": False, "feedback_rounds": 0, "retries": 1})
+    bound = adapter.max_attempt_cost_usd(config)
+    attempt = await adapter.run(task, config, run_ctx(tmp_path, cost_limit=bound))
+    assert attempt.status == AttemptStatus.COMPLETED and len(client.requests) == 1
 
 
 def test_the_provenance_pins_the_checker_and_holds_no_paths(tmp_path):
@@ -658,30 +932,32 @@ async def test_the_self_check_runs_once_before_the_first_check(tmp_path, monkeyp
     [
         [rejected("lint: missing")],  # the control does not pass
         [accepted(), accepted()],  # the broken file passes
-        [CheckRun(outcome="memory")],  # the control cannot be checked
+        [CheckRun(outcome="memory"), accepted(), rejected()],  # the control cannot be checked
     ],
 )
-async def test_a_failed_self_check_stops_before_any_verdict(tmp_path, monkeypatch, checks):
-    adapter, _, _ = _with_control(tmp_path, monkeypatch, checks)
+async def test_a_failed_self_check_stops_the_study_for_good(tmp_path, monkeypatch, checks):
+    adapter, client, runner = _with_control(tmp_path, monkeypatch, checks)
     (task,) = adapter.load_tasks(["Toy.toy_true"])
-    attempt = await adapter.run(
-        task,
-        Config(values={"planning": False, "feedback_rounds": 0, "retries": 1}),
-        run_ctx(tmp_path),
+    for _ in range(2):  # the first failure is final: no second self-check, no model call
+        with pytest.raises(HarnessError, match="self-check failed"):
+            await adapter.run(task, adapter.baseline_config(), run_ctx(tmp_path))
+    used = len(runner.requests)
+    attempt = Attempt(
+        task_id=task.id,
+        config_hash=adapter.baseline_config().config_hash,
+        repetition=0,
+        status=AttemptStatus.ERROR,
+        output={"file": GOOD_FILE},
     )
-    with pytest.raises(RuntimeError, match="self-check failed"):
+    with pytest.raises(HarnessError, match="self-check failed"):
         await adapter.verify(task, attempt, verify_ctx(tmp_path))
+    assert client.requests == [] and len(runner.requests) == used
 
 
 async def test_a_changed_control_proof_stops_the_self_check(tmp_path, monkeypatch):
-    adapter, _, runner = _with_control(tmp_path, monkeypatch, [])
+    adapter, client, runner = _with_control(tmp_path, monkeypatch, [])
     (tmp_path / "lts" / "proofs" / "Toy.toy_true.lean").write_text("changed\n", encoding="utf-8")
     (task,) = adapter.load_tasks(["Toy.toy_true"])
-    attempt = await adapter.run(
-        task,
-        Config(values={"planning": False, "feedback_rounds": 0, "retries": 1}),
-        run_ctx(tmp_path),
-    )
-    with pytest.raises(RuntimeError, match="has changed"):
-        await adapter.verify(task, attempt, verify_ctx(tmp_path))
-    assert runner.requests == []
+    with pytest.raises(HarnessError, match="has changed"):
+        await adapter.run(task, adapter.baseline_config(), run_ctx(tmp_path))
+    assert runner.requests == [] and client.requests == []

@@ -1,0 +1,127 @@
+{
+  "configs": [
+    {
+      "config_hash": "16a8a5df5ff3fcbea13d08692ef66e7bbb4e71ac889d5094281fc9ced44daa0d",
+      "label": "smoke:planning=false,feedback_rounds=1,retries=1",
+      "values": {
+        "feedback_rounds": 1,
+        "planning": false,
+        "retries": 1
+      }
+    },
+    {
+      "config_hash": "e1e88000ee9a432f123bd1da043b93408cfafed1160909ef3b118d6ea51bfad2",
+      "label": "smoke:planning=true,feedback_rounds=0,retries=1",
+      "values": {
+        "feedback_rounds": 0,
+        "planning": true,
+        "retries": 1
+      }
+    },
+    {
+      "config_hash": "78a7c74177f358ca1a4f9527531615d2ec88c598faa8d910c7430ac6b1d729ef",
+      "label": "smoke:planning=false,feedback_rounds=3,retries=2",
+      "values": {
+        "feedback_rounds": 3,
+        "planning": false,
+        "retries": 2
+      }
+    },
+    {
+      "config_hash": "acf1ae6ff1c74597b322bbfdc9aab1665a585ea6160fba00113811f64e7e962d",
+      "label": "smoke:planning=false,feedback_rounds=1,retries=2",
+      "values": {
+        "feedback_rounds": 1,
+        "planning": false,
+        "retries": 2
+      }
+    },
+    {
+      "config_hash": "dd5d63b71353cfe257f93fba3d187daaadcebbbedda622b735fe946ecf40b82e",
+      "label": "smoke:planning=true,feedback_rounds=3,retries=1",
+      "values": {
+        "feedback_rounds": 3,
+        "planning": true,
+        "retries": 1
+      }
+    },
+    {
+      "config_hash": "f001a949d23b35fd62a95835e04971cd9ded55ec040ab2d60a18c508108a18c5",
+      "label": "smoke:planning=false,feedback_rounds=0,retries=2",
+      "values": {
+        "feedback_rounds": 0,
+        "planning": false,
+        "retries": 2
+      }
+    },
+    {
+      "config_hash": "1e768bbda92ed68bfbd31129f974e925dc518f8bd33a877975bd3b6664e1b180",
+      "label": "smoke:planning=true,feedback_rounds=1,retries=1",
+      "values": {
+        "feedback_rounds": 1,
+        "planning": true,
+        "retries": 1
+      }
+    },
+    {
+      "config_hash": "cd3f54e4a247f977a1de998fa31d0f6371e695767fce7576af6ed1cfaed4df05",
+      "label": "smoke:planning=true,feedback_rounds=3,retries=2",
+      "values": {
+        "feedback_rounds": 3,
+        "planning": true,
+        "retries": 2
+      }
+    },
+    {
+      "config_hash": "8ad01f9b6df6f476153a19afbb598184a443a0069ef6e18c129de6a6db3078a7",
+      "label": "smoke:planning=false,feedback_rounds=3,retries=1",
+      "values": {
+        "feedback_rounds": 3,
+        "planning": false,
+        "retries": 1
+      }
+    },
+    {
+      "config_hash": "4bd9fbb4a01f40a973a9b2914c34eca8f4cb3a698d20f6eef6481a95a8599912",
+      "label": "smoke:planning=false,feedback_rounds=0,retries=1",
+      "values": {
+        "feedback_rounds": 0,
+        "planning": false,
+        "retries": 1
+      }
+    },
+    {
+      "config_hash": "8073fd03e37ef943147a20ae92d7626d02dde96dc5c80fdd5f2b1ae8c3212cef",
+      "label": "smoke:planning=true,feedback_rounds=0,retries=2",
+      "values": {
+        "feedback_rounds": 0,
+        "planning": true,
+        "retries": 2
+      }
+    },
+    {
+      "config_hash": "1a02a4462b8fc7d3ee82116c091fbcdca8dd9aa4111993097602ef574bfc9e07",
+      "label": "smoke:planning=true,feedback_rounds=1,retries=2",
+      "values": {
+        "feedback_rounds": 1,
+        "planning": true,
+        "retries": 2
+      }
+    }
+  ],
+  "created_at": "2026-12-19T09:42:21+00:00",
+  "decision": "run",
+  "kind": "grid",
+  "note": "",
+  "phase": "smoke",
+  "repetition_starts": {},
+  "repetitions": 1,
+  "stage": "smoke",
+  "stage_sha256": "f4967866700c350fb2cb2ca9fd2a88e2d652fbf1226712a7b34e1339ee06d220",
+  "stage_sha256_of": "written",
+  "tasks": [
+    "Erdos701.erdos_701",
+    "MaximalPrimeGap.infinite_maximalPrimeGapIndex",
+    "Erdos785.erdos_785.variants.chen_fang"
+  ]
+}

@@ -43,6 +43,8 @@ holds what is needed to follow the run without them.
 ## Owner approvals
 
 - 2026-12-19: the smoke test, `CAP_USD=3`.
+- 2026-12-19, after G1: the search (grid and confirm) as registered, `CAP_USD=20` (the total
+  for all phases so far, the smoke's $0.30 included).
 
 ## Stages
 

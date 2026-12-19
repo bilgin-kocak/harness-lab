@@ -1,7 +1,8 @@
 """G1 checks on the smoke records (REGISTRATION.md section 10). Prints ids and numbers only.
 
 Usage: python -I studies/2026-12-lts-search-haiku/g1_check.py studies/2026-12-lts-search-haiku \
-    [<phase directory> <stage>]  (default: smoke smoke; the search: dev grid, dev confirm)
+    [<phase directory> <stage>]  (default: smoke smoke; the search: dev grid, dev confirm;
+    held-out: held_out held_out, planned from freeze.json and split.json)
 
 Written after the registration, for gate G1; it only reads the records and the stage plan. Per
 record it checks that the configuration matches the plan, that no attempt used more rounds than
@@ -28,7 +29,22 @@ def rows(p: Path) -> list[dict]:
     return [json.loads(x) for x in p.read_bytes().split(b"\n") if x.strip()]
 
 
-plan = json.loads((S / PHASE / "plans" / f"{STAGE}.json").read_text())
+plan_file = S / PHASE / "plans" / f"{STAGE}.json"
+if plan_file.exists():
+    plan = json.loads(plan_file.read_text())
+else:
+    # The held-out phase writes no plan file: its plan is the freeze's two configurations on the
+    # split's held-out problems.
+    freeze = json.loads((S / "freeze.json").read_text())
+    split = json.loads((S / "split.json").read_text())
+    plan = {
+        "configs": [
+            {"config_hash": freeze[k]["config_hash"], "values": freeze[k]["config"]}
+            for k in ("frozen", "baseline")
+        ],
+        "tasks": [e["id"] for e in split[PHASE]],
+        "repetitions": int(freeze["held_out_spec"]["repetitions"]),
+    }
 recs = [r for r in rows(S / PHASE / "attempts.jsonl") if r.get("stage") == STAGE]
 res = rows(S / PHASE / "reservations.jsonl")
 values = {c["config_hash"]: c["values"] for c in plan.get("configs", [])}
@@ -99,8 +115,17 @@ if laps:
         f"final-check build laps: n {len(laps)}, max {max(laps):.1f} s, over 30 s: "
         f"{sum(x > 30 for x in laps)}"
     )
-done = {(r["task_id"], r["config_hash"]) for r in recs if not r.get("harness_error")}
-planned = {(t_, h) for t_ in plan.get("tasks", []) for h in values}
+done = {
+    (r["task_id"], r["config_hash"], r["repetition"]) for r in recs if not r.get("harness_error")
+}
+n_reps = int(plan.get("repetitions", 1))
+starts = plan.get("repetition_starts") or {}
+planned = {
+    (t_, h, k)
+    for t_ in plan.get("tasks", [])
+    for h in values
+    for k in range(int(starts.get(f"{h}|{t_}", 0)), int(starts.get(f"{h}|{t_}", 0)) + n_reps)
+}
 print("planned cells without a valid record:", len(planned - done))
 print("problems:", len(problems))
 for x in problems:

@@ -150,3 +150,25 @@ holds what is needed to follow the run without them.
     acceptances are on 3 warm-up problems.
   - The checkpoint's reading of "the projection" is recorded as `DEVIATIONS.md` D1.
 - The confirm plan was committed before the freeze, so the freeze's recorded commit holds it.
+
+## Freeze
+
+- 2026-12-19 14:31 UTC: `study freeze --yes` froze planning on, 3 feedback rounds, 1 try
+  (`dd5d63b71353`), against the baseline (planning off, 1 feedback round, 1 try). `freeze.json`
+  sha256 `7b2d31f5523a6e640bc9d77a91c4b1fc62d712164ca3c4847a34f9b814c5f4f6`, `git_head`
+  `1360c9d`; committed in `1942607` and pushed before any held-out call.
+- The ranking it applied (the 4 confirmed configurations, 3 repetitions, 144 attempts each):
+
+  | Configuration | Accepted | Rate | $/attempt | $/accepted |
+  |---|---|---|---|---|
+  | planning, 3 feedback rounds, 1 try (frozen) | 10 | 0.0694 | 0.0155 | 0.2236 |
+  | planning, 1 feedback round, 2 tries | 8 | 0.0556 | 0.0189 | 0.3399 |
+  | baseline | 7 | 0.0486 | 0.0084 | 0.1724 |
+  | planning, no feedback, 1 try | 6 | 0.0417 | 0.0058 | 0.1394 |
+
+  Within 2 points of the best rate only the second configuration, dearer per accepted proof.
+- Held-out projection for the frozen configuration (`project_cost.py --phase dev`, all dev
+  records): $11.48 central (3.1 h), $61.80 pessimistic (each arm at its dearest dev problem's
+  cost times 1.25 on every problem). At the two arms' dev means, 480 attempts each cost $11.47;
+  at 1.5 times, $17.20. Charged so far: $13.31.
+- The held-out phase waits for the owner's approval and cap.

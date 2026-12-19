@@ -1,6 +1,7 @@
 """G1 checks on the smoke records (REGISTRATION.md section 10). Prints ids and numbers only.
 
-Usage: python -I studies/2026-12-lts-search-haiku/g1_check.py studies/2026-12-lts-search-haiku
+Usage: python -I studies/2026-12-lts-search-haiku/g1_check.py studies/2026-12-lts-search-haiku \
+    [<phase directory> <stage>]  (default: smoke smoke; the search: dev grid, dev confirm)
 
 Written after the registration, for gate G1; it only reads the records and the stage plan. Per
 record it checks that the configuration matches the plan, that no attempt used more rounds than
@@ -16,6 +17,7 @@ from collections import Counter
 from pathlib import Path
 
 S = Path(sys.argv[1])
+PHASE, STAGE = (sys.argv[2], sys.argv[3]) if len(sys.argv) > 3 else ("smoke", "smoke")
 MODEL = "claude-haiku-5-5"
 BUILD_LAP = re.compile(r"\bbuild=([0-9]+(?:\.[0-9]+)?)")
 
@@ -26,9 +28,9 @@ def rows(p: Path) -> list[dict]:
     return [json.loads(x) for x in p.read_bytes().split(b"\n") if x.strip()]
 
 
-recs = rows(S / "smoke" / "attempts.jsonl")
-res = rows(S / "smoke" / "reservations.jsonl")
-plan = json.loads((S / "smoke" / "plans" / "smoke.json").read_text())
+plan = json.loads((S / PHASE / "plans" / f"{STAGE}.json").read_text())
+recs = [r for r in rows(S / PHASE / "attempts.jsonl") if r.get("stage") == STAGE]
+res = rows(S / PHASE / "reservations.jsonl")
 values = {c["config_hash"]: c["values"] for c in plan.get("configs", [])}
 print(
     f"records {len(recs)}, reservations {len(res)}, planned configs {len(values)}, "

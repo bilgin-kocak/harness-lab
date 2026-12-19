@@ -51,6 +51,7 @@ holds what is needed to follow the run without them.
 | Stage | Code commit | Started | Command | Result |
 |---|---|---|---|---|
 | smoke | `022e766` | 2026-12-19 09:42 UTC | `run_phase.sh smoke` (`CAP_USD=3`) | 36 of 36 cells, valid records, no harness error; 11 accepted (all on the warm-up problem); charged $0.2995; ended 09:50 UTC |
+| grid | `d6de90a` | 2026-12-19 10:06 UTC | `run_phase.sh grid` (`CAP_USD=20`) | 576 of 576 cells, valid records, no harness error; 26 accepted, on 4 problems; charged $8.3560; ended 12:29 UTC |
 
 ## Smoke test (G1)
 
@@ -90,3 +91,31 @@ holds what is needed to follow the run without them.
   These figures are far below the design projection (section 12), mainly because rounds without
   a file make no Lean check and cost little. Dev problems on which the model writes files will
   cost more per attempt than the smoke's mean.
+
+## Grid stage and checkpoint
+
+- The machine had restarted again before the run; the `.olean` files were read into the file
+  cache again (7 s). The sentinel passed before (10:04 UTC) and after (12:29 UTC) the run; the
+  watchdog never objected.
+- Checks on the grid records (`g1_check.py . dev grid`): every configuration as planned; no
+  harness error, no refusal; 183 `max_tokens` stops (counted as rounds without a file); all 2,377
+  calls served by `claude-haiku-5-5`; every final check that built has a build lap of at most
+  6.3 s. One final check has no build lap: its file was rejected by the lint (`sorry`) before any
+  build.
+- Rounds: 1,709 without a file, 183 stopped at `max_tokens`, 59 with a file. On the 5 open
+  problems no round gave a file (210 rounds). On the 39 known problems 16 rounds gave a file.
+- Accepted: 26 attempts on 4 problems, 3 warm-up problems and 1 known problem
+  (`Erdos507.erdos_507.variants.upper_trivial`, once). All 4 have merged proofs on LTS. No
+  unverifiable verdict.
+- Checkpoint (`project_cost.py --phase dev`, then the protocol's own ranking, read-only): the
+  confirm stage will run planning with 3 feedback rounds and 1 try, planning with 1 feedback
+  round and 2 tries, planning with no feedback and 1 try, and the baseline. Charged so far
+  $8.66.
+  - This set at its grid means costs about $4.70 for the confirm stage ($7.05 at 1.5 times), so
+    about $13.40 to $15.70 in all: under the approved $20.
+  - `project_cost.py`'s pessimistic figure for the confirm stage is $29.25: the 3 dearest
+    feasible configurations, each at its dearest problem's cost times 1.25 on every problem.
+    The confirm stage repeats the same 48 problems, so this bound was not taken as the
+    projection. The watchdog stops the run at $20 in any case; a stopped confirm stage would
+    leave planned cells without a record and the freeze could not run (gate G2).
+  - The confirm stage runs under the approved cap.

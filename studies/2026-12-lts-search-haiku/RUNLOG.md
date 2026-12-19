@@ -52,6 +52,7 @@ holds what is needed to follow the run without them.
 |---|---|---|---|---|
 | smoke | `022e766` | 2026-12-19 09:42 UTC | `run_phase.sh smoke` (`CAP_USD=3`) | 36 of 36 cells, valid records, no harness error; 11 accepted (all on the warm-up problem); charged $0.2995; ended 09:50 UTC |
 | grid | `d6de90a` | 2026-12-19 10:06 UTC | `run_phase.sh grid` (`CAP_USD=20`) | 576 of 576 cells, valid records, no harness error; 26 accepted, on 4 problems; charged $8.3560; ended 12:29 UTC |
+| confirm | `89ca2cd` | 2026-12-19 12:35 UTC | `run_phase.sh confirm` (`CAP_USD=20`) | 384 of 384 cells, valid records, no harness error; 20 accepted, on 4 problems; charged $4.6526; ended 13:55 UTC |
 
 ## Smoke test (G1)
 
@@ -119,3 +120,33 @@ holds what is needed to follow the run without them.
     projection. The watchdog stops the run at $20 in any case; a stopped confirm stage would
     leave planned cells without a record and the freeze could not run (gate G2).
   - The confirm stage runs under the approved cap.
+
+## Confirm stage and gate G2
+
+- The sentinel passed before (12:33 UTC) and after (13:55 UTC) the run; one run, exit 0, no
+  watchdog stop, no reservation left without a record.
+- Checks (`g1_check.py . dev confirm`): every configuration as planned; no harness error, no
+  refusal; 98 `max_tokens` stops; all 1,408 calls served by `claude-haiku-5-5`; build laps at
+  most 5.8 s.
+- The confirm stage ran the 4 configurations the protocol chose from the grid: planning with 3
+  feedback rounds and 1 try, planning with 1 feedback round and 2 tries, planning with no
+  feedback and 1 try, and the baseline. Charged in all (smoke, grid, confirm): $13.3081.
+- Held-out re-projection the checkpoint asks for (from the grid's records, `project_cost.py
+  --phase dev`): if the configuration later frozen is frozen, $11.47 central (3.0 h) and $62.44
+  pessimistic.
+- Gate G2 (`analyze.py`, exit 0): "S2 does not apply: 5 of 48 dev problems were ever accepted";
+  no planned dev cell without a valid record; "the freeze may run. Nothing written."
+- Independent verification before the freeze (3 checkers, 3 adversarial verifiers and a critic,
+  each recomputing from the raw records; read-only). No finding blocks the freeze:
+  - all 996 paid records complete and consistent; every call's cost recomputes exactly from its
+    usage; no dangling reservation; no call reached the long-prompt tier;
+  - the confirm set and the freeze ranking reproduce, by independent code and by the
+    protocol's own;
+  - all 57 accepted verdicts are consistent LTS acceptances; every accepted problem has a
+    merged LTS proof of the same polarity, so none is a new result;
+  - what the owner should know (major, not blocking): S2 is avoided with no margin (two of the
+    5 problems rest on one accepted attempt each); freezing rather than keeping the baseline (S1)
+    turns on one attempt (the baseline is 0.0008 below the 2-point band); 44 of the 46 dev
+    acceptances are on 3 warm-up problems.
+  - The checkpoint's reading of "the projection" is recorded as `DEVIATIONS.md` D1.
+- The confirm plan was committed before the freeze, so the freeze's recorded commit holds it.

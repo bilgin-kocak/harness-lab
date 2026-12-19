@@ -164,7 +164,7 @@ holds what is needed to follow the run without them.
   | planning, 3 feedback rounds, 1 try (frozen) | 10 | 0.0694 | 0.0155 | 0.2236 |
   | planning, 1 feedback round, 2 tries | 8 | 0.0556 | 0.0189 | 0.3399 |
   | baseline | 7 | 0.0486 | 0.0084 | 0.1724 |
-  | planning, no feedback, 1 try | 6 | 0.0417 | 0.0058 | 0.1394 |
+  | planning, no feedback, 1 try | 6 | 0.0417 | 0.0058 | 0.1399 |
 
   Within 2 points of the best rate only the second configuration, dearer per accepted proof.
 - Held-out projection for the frozen configuration (`project_cost.py --phase dev`, all dev

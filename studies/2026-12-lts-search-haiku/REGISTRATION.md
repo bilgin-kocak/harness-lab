@@ -1,8 +1,8 @@
 # Pre-registration: does a configuration chosen by a registered search hold up on fresh Left to Solve problems, and what does an accepted proof cost? Claude Haiku 5.5, lean-lts adapter v1
 
-- **Status: draft, not registered.** The registration will be the commit that sets this line to
-  "registered", with the date, and fills in section 16's hashes. That commit comes before any
-  paid call of this study. `RUNLOG.md` records its hash in the next commit.
+- **Status: registered, 2026-12-19.** The registration is the commit that set this line and
+  filled in section 16's hashes, before any paid call of this study. `RUNLOG.md` records its
+  hash.
 - **Author:** Bilgin Kocak (ORCID 0000-0002-8240-5604). No affiliation.
 - **Calls made:** none.
 
@@ -621,16 +621,74 @@ Paid phases run only under `run_phase.sh` (`RUNBOOK.md`).
 
 ## 16. Files and hashes
 
-[To be filled in at registration: the SHA-256 of `study.yaml`, `split.json`, `snapshot.json`,
-`refs.json`, `refcheck.json`, `candidates.json`, `select_tasks.py`, `fetch_refs.py`,
-`refcheck.py`, `analyze.py`, `selftest_analyze.py`, `power.py`, `power_output.md`,
-`project_cost.py`, `sentinel.py`, `watch.py`, `run_phase.sh` and `RUNBOOK.md`; of the core's
-`cli_study.py` and `study/` files `contract.py`, `stats.py`, `spec.py`, `protocol.py`,
-`store.py`, `budget.py`, `runner.py`, `search.py` and `objective.py`; of the Lean adapter's
-`prover.py`, which this adapter's prover builds on; of the adapter's
-`adapter.py`, `prover.py`, `prompts.py`, `checker.py`, `verifier.py`, `tasks.py` and
-`workspace.py`, and the miniF2F adapter's `llm.py` and `pricing.py`; and of the held-out ids as
-the JSON list the freeze checks.]
+SHA-256 of each file as committed in the registration commit. This file cannot carry its own
+hash; the registration commit fixes it.
+
+**The split, as the freeze checks it** (SHA-256 of the JSON list of ids):
+
+| What | SHA-256 |
+|---|---|
+| held-out ids (240) | `8a22649cdbac1297c0d8a9cbabb76b50c40edbb798e95b1e3fd575abd4faef32` |
+| dev ids (48) | `ea1c157740a93dcf33a38423afac7a0fa9ae099d54ce6f36c7bd97bbe59458fc` |
+
+**Study directory (`studies/2026-12-lts-search-haiku/`)**
+
+| File | SHA-256 |
+|---|---|
+| `study.yaml` | `79d89d1910e4e09e4a861bf954c61143e4a794b2b6de7d6cf0220dc7ff21087a` |
+| `split.json` | `9a16d67767b8497a284e93a444e91f0659e8750f4339f22e9bde7dd73793200b` |
+| `snapshot.json` | `eae192206591272519ede8308e0ce113bf35408d4e3f9623d9aea1e2974c4b59` |
+| `refs.json` | `f3e773da480b23477d732a7e81604969a4dd37a256605ebaa1d600785778e7d2` |
+| `refcheck.json` | `182e7e5c7990fc49036287173a64534a185a2d2499dc21271ee0be4abc0ff648` |
+| `candidates.json` | `d6f910353aeffcf38ae90c1b7d008dc2dafbffb8b0ea8473461fc31d1ab12537` |
+| `select_tasks.py` | `20496c47201a4801be5f31e9681de1f1a71384e36c1603a758a835d1dcb5c4fa` |
+| `fetch_refs.py` | `04bce44d96e207804d76ffcb3106d5e617ecd69c6bd4342dc2438b9182f11d0d` |
+| `refcheck.py` | `74a092889b70e97e3d573e7e28fb2b025e6e15ce69b1d500c5d0f4ac338700cf` |
+| `analyze.py` | `67a7cb83cd6ab70f321d871bebead3b4f72d97dfbd158a7f7eb10836fe91dc0a` |
+| `selftest_analyze.py` | `b4cee719aba3c21faa8245127564617e12e93cc8c3b315eee0b47759908a8d5f` |
+| `power.py` | `3bef3b0bee5411da415ba45a58f0e7d7c13123c1c8f83d2b8a67309c2051fa19` |
+| `power_output.md` | `c8701aa15c0b39948cbfe908626e49fd8c156b164b898979a12836032fa1b651` |
+| `project_cost.py` | `7c05bf1b13c7d80f3fdebc19ae0d433bfb4c7d966505c5b9dccd162ff60b9845` |
+| `sentinel.py` | `0b64f38187664750e0a10aedbe45f2b7753edc8d19b14fcaad1f3c5dbd33a8aa` |
+| `watch.py` | `039f4ebbfdcb8e4c5d47e36d340cb83762bd44bf5b1c2ad39f8235e15296ac32` |
+| `run_phase.sh` | `caf642f30e1c32b9d6606a2ac7ca62dab54309782c26050f4c555aa7436cff9b` |
+| `RUNBOOK.md` | `7be38ac9f7c59eb3944eb8ba3c698428e399b26ab0b7048e97742893c08b76ce` |
+| `price_check.md` | `8fc7306d44e418fcf829fb51416668cbae75103fb3558a333d936f32bec2fd23` |
+
+**Core (`src/harnesslab/`)**
+
+| File | SHA-256 |
+|---|---|
+| `cli_study.py` | `f211f1184d0f50cec99715698757ee99b581c0a2d92d9df441ed594e9db4ce9a` |
+| `contract.py` | `17ac355163cd9885007e29550a75158c7af193f47a4937dd14be03584b7572fe` |
+| `stats.py` | `060ea80df396e279b485b2f58ff3ef6549e9fd102f5d5e17d0f5b37271d38011` |
+| `spec.py` | `cb3b1fd60deb22fb13fa390f8f220f48447a7993293ae36e6e4b979cebcffd4b` |
+| `protocol.py` | `506fc7e43ed33b258a31c256e842d2bfc90399d5bc3f153dc7b286bcf558c0c5` |
+| `store.py` | `c8add8857e5f9c742de9f7b107a7758bd6b64c8d4fa027ff6a3f925e6742a72e` |
+| `budget.py` | `71bf9694c6dba1273462e4eeb0481ba7d34a69aa79d58d3d6d3cf1dd5d233ad9` |
+| `runner.py` | `bed28d781f7f124886a094975ac89b608e0e2bcb6232e7c90da738e92de02b08` |
+| `search.py` | `334cd37f4837c804c0c1164efe72454f97b65088749d7d220897d02618ce3caa` |
+| `objective.py` | `9e4d7c5a3e12067c13c8b796b12e528e899886f46ccfb7cd68857f0fc093441f` |
+
+**Lean (miniF2F) adapter, which this adapter builds on (`src/harnesslab/domains/lean/`)**
+
+| File | SHA-256 |
+|---|---|
+| `prover.py` | `c6aaf14a3e0e57a6a36862def6dffbce6e807d2441d9b5fc10b196f750f25882` |
+| `llm.py` | `c905c7079854edb98750f2a0701a4e818807933b3c167e12882fb28c2e70589e` |
+| `pricing.py` | `b15a468b82a1dce0f26493fbfff9ddaab679d0281ea228fdccbeeaee6eb965ed` |
+
+**This adapter (`src/harnesslab/domains/lean_lts/`)**
+
+| File | SHA-256 |
+|---|---|
+| `adapter.py` | `d1b8f6d758de2c7e6e679f416fdfebbc598cf3b86ee5fd731efc0d0f5cc8bef3` |
+| `prover.py` | `65a36f43c329759592b109a36b18448644d74aa88a6d9fc07742a5b3da8c41ed` |
+| `prompts.py` | `badee01b7e31a3705aa306f67a922eac8a10b68b437468607d6e2973dd55cecf` |
+| `checker.py` | `711817cd26205e31e6c003a2a62c985128454ac07f165c43c495e12ab70a9352` |
+| `verifier.py` | `7414bc905f496deff2a23bdef91b9e5f1dbdeaf80d1df743c0926d1066b53cd8` |
+| `tasks.py` | `0ce1f79b629447a046d50ffda3e341a9e493adc36eaba2a5ff99e9449cf523e2` |
+| `workspace.py` | `379f41938d5defb5fb1c28359d41f6402becfb99d80baf1ab38132cfcdaf2411` |
 
 ## 17. Disclosures
 

@@ -8,7 +8,7 @@ search on dev only, a frozen configuration, then one comparison on the held-out 
 | --- | --- | --- |
 | `2026-11-math-minif2f` | Split frozen; nothing run | [Plan, part A](../docs/plans/2026-11-22-math-quantum-experiment-plan.md#a-mathematics-lean-4-on-a-minif2f-subset) |
 | `2026-11-quantum-qasmbench` | Split frozen; nothing run | [Plan, part B](../docs/plans/2026-11-22-math-quantum-experiment-plan.md#b-quantum-compilation-qiskit-on-qasmbench) |
-| `2026-12-lts-search-haiku` | Draft registration; $0 preparation; no model call | [Registration draft](2026-12-lts-search-haiku/REGISTRATION.md), [runbook](2026-12-lts-search-haiku/RUNBOOK.md) |
+| `2026-12-lts-search-haiku` | Registered 2026-12-19; smoke test next | [Registration](2026-12-lts-search-haiku/REGISTRATION.md), [runbook](2026-12-lts-search-haiku/RUNBOOK.md) |
 
 Each study directory holds `select_tasks.py` and the `split.json` it produced. Later phases add
 `dev/` and `held_out/` attempt records, `freeze.json` (written before any held-out task runs),

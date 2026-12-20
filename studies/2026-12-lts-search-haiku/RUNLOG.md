@@ -310,3 +310,20 @@ holds what is needed to follow the run without them.
     and say which earlier study has its own licence file (only `2026-11-math-feedback-haiku`);
   - the creator in the metadata is "Koçak, Bilgin", as on the ORCID record and both earlier
     Zenodo records; the files and the citation keep "Kocak".
+- Third check of the package (a workflow: the code, and the texts, each checked adversarially).
+  It confirmed the second round's fixes but one, and found 6 minor issues, none a leak, all
+  fixed:
+  - the builder now compares the record files byte for byte, line breaks included (a CR, CRLF or
+    other line break between records had passed); the reviewer's 15 altered copies of the
+    records are all caught, and the real ones pass;
+  - the redactor accepts floats only in fields of seconds, dollars and megabytes and booleans
+    only in boolean fields, and checks list items before their uniqueness (an object in a list
+    raised the wrong error); its docstring states what numbers and hashes can still hold; its
+    output on the real records is unchanged, and the self-test has 45 checks;
+  - the repository's `README.md` names this study's CC BY 4.0 files, and this log names the
+    second review's areas.
+- 2026-12-20: the owner approved the description in `release/zenodo_metadata.template.json`,
+  `REPORT.md` and the licence split (MIT for the code, CC BY 4.0 for the study's other files).
+  `REPORT.md`'s status line now says approved; the commit that makes this change is the release
+  commit (`release/UPLOAD_STEPS.md`, step 3.1). Nothing is uploaded; the DOI is not yet
+  reserved.

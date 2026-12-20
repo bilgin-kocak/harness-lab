@@ -2,7 +2,7 @@
 
 Bilgin Kocak (ORCID 0000-0002-8240-5604). 2026-12-20.
 
-**Status: draft for the owner's approval; not published.**
+**Status: approved by the author on 2026-12-20.**
 
 ## Abstract
 
@@ -341,7 +341,7 @@ miniF2F statements. `studies/2026-11-math-feedback-haiku` is under its own `LICE
 earlier studies have no licence file and fall under the repository's `LICENSE`; material from
 others in them, such as the miniF2F statements (MIT, from miniF2F-lean4), keeps its licence.
 
-**Licence** (as in `LICENSE.md`; the author confirms it for this study before the release). Code:
+**Licence** (as in `LICENSE.md`, confirmed by the author on 2026-12-20). Code:
 MIT (the repository's `LICENSE`), except the bundled htmx library, which keeps its Zero-Clause
 BSD licence. The study's other files, including the redacted records and this report: CC BY 4.0.
 The problem ids, declaration names, file paths and hashes refer to the formal-conjectures and LTS

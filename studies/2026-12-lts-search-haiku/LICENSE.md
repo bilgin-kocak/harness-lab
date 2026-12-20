@@ -1,7 +1,7 @@
 # Licenses of this study's files
 
 The same split as the owner chose for the miniF2F study on 2026-12-14: MIT for the code, CC BY
-4.0 for the study's other files. The owner confirms it for this study before the release
+4.0 for the study's other files. The owner confirmed it for this study on 2026-12-20
 (`release/UPLOAD_STEPS.md`, step 0).
 
 - **Code: MIT.** The `*.py` and `*.sh` files of this directory (including `release/`) and the

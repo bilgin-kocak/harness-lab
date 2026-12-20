@@ -1,0 +1,59 @@
+{
+  "_comment": "Template for the Zenodo deposit API (the body of PUT /api/deposit/depositions/:id). build_zenodo_package.py fills the {{...}} fields, drops this _comment key and writes zenodo_metadata.json. The description states the result in the meaning of RESULTS.md, whose wording the owner approved on 2026-12-20; the owner approves this description as a whole before the release (UPLOAD_STEPS.md, step 0). Any text containing 'OWNER:' is a release blocker. License: cc-by-4.0 for the study's files; the API's license field takes one id, so add MIT (the code's license) in the web form.",
+  "metadata": {
+    "upload_type": "dataset",
+    "title": "Does a configuration chosen by a registered search hold up on fresh problems? Code, text-free records and analysis of a pre-registered study (Claude Haiku 5.5, Left to Solve, Lean 4)",
+    "creators": [
+      {
+        "name": "Kocak, Bilgin",
+        "orcid": "0000-0002-8240-5604"
+      }
+    ],
+    "description": "<p>Data and code of a pre-registered study. Claude Haiku 5.5 attempted Lean 4 problems from Left to Solve (LTS), taken from the formal-conjectures sources at a pinned commit; every problem already had a proof accepted by LTS. A registered search tried 12 configurations of the prover (planning on or off; 0, 1 or 3 feedback rounds with the checker's report; 1 or 2 tries) on 48 dev problems and froze one: planning on, 3 feedback rounds, 1 try. The frozen configuration and the baseline (planning off, 1 feedback round, 1 try) then ran on 240 fresh held-out problems, twice each: 960 attempts and 3,339 model calls, all served by <code>claude-haiku-5-5</code>, checked by LTS's own checker.</p><p>The frozen configuration did not beat the baseline. It had 10 of 480 attempts accepted against the baseline's 11: a difference of −0.21 points (sign-flip p = 1.0, 90% interval −0.83 to +0.42 points), which the registered rule reads as no difference of 3 points or more. The success criterion, a significant gain on held-out, is not met, and the registered decision is to keep the baseline. This does not mean the configurations are equal: in 231 of the 240 problems neither arm had an accepted attempt, and with the baseline at 2.29% a 3-point drop was impossible. The +2.08-point advantage on dev did not appear on held-out; the registered comparison with dev reads consistent with dev only because its interval is wide. Cost per accepted proof was $0.756 against $0.334 (ratio 2.26, 97.5% interval 1.45 to 4.19). The 21 accepted attempts fall on 9 problems (5 warm-up, 4 known, 0 open); every one already has a merged proof on LTS, so none is a new result. The results hold for this model, its prompts and these configurations only.</p><p>Files: <code>{{repo_archive}}</code>, a snapshot of the Harness Lab repository at commit <code>{{commit}}</code> (the study is in <code>studies/2026-12-lts-search-haiku/</code>: registration, run log, deviation, split, freeze, the registered analysis and its output, results and report); <code>{{records_archive}}</code>, every attempt and reservation record of the study with all text removed (the model's files, plans and replies, the checker's logs, its reasons replaced by fixed class labels, and the API's request ids), from which the registered analysis reproduces byte for byte; <code>REPORT.pdf</code>, a short report; <code>README.md</code> (how to verify the files and recompute the analysis); <code>SHA256SUMS</code>. The problem texts, prompts, model output, transcripts and LTS's merged proofs are not included: they belong to others or hold their text (<code>REGISTRATION.md</code>, section 15). The code is under the MIT license and the study's other files under CC BY 4.0 (<code>LICENSE.md</code> in the study folder); problem ids and hashes refer to Apache-2.0 sources.</p><p>The registration was not lodged with a registry. It is commit 022e766 of the repository, pushed to GitHub before any paid call (<code>RUNLOG.md</code>). Model sampling cannot be seeded, so the records, not a rerun, are the reproducible object.</p><p>This study was designed, run and analysed with the help of Claude, a model by Anthropic; the model under test is also Anthropic's. No funding. Competing interests: the author is building Annealab, a commercial service for tuning the configuration of AI agents, on Harness Lab, the open-source software used in this study.</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "automated theorem proving",
+      "Lean 4",
+      "Left to Solve",
+      "formal-conjectures",
+      "large language models",
+      "agent configuration",
+      "configuration search",
+      "pre-registration",
+      "held-out evaluation",
+      "negative result",
+      "Claude Haiku 5.5"
+    ],
+    "version": "{{version}}",
+    "language": "eng",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/bilgin-kocak/harness-lab/tree/{{commit}}",
+        "relation": "isDerivedFrom",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "relation": "references",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/tree/0b985ef97b04d273e920a247a322b04b3e7d5d73",
+        "relation": "references",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.25195432",
+        "relation": "references",
+        "resource_type": "dataset"
+      },
+      {
+        "identifier": "10.5281/zenodo.25274638",
+        "relation": "references",
+        "resource_type": "publication-preprint"
+      }
+    ],
+    "prereserve_doi": true
+  }
+}

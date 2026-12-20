@@ -1,0 +1,334 @@
+#!/usr/bin/env python3
+"""Write the study's records without any text: ids, hashes, numbers and fixed labels only.
+
+Usage::
+
+    python3 -I studies/2026-12-lts-search-haiku/release/redact_records.py <study dir> <new empty dir>
+
+Written after the held-out phase, for the release (``REGISTRATION.md`` sections 15 and 17: the
+ids, hashes and numbers and the analysis are released; prompts, problem texts, model output and
+transcripts are not). For each phase (``smoke``, ``dev``, ``held_out``) it reads
+``attempts.jsonl`` and ``reservations.jsonl`` and writes the same files, record for record and in
+the same order, keeping only the fields of ``SCHEMA``:
+
+- dropped: the model's files (``rounds[].file``, ``output.file``), its plans (``plans[].text``),
+  the checker's log tail and LTS's own reason (``log_tail``, ``lts_reason``), the declaration and
+  imports the checker reported (``decl``, ``imports``) and the API's request ids;
+- replaced by a fixed label: the checker's short reasons (``verdict.reason`` and each in-loop
+  ``reason``), which can quote the model's file. The label keeps exactly the class
+  ``analyze.py`` reads from the reason (its failure classes for E3).
+
+It fails closed: a field not in ``SCHEMA`` stops it, and every string it writes must be in
+``VOCAB`` or match ``PATTERNS`` (hashes, timestamps, the study's problem ids, and fixed vocabularies). The registered
+``analyze.py``, run on the redacted records, gives a byte-identical ``analysis.json``; the
+release builder checks that.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+PHASES = ("smoke", "dev", "held_out")
+
+# A schema node is: KEEP (keep the scalar as is, checked by allowed()), a dict of sub-schemas, a
+# one-element list (each item has that schema), DROP, EMPTY (an empty object or list, kept; any
+# content stops the script), or a callable (replaces the value).
+KEEP = "keep"
+DROP = "drop"
+EMPTY = "empty"  # always empty in these records; kept only while it stays empty
+
+KERNEL_ACCEPTED = re.compile(r"kernel accepted; axioms within [A-Za-z., ]+")
+MEMORY_CAP = re.compile(r"the check went over the memory cap of [0-9]+ MB")
+
+
+def class_label(reason: Any) -> str:
+    """A checker's reason as the fixed label of its class.
+
+    The fixed texts of an acceptance and of the memory cap are kept as they are (they hold no
+    model or problem text). Any other reason becomes the label of the class ``analyze.py``'s
+    ``round1_class`` gives it, tested in the same order; each label falls in its own class again.
+    """
+    text = str(reason or "")
+    if KERNEL_ACCEPTED.fullmatch(text) or MEMORY_CAP.fullmatch(text):
+        return text
+    low = text.lower()
+    if low.startswith("lint"):
+        return "lint"
+    if "statement guard" in low:
+        return "statement guard"
+    if low.startswith("timeout"):
+        return "timeout"
+    if ": killed)" in low:
+        return "lean: killed)"
+    if low.startswith("does not compile") or low.startswith("compiler reported errors"):
+        return "does not compile"
+    if "axiom" in low:
+        return "axiom"
+    if low.startswith("no file produced"):
+        return "no file produced"
+    return "other rejection"
+
+
+verdict_label = class_label  # the final check's reason: the same labels
+
+
+USAGE = {
+    "cache_creation_input_tokens": KEEP,
+    "cache_read_input_tokens": KEEP,
+    "input_tokens": KEEP,
+    "output_tokens": KEEP,
+}
+CONFIG = {"feedback_rounds": KEEP, "planning": KEEP, "retries": KEEP}
+ATTEMPT_SCHEMA: dict[str, Any] = {
+    "adapter": {"name": KEEP, "version": KEEP},
+    "attempt": {
+        "config_hash": KEEP,
+        "details": {
+            "api_errors": KEEP,
+            "api_seconds": KEEP,
+            "calls": [
+                {
+                    "cost_usd": KEEP,
+                    "input_bound_tokens": KEEP,
+                    "kind": KEEP,
+                    "latency_s": KEEP,
+                    "model": KEEP,
+                    "refusal_category": KEEP,
+                    "request_id": DROP,
+                    "round": KEEP,
+                    "stop_reason": KEEP,
+                    "try": KEEP,
+                    "usage": USAGE,
+                    "worst_case_usd": KEEP,
+                }
+            ],
+            "check_seconds": KEEP,
+            "check_wait_seconds": KEEP,
+            "config": CONFIG,
+            "context_limit_tokens": KEEP,
+            "limits": {
+                "cost_limit_usd": KEEP,
+                "inloop_timeout_s": KEEP,
+                "max_attempt_seconds": KEEP,
+                "max_calls_per_attempt": KEEP,
+            },
+            "max_tokens": KEEP,
+            "max_tokens_stops": KEEP,
+            "model": KEEP,
+            "other_stops": EMPTY,
+            "phase": KEEP,
+            "plans": [{"chars": KEEP, "sha256": KEEP, "stop_reason": KEEP, "text": DROP, "try": KEEP}],
+            "refusals": {"categories": EMPTY, "count": KEEP},
+            "rounds": [
+                {
+                    "dropped": EMPTY,
+                    "file": DROP,
+                    "file_sha256": KEEP,
+                    "inloop": {
+                        "check_seconds": KEEP,
+                        "outcome": KEEP,
+                        "reason": class_label,
+                        "verdict": KEEP,
+                        "wait_seconds": KEEP,
+                    },
+                    "kept": [KEEP],
+                    "outcome": KEEP,
+                    "prompt_tokens_estimate": KEEP,
+                    "round": KEEP,
+                    "stop_reason": KEEP,
+                    "try": KEEP,
+                }
+            ],
+            "seed": KEEP,
+            "stop": KEEP,
+            "worst_case_exceeded": KEEP,
+        },
+        "error": KEEP,
+        "output": {
+            "file": DROP,
+            "file_sha256": KEEP,
+            "inloop_passed": KEEP,
+            "rounds_used": KEEP,
+            "tries_used": KEEP,
+        },
+        "repetition": KEEP,
+        "status": KEEP,
+        "task_id": KEEP,
+        "usage": {
+            "cache_read_tokens": KEEP,
+            "cache_write_tokens": KEEP,
+            "cost_usd": KEEP,
+            "input_tokens": KEEP,
+            "llm_calls": KEEP,
+            "output_tokens": KEEP,
+        },
+        "wall_time_s": KEEP,
+    },
+    "cell_seconds": KEEP,
+    "charged_usd": KEEP,
+    "config": CONFIG,
+    "config_hash": KEEP,
+    "config_label": KEEP,
+    "finished_at": KEEP,
+    "freeze_sha256": KEEP,
+    "harness_error": KEEP,
+    "metrics": {
+        k: KEEP
+        for k in (
+            "cache_read_tokens", "cache_write_tokens", "check_seconds", "cost_usd", "disproof",
+            "input_tokens", "llm_calls", "max_tokens_stops", "output_tokens", "refusals",
+            "rounds_used", "tries_used", "unverifiable", "verified", "verify_peak_rss_mb",
+            "verify_seconds", "wall_time_s",
+        )
+    },
+    "options_sha256": KEEP,
+    "phase": KEEP,
+    "provenance_sha256": KEEP,
+    "repetition": KEEP,
+    "reservation_id": KEEP,
+    "reserved_usd": KEEP,
+    "seed": KEEP,
+    "stage": KEEP,
+    "started_at": KEEP,
+    "task_hash": KEEP,
+    "task_id": KEEP,
+    "task_tags": [KEEP],
+    "verdict": {
+        "checker": KEEP,
+        "details": {
+            "check_seconds": KEEP,
+            "check_times": KEEP,
+            "consistency": KEEP,
+            "decl": DROP,
+            "file_present": KEEP,
+            "file_sha256": KEEP,
+            "imports": DROP,
+            "kind": KEEP,
+            "log_tail": DROP,
+            "lts_reason": DROP,
+            "lts_verdict": KEEP,
+            "outcome": KEEP,
+            "peak_rss_mb": KEEP,
+            "polarity": KEEP,
+            "returncode": KEEP,
+            "task_sha256": KEEP,
+            "theorem": KEEP,
+            "wait_seconds": KEEP,
+        },
+        "duration_s": KEEP,
+        "reason": verdict_label,
+        "status": KEEP,
+    },
+}
+RESERVATION_SCHEMA: dict[str, Any] = {
+    "config_hash": KEEP,
+    "id": KEEP,
+    "repetition": KEEP,
+    "stage": KEEP,
+    "started_at": KEEP,
+    "task_id": KEEP,
+    "usd": KEEP,
+}
+
+VOCAB = {
+    "accepted", "rejected", "verdict", "memory", "timeout", "file", "no_file", "max_tokens",
+    "end_turn", "plan", "prove", "exhausted", "inloop_pass", "completed", "capped", "pass", "fail",
+    "unverifiable", "smoke", "dev", "held_out", "grid", "confirm", "known", "open", "warmup",
+    "solved_on_lts", "proof", "disproof", "OMA.solution", "OMA.disproof", "ok", "lean-lts", "1",
+    "claude-haiku-5-5", "baseline", "attempt 1", "attempt 2", "attempt 3", "no file produced",
+    "lint", "statement guard", "lean: killed)", "does not compile", "axiom", "other rejection",
+    "kernel accepted", "lefttosolve tools/check.sh @ 0b985ef97b04",
+}
+PATTERNS = {
+    "hash": re.compile(r"[0-9a-f]{8,64}"),
+    "timestamp": re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:[+-]\d\d:\d\d|Z)"),
+    "config label": re.compile(r"(?:grid|smoke):planning=(?:true|false),feedback_rounds=\d,retries=\d"),
+    "check times": re.compile(r"(?:check times:(?: [a-z_]+=[0-9]+(?:\.[0-9]+)?)*)?"),  # empty: no check ran
+    "kernel accepted": KERNEL_ACCEPTED,
+    "memory cap": MEMORY_CAP,
+}
+
+
+def allowed(value: str, ids: set[str]) -> bool:
+    return value in VOCAB or value in ids or any(p.fullmatch(value) for p in PATTERNS.values())
+
+
+def redact(value: Any, schema: Any, where: str, ids: set[str]) -> Any:
+    if callable(schema):
+        out = schema(value)
+        if not allowed(out, ids):
+            raise ValueError(f"{where}: label {out!r} is not allowed")
+        return out
+    if isinstance(schema, dict):
+        if not isinstance(value, dict):
+            raise ValueError(f"{where}: expected an object")
+        unknown = sorted(set(value) - set(schema))
+        if unknown:
+            raise ValueError(f"{where}: fields not in the schema: {unknown}")
+        return {
+            k: redact(v, schema[k], f"{where}.{k}", ids)
+            for k, v in value.items()
+            if schema[k] != DROP
+        }
+    if isinstance(schema, list):
+        if not isinstance(value, list):
+            raise ValueError(f"{where}: expected a list")
+        return [redact(v, schema[0], f"{where}[]", ids) for v in value]
+    if schema == EMPTY:
+        if value not in ({}, []):
+            raise ValueError(f"{where}: expected an empty object or list")
+        return value
+    if schema != KEEP:
+        raise ValueError(f"{where}: bad schema node")
+    if isinstance(value, (dict, list)):
+        raise ValueError(f"{where}: a structure where the schema keeps a scalar")
+    if isinstance(value, str) and not allowed(value, ids):
+        raise ValueError(f"{where}: a string that is not an id, hash, timestamp or fixed label")
+    return value
+
+
+def problem_ids(study: Path) -> set[str]:
+    split = json.loads((study / "split.json").read_text(encoding="utf-8"))
+    ids = {e["id"] for e in split["dev"] + split["held_out"]}
+    ids |= set(split["smoke"].values())
+    return ids
+
+
+def lines(path: Path) -> list[dict[str, Any]]:
+    return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+
+
+def main() -> int:
+    if len(sys.argv) != 3:
+        print(__doc__, file=sys.stderr)
+        return 2
+    study, out = Path(sys.argv[1]), Path(sys.argv[2])
+    if out.exists() and any(out.iterdir()):
+        raise SystemExit(f"{out} is not empty")
+    ids = problem_ids(study)
+    for phase in PHASES:
+        for name, schema in (("attempts", ATTEMPT_SCHEMA), ("reservations", RESERVATION_SCHEMA)):
+            src = study / phase / f"{name}.jsonl"
+            records = lines(src)
+            redacted = [
+                redact(r, schema, f"{phase}/{name}.jsonl:{i + 1}", ids) for i, r in enumerate(records)
+            ]
+            dst = out / phase / f"{name}.jsonl"
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_text(
+                "".join(
+                    json.dumps(r, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n"
+                    for r in redacted
+                ),
+                encoding="utf-8",
+            )
+            print(f"{phase}/{name}.jsonl: {len(redacted)} records")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

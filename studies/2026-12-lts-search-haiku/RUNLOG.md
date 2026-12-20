@@ -249,3 +249,27 @@ holds what is needed to follow the run without them.
 - 2026-12-20: the owner approved the wording of the result (`RESULTS.md`). `analysis_stdout.txt`
   holds the lines `analyze.py` printed; the path on its last line is given relative to the
   repository.
+
+## Release package (built locally, not uploaded)
+
+- 2026-12-20: the files for a Zenodo record, in `release/`, written after the owner approved the
+  result. Nothing is uploaded; every step that sends something to Zenodo is the owner's
+  (`release/UPLOAD_STEPS.md`).
+  - `redact_records.py` writes the records of the three phases without any text (section 15):
+    it drops the model's files and plans, the checker's log tail, LTS's reason, the declaration,
+    the imports and the API's request ids, and replaces the checker's short reasons by fixed class
+    labels. It fails closed on an unknown field or a string that is not an id, a hash, a
+    timestamp or a fixed label. `selftest_redact.py` checks it on synthetic records (11 checks).
+  - `build_zenodo_package.py` builds the record's files (snapshot, redacted records, report PDF,
+    README, checksums) and, with `--verify`, checks them; `build_report.py` renders `REPORT.md`.
+  - `LICENSE.md`: MIT for the code, CC BY 4.0 for the study's other files, as for the earlier
+    study; awaiting the owner's confirmation for this study.
+- First build from the full records (snapshot of commit `a937ac1`): the redacted archive holds
+  3,912 records (36, 960 and 960 attempts, and as many reservations, for smoke, dev and held-out),
+  792,250 bytes, SHA-256 `e0bb7edc1c9d78aa1b580e11eda28097923b06b7eff1ba996cf4312ff6aa7650`; a
+  second build gave the same bytes, and the builder now checks every build against that value.
+  All 107,788 strings in it are ids, hashes, timestamps or fixed labels. `analyze.py`, run from
+  the snapshot and the redacted records alone, gave an `analysis.json` byte-identical to the
+  registered one.
+- The full records (`attempts.jsonl`, with problem texts and model output) are not in the package
+  and not in git.

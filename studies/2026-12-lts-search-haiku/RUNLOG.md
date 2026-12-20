@@ -47,6 +47,8 @@ holds what is needed to follow the run without them.
   for all phases so far, the smoke's $0.30 included).
 - 2026-12-19, after G2: the held-out phase, `CAP_USD=35` (the total for all phases, the $13.31
   already charged included).
+- 2026-12-20, after the held-out phase: the wording of the result, now `RESULTS.md`. Nothing is
+  published.
 
 ## Stages
 
@@ -244,4 +246,6 @@ holds what is needed to follow the run without them.
   records; a re-run of `analyze.py` gave a byte-identical `analysis.json`; H1, H2, H3, the
   criterion, the sensitivities and the descriptive items reproduce with independent code.
   `analysis.json` holds hashes, readings and numbers only.
-- None of this is a claim until the owner approves its wording.
+- 2026-12-20: the owner approved the wording of the result (`RESULTS.md`). `analysis_stdout.txt`
+  holds the lines `analyze.py` printed; the path on its last line is given relative to the
+  repository.

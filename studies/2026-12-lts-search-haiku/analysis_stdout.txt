@@ -1,0 +1,5 @@
+H1: NO DIFFERENCE OF 3 POINTS OR MORE (delta -0.2 points, p = 1.0000, 95% CI [-1.0, 0.4])
+H2: CONSISTENT WITH DEV
+H3: DEARER PER ACCEPTED PROOF
+criterion met: False
+written: studies/2026-12-lts-search-haiku/analysis.json

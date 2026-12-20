@@ -296,3 +296,16 @@ holds what is needed to follow the run without them.
 - `REPORT.md`: a short report, drafted with Claude's help from the registration, this log and
   `RESULTS.md`, then checked by three checkers (facts, claims, licence) against the sources; 46 of
   47 findings applied (the 47th asked for no change). Draft for the owner's approval.
+- Second review of the package (a workflow: the same four areas, each with an adversarial
+  verifier). It confirmed the first round's fixes and found 11 more, all fixed:
+  - the redactor's digit patterns are bounded and ASCII only, each label field has its own list
+    of allowed labels, and lists have a maximum length (unique where they must be); its output
+    on the real records is unchanged (same SHA-256), and the self-test now has 41 checks;
+  - the builder compares each record line byte for byte with the redactor's output, and when a
+    check fails it leaves only `CHECKS.txt` in the output folder;
+  - the texts say "prompts as sent to the model" (the fixed templates are code, under MIT), give
+    the Apache-2.0 scope as code and Lean files, add the htmx exception to the description, state
+    that CC BY 4.0 covers the catalogue's labels only as far as the author holds rights in them,
+    and say which earlier study has its own licence file (only `2026-11-math-feedback-haiku`);
+  - the creator in the metadata is "Koçak, Bilgin", as on the ORCID record and both earlier
+    Zenodo records; the files and the citation keep "Kocak".

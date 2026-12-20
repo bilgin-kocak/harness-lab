@@ -8,14 +8,14 @@ Usage (from the repository root)::
         [--records STUDY_DIR_OR_ARCHIVE] [--commit COMMIT] [--version VERSION] \
         [--doi 10.5281/zenodo.N] [--year YEAR] [--no-pdf] [--verify] [--release]
 
-It builds in a temporary folder next to --out and moves it to --out only when every step has run,
-so a failed build leaves no files under their upload names. --out must not exist or be empty.
-The files:
+It builds in a temporary folder next to --out and moves it to --out only when every step has run
+and every check passed; when a check of --verify fails, --out gets only ``CHECKS.txt``, so a failed
+build leaves no files under their upload names. --out must not exist or be empty. The files:
 
 - ``harness-lab-<short commit>.tar.gz``: ``git archive`` of the repository at --commit (default
   HEAD), under the prefix ``harness-lab-<short commit>/``. Only committed files: this study's
   attempt records are git-ignored, so they are not in it. It holds the whole repository,
-  including the earlier studies under ``studies/2026-11-*`` with their own records and licences.
+  including the earlier studies under ``studies/2026-11-*`` with their own records.
 - ``lts-search-haiku_records-redacted.tar.gz``: the records of the smoke, dev and held-out phases
   with all text removed (``redact_records.py``), with ``MANIFEST.sha256``. --records is either the
   study folder that holds the run's full records (the default: this working tree's study folder,
@@ -42,8 +42,9 @@ building and writes nothing if there are any; it exits 1 when any check fails.
   and no session link outside ``EXPECTED_SESSION_LINK_FILES``, and the records have none at all;
 - the snapshot's study folder holds no record, Lean file, artifact, transcript or reference proof;
 - the records archive holds exactly ``MANIFEST.sha256`` and the six record files, the manifest
-  lists exactly those six with matching hashes, and every record is a fixed point of the redactor
-  (its fields, structure, strings and numbers are all ones the redactor writes);
+  lists exactly those six with matching hashes, and every line of the record files is byte for
+  byte what the redactor writes for it (so its fields, structure, strings and numbers are all ones
+  the redactor allows);
 - the registration and ``analysis.json`` have their registered SHA-256;
 - the registered ``analyze.py``, run from the snapshot and the redacted records alone, writes an
   ``analysis.json`` byte-identical to the registered one and prints the same lines as
@@ -96,13 +97,17 @@ LICENSE_NOTE = (
     "repository's root), except the bundled htmx library (Zero-Clause BSD,\n"
     "`src/harnesslab/web/static/htmx.LICENSE`). This study's other files, including the redacted\n"
     "records archive and the report, are under Creative Commons Attribution 4.0 International\n"
-    "(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The problem ids, file paths and\n"
-    "hashes refer to formal-conjectures and Left to Solve, both under the Apache License 2.0; their\n"
-    "texts and proofs are not in this record. `LICENSE.md` in the study folder gives the details.\n"
+    "(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The problem ids, declaration names,\n"
+    "file paths and hashes refer to formal-conjectures and Left to Solve, whose code and Lean files\n"
+    "are under the Apache License 2.0; `split.json` and `snapshot.json` also hold the LTS\n"
+    "catalogue's per-problem labels (no text), whose terms are in LTS's `NOTICE`, and the CC BY 4.0\n"
+    "grant covers them only as far as the author holds rights in them. Their texts and proofs are not\n"
+    "in this record. `LICENSE.md` in the study folder gives the details.\n"
     "The snapshot holds the whole repository: files outside this study are under the root\n"
     "`LICENSE` unless their folder has its own licence file, such as\n"
     "`studies/2026-11-math-feedback-haiku/LICENSE.md`, whose exceptions (for example the saved API\n"
-    "responses in its `provenance/` folder and the miniF2F statements in its records) apply."
+    "responses in its `provenance/` folder) apply; material from others in them, such as the\n"
+    "miniF2F statements (MIT, from miniF2F-lean4), keeps its own licence."
 )
 
 BLOCKER_FILES = ("RESULTS.md", "REPORT.md")
@@ -216,11 +221,12 @@ https://github.com/bilgin-kocak/harness-lab.
   dropped; the checker's short reasons are replaced by fixed class labels. What is left is ids,
   hashes, numbers, timestamps and fixed labels. `MANIFEST.sha256` lists its files.
 {pdf}
-Of this study, the problem texts, the prompts, the model's output, the transcripts, the checker's
-logs and LTS's merged proofs are not in this record, for licence reasons (`REGISTRATION.md`,
-section 15). The snapshot is the whole repository, so it also holds the earlier studies
-(`studies/2026-11-*`), whose committed records include their model output and miniF2F statements
-under those studies' own terms (`studies/2026-11-math-feedback-haiku/LICENSE.md`).
+Of this study, the problem texts, the prompts as sent to the model (each embeds the problem's
+texts), the model's output, the transcripts, the checker's logs and LTS's merged proofs are not in
+this record, for licence reasons (`REGISTRATION.md`, section 15); the prompt templates are code,
+in `src/harnesslab/domains/lean_lts/prompts.py`. The snapshot is the whole repository, so it also
+holds the earlier studies (`studies/2026-11-*`), whose committed records include their model
+output and miniF2F statements: see the licence paragraph below.
 
 ## Verify the files
 
@@ -348,7 +354,7 @@ def scan(root: Path, prefix: str = "") -> dict[str, object]:
 
 
 def check_records(root: Path, ids: set[str]) -> tuple[int, list[str]]:
-    """The archive's files, its manifest, and each record a fixed point of the redactor."""
+    """The archive's files, its manifest, and each line byte-identical to the redactor's output."""
     problems: list[str] = []
     present = sorted(str(p.relative_to(root)) for p in root.rglob("*") if p.is_file())
     expected = sorted(("MANIFEST.sha256", *RECORD_FILES))
@@ -371,16 +377,18 @@ def check_records(root: Path, ids: set[str]) -> tuple[int, list[str]]:
         if not path.is_file():
             continue
         schema = redact_records.ATTEMPT_SCHEMA if rel.endswith("attempts.jsonl") else redact_records.RESERVATION_SCHEMA
-        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        text = path.read_text(encoding="utf-8")
+        if text and (not text.endswith("\n") or "\n\n" in text):
+            problems.append(f"{rel}: a blank line, or no newline at the end")
+        for n, line in enumerate(text.splitlines(), 1):
             records += 1
-            record = json.loads(line)
             try:
-                same = redact_records.redact(record, schema, f"{rel}:{n}", ids) == record
+                out = redact_records.redact(json.loads(line), schema, f"{rel}:{n}", ids)
             except ValueError as exc:
                 problems.append(str(exc))
                 continue
-            if not same:
-                problems.append(f"{rel}:{n}: not a fixed point of the redactor")
+            if json.dumps(out, sort_keys=True, ensure_ascii=False, allow_nan=False) != line:
+                problems.append(f"{rel}:{n}: not byte-identical to the redactor's output")
     return records, problems[:20]
 
 
@@ -424,7 +432,7 @@ def verify(repo_archive: Path, records_archive: Path, short: str) -> tuple[list[
 
         ids = redact_records.problem_ids(study)
         n_rec, problems = check_records(tmp_path / "records", ids)
-        lines.append(f"redacted records: {n_rec} records, each a fixed point of the redactor; problems {problems}")
+        lines.append(f"redacted records: {n_rec} records, each byte-identical to the redactor's output; problems {problems}")
         if problems:
             failures.append(f"redacted records: {len(problems)} problem(s)")
 
@@ -607,14 +615,20 @@ def main() -> int:
         summary.append(f"release blockers: {len(blockers)}")
         summary += [f"  - {b}" for b in blockers]
         (work / "CHECKS.txt").write_text("\n".join(summary) + "\n", encoding="utf-8")
-        if out.exists():
-            out.rmdir()
-        work.rename(out)
+        if failures:
+            out.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(work / "CHECKS.txt", out / "CHECKS.txt")
+            shutil.rmtree(work)
+            summary.append(f"check failures: only CHECKS.txt written to {out}")
+        else:
+            if out.exists():
+                out.rmdir()
+            work.rename(out)
     except BaseException:
         shutil.rmtree(work, ignore_errors=True)
         raise
     print("\n".join(summary))
-    print(f"wrote {out}")
+    print(f"wrote {out}" + (" (CHECKS.txt only)" if failures else ""))
     return 1 if failures else 0
 
 

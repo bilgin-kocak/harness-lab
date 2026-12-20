@@ -14,11 +14,14 @@ published Zenodo record is public at once and gets a registered DOI; treat publi
 | `README.md` | what the files are, how to check them and recompute the analysis, licences, citation |
 | `SHA256SUMS` | checksums of the four files above |
 
-Of this study, the record holds no problem text, prompt, model output, transcript, checker log or
+Of this study, the record holds no problem text, prompt as sent to the model, model output, transcript, checker log or
 merged LTS proof (`REGISTRATION.md`, section 15). The full records hold these; they stay with the
 owner and are never uploaded. The snapshot is the whole repository, so it also holds the earlier
 studies (`studies/2026-11-*`), whose committed records include their model output and miniF2F
-statements under those studies' own terms, as in the earlier record 10.5281/zenodo.25195432.
+statements, as in the earlier record 10.5281/zenodo.25195432. `studies/2026-11-math-feedback-haiku`
+is under its own `LICENSE.md`, the other earlier studies under the root `LICENSE` (they have no
+licence file of their own); material from others in them, such as the miniF2F statements (MIT,
+from miniF2F-lean4), keeps its licence.
 
 ## 0. Before anything goes to Zenodo (owner decisions)
 
@@ -34,8 +37,9 @@ statements under those studies' own terms, as in the earlier record 10.5281/zeno
    (the API's `license` field takes one id). The problem ids, paths and hashes refer to
    formal-conjectures and Left to Solve (both Apache-2.0 for their code and Lean files);
    `LICENSE.md` says so, and the record holds none of their texts.
-4. **Creators.** Kocak, Bilgin, the only creator, ORCID iD 0000-0002-8240-5604, no affiliation,
-   as in the earlier records. The description carries the competing-interests sentence of
+4. **Creators.** Koçak, Bilgin, the only creator (as the ORCID record and both earlier Zenodo
+   records have it; the files and the citation keep "Kocak"), ORCID iD 0000-0002-8240-5604, no
+   affiliation. The form fills an affiliation from ORCID; remove it. The description carries the competing-interests sentence of
    `REGISTRATION.md`, section 17.
 5. **Related works**, in the template: the GitHub tree at the release commit (*Is derived from*),
    the two pinned sources, formal-conjectures and Left to Solve (*References*), and the earlier
@@ -100,15 +104,16 @@ a DOI from it: the API's `prereserve_doi` prints a real-looking `10.5281` DOI ev
 uv run python studies/2026-12-lts-search-haiku/release/build_zenodo_package.py --commit <release commit> --version 1.0 --year <publication year> --doi 10.5281/zenodo.<number> --records <path to lts-search-haiku_records-redacted.tar.gz> --out <new folder outside the repository> --release
 ```
 
-3. `--release` runs every check of `--verify` and exits 1 if one fails. Read `CHECKS.txt` in that
-   folder. Stop unless all of these hold:
+3. `--release` runs every check of `--verify` and exits 1 if one fails; then the folder holds
+   only `CHECKS.txt`, so no file can be uploaded by mistake. Read `CHECKS.txt` in that folder. Stop unless all of these hold:
    - "check failures: 0" and "release blockers: 0";
    - the records archive's SHA-256 matches the recorded value;
    - the registration's SHA-256 matches, and the snapshot's `analysis.json` matches the
      registered output;
    - the snapshot's study folder has no records, Lean files, artifacts, transcripts or reference
      proofs (`[]`);
-   - the redacted records: 3912 records, each a fixed point of the redactor, problems `[]`;
+   - the redacted records: 3912 records, each byte-identical to the redactor's output, problems
+     `[]`;
    - the analysis recomputed from the snapshot and the redacted records alone is byte-identical,
      and only the last printed line (the output path) differs from `analysis_stdout.txt`;
    - the snapshot scan: `key_pattern_files_outside_tests` `[]` (the matches are fake tokens in

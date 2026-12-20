@@ -10,7 +10,8 @@ It checks that:
    declarations, imports and request ids);
 2. the script fails closed: an unknown field, a value its field does not allow (free text, hex text,
    a hash, timestamp or label in the wrong field, a number list, an out-of-range or non-finite
-   number, text in a field that is always null), and content in a field kept only while empty
+   number, a long run of digits or a non-ASCII digit in a string, text in a field that is always
+   null), a list too long or with repeated labels, and content in a field kept only while empty
    each stop it;
 3. each class label falls in the same class of the registered ``analyze.py``'s ``round1_class``
    as the reason it replaces, and the fixed acceptance and memory texts are kept verbatim;
@@ -81,7 +82,7 @@ def synthetic_attempt(reason: str = "does not compile: " + PLANT) -> dict:
         },
         "metrics": {"verified": False, "unverifiable": False, "cost_usd": 0.01},
         "verdict": {
-            "status": "rejected",
+            "status": "fail",
             "checker": "lefttosolve tools/check.sh @ 0b985ef97b04",
             "reason": reason,
             "details": {
@@ -89,7 +90,7 @@ def synthetic_attempt(reason: str = "does not compile: " + PLANT) -> dict:
                 "imports": PLANT,
                 "log_tail": PLANT,
                 "lts_reason": PLANT,
-                "check_times": "check times: lint=1.5 build=20.25",
+                "check_times": "check times: lint=1.50 total=21.75",
                 "outcome": "verdict",
             },
         },
@@ -143,6 +144,7 @@ def main() -> int:
 
     # Values a looser allow-list would pass: each must stop the script (field by field).
     hex_text = PLANT.encode().hex()[:64]
+    packed = str(int.from_bytes(PLANT.encode(), "big"))  # the planted text as one long number
     probes = {
         "free text in task_tags": lambda r: r.__setitem__("task_tags", [PLANT]),
         "a number list in task_tags": lambda r: r.__setitem__("task_tags", [ord(c) for c in PLANT]),
@@ -161,6 +163,17 @@ def main() -> int:
         "a huge float (cost)": lambda r: r["metrics"].__setitem__("cost_usd", 1e300),
         "a negative float (cost)": lambda r: r["metrics"].__setitem__("cost_usd", -1.0),
         "a non-finite float": lambda r: r["metrics"].__setitem__("cost_usd", float("nan")),
+        "a long fraction in a timestamp": lambda r: r.__setitem__("started_at", "2026-12-19T10:00:00." + packed + "+00:00"),
+        "a non-ASCII digit in a timestamp": lambda r: r.__setitem__("started_at", "2026-12-19T10:00:0\u0661+00:00"),
+        "a long number in check_times": lambda r: r["verdict"]["details"].__setitem__("check_times", f"check times: lint={packed}.00 total=1.00"),
+        "repeated pairs in check_times": lambda r: r["verdict"]["details"].__setitem__("check_times", "check times:" + " lint=1.00" * 50),
+        "a non-ASCII digit in config_label": lambda r: r.__setitem__("config_label", "grid:planning=true,feedback_rounds=\u0661,retries=1"),
+        "a label of another field (theorem)": lambda r: r["verdict"]["details"].__setitem__("theorem", "attempt 3"),
+        "a long label list in task_tags": lambda r: r.__setitem__("task_tags", ["dev", "open"] * 40),
+        "repeated labels in kept": lambda r: r["attempt"]["details"]["rounds"][0].__setitem__("kept", ["plan", "plan"]),
+        "a label list too long in kept": lambda r: r["attempt"]["details"]["rounds"][0].__setitem__("kept", ["plan", "attempt 1", "attempt 2", "attempt 3", "attempt 4"]),
+        "too many rounds": lambda r: r["attempt"]["details"].__setitem__("rounds", r["attempt"]["details"]["rounds"] * 9),
+        "a round number out of range": lambda r: r["attempt"]["details"]["rounds"][0].__setitem__("round", 200),
     }
     for name, change in probes.items():
         bad = synthetic_attempt()
@@ -170,6 +183,9 @@ def main() -> int:
     wrapped = rr.ACCEPTED_REASON[:31] + " " + PLANT
     out = rr.redact(synthetic_attempt(wrapped), schema, "synthetic", IDS)
     results.append(("text behind the acceptance prefix becomes a class label", "SYNTHETIC-PLANTED" not in json.dumps(out)))
+    long_cap = f"the check went over the memory cap of {packed} MB"
+    out = rr.redact(synthetic_attempt(long_cap), schema, "synthetic", IDS)
+    results.append(("a memory-cap text with a long number becomes a class label", packed not in json.dumps(out)))
 
     reasons = [
         "lint: forbidden token " + PLANT,

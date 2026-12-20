@@ -337,7 +337,9 @@ prompt templates are code, and the snapshot holds them
 (`src/harnesslab/domains/lean_lts/prompts.py`). `split.json` identifies each problem by id, file
 path and hash at the pinned commits. The snapshot is the whole repository, so it also holds the
 earlier studies (`studies/2026-11-*`), whose committed records include their model output and
-miniF2F statements under those studies' own terms.
+miniF2F statements. `studies/2026-11-math-feedback-haiku` is under its own `LICENSE.md`; the other
+earlier studies have no licence file and fall under the repository's `LICENSE`; material from
+others in them, such as the miniF2F statements (MIT, from miniF2F-lean4), keeps its licence.
 
 **Licence** (as in `LICENSE.md`; the author confirms it for this study before the release). Code:
 MIT (the repository's `LICENSE`), except the bundled htmx library, which keeps its Zero-Clause
@@ -345,9 +347,11 @@ BSD licence. The study's other files, including the redacted records and this re
 The problem ids, declaration names, file paths and hashes refer to the formal-conjectures and LTS
 sources [1, 2], both under Apache-2.0 for their code and Lean files; `split.json` and
 `snapshot.json` also hold the catalogue's per-problem labels (such as kind, source and
-difficulty), which are facts about the problems. The record holds none of their files. Facts quoted from
-others, such as the prices in `price_check.md`, stay under their owners' terms. Problem
-statements are not included.
+difficulty), which are facts about the problems. The CC BY 4.0 grant covers them only as far as
+the author holds rights in them; the catalogue's own terms are in LTS's `NOTICE`. The record
+holds none of their files. Facts quoted from
+others, such as the prices in `price_check.md`, stay under their owners' terms. This
+study's problem statements are not included.
 
 ## 9. Disclosures
 

@@ -32,7 +32,9 @@ Exceptions and what is not here:
   terms are in LTS's `NOTICE`.
 - **Not released at all** (`REGISTRATION.md`, section 15): the problem texts (the catalogue's
   statements come from OEIS, MathOverflow and Math StackExchange under CC BY-SA 4.0, and from
-  sites such as erdosproblems.com whose authors keep their rights), the prompts, the model's
+  sites such as erdosproblems.com whose authors keep their rights), the prompts as sent to the
+  model (each embeds the problem's texts; the adapter's fixed templates are code under `src/`,
+  released under MIT), the model's
   files, plans and replies, the transcripts, the checker's logs, and the merged proofs. The
   attempt records that hold them stay out of git (`.gitignore`) and out of the release.
 - **Facts quoted from others**, such as the model's prices in `price_check.md`, stay under their
@@ -40,4 +42,6 @@ Exceptions and what is not here:
 - **The rest of the repository.** A release snapshot holds the whole repository. Files outside
   this study are under the root `LICENSE` unless their folder has its own licence file, such as
   `studies/2026-11-math-feedback-haiku/LICENSE.md`, whose exceptions apply (for example its saved
-  API responses in `provenance/` and the miniF2F statements in its records).
+  API responses in `provenance/`). The other earlier studies have no licence file of their own.
+  Material from others in them, such as the miniF2F statements (MIT, from miniF2F-lean4), keeps
+  its own licence.

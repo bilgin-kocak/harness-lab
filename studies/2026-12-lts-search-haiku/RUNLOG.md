@@ -55,6 +55,7 @@ holds what is needed to follow the run without them.
 | smoke | `022e766` | 2026-12-19 09:42 UTC | `run_phase.sh smoke` (`CAP_USD=3`) | 36 of 36 cells, valid records, no harness error; 11 accepted (all on the warm-up problem); charged $0.2995; ended 09:50 UTC |
 | grid | `d6de90a` | 2026-12-19 10:06 UTC | `run_phase.sh grid` (`CAP_USD=20`) | 576 of 576 cells, valid records, no harness error; 26 accepted, on 4 problems; charged $8.3560; ended 12:29 UTC |
 | confirm | `89ca2cd` | 2026-12-19 12:35 UTC | `run_phase.sh confirm` (`CAP_USD=20`) | 384 of 384 cells, valid records, no harness error; 20 accepted, on 4 problems; charged $4.6526; ended 13:55 UTC |
+| held-out | `543bd6d` | 2026-12-19 22:18 UTC | `run_phase.sh heldout` (`CAP_USD=35`) | 960 of 960 cells, valid records, no harness error; 21 accepted (frozen 10, baseline 11), on 9 problems; 1 unverifiable; charged $11.2398; ended 2026-12-20 01:23 UTC |
 
 ## Smoke test (G1)
 
@@ -156,9 +157,10 @@ holds what is needed to follow the run without them.
 ## Freeze
 
 - 2026-12-19 14:31 UTC: `study freeze --yes` froze planning on, 3 feedback rounds, 1 try
-  (`dd5d63b71353`), against the baseline (planning off, 1 feedback round, 1 try). `freeze.json`
-  sha256 `7b2d31f5523a6e640bc9d77a91c4b1fc62d712164ca3c4847a34f9b814c5f4f6`, `git_head`
-  `1360c9d`; committed in `1942607` and pushed before any held-out call.
+  (`dd5d63b71353`), against the baseline (planning off, 1 feedback round, 1 try). `freeze.json`'s
+  `freeze_sha256` (the hash of its content without that field)
+  `7b2d31f5523a6e640bc9d77a91c4b1fc62d712164ca3c4847a34f9b814c5f4f6`, `git_head` `1360c9d`;
+  committed in `1942607` and pushed before any held-out call.
 - The ranking it applied (the 4 confirmed configurations, 3 repetitions, 144 attempts each):
 
   | Configuration | Accepted | Rate | $/attempt | $/accepted |
@@ -174,3 +176,72 @@ holds what is needed to follow the run without them.
   cost times 1.25 on every problem). At the two arms' dev means, 480 attempts each cost $11.47;
   at 1.5 times, $17.20. Charged so far: $13.31.
 - The held-out phase waits for the owner's approval and cap.
+
+## Held-out phase (G3) and the registered result
+
+- 2026-12-19 22:11 UTC: the machine had restarted; the key, the refs directory and the dev
+  records were in place, and no held-out record existed. The Lean build cache was read once
+  (3 min 47 s) before the start.
+- 22:15 UTC: `run_phase.sh heldout` (`CAP_USD=35`) at commit `543bd6d`, which is on the remote
+  branch. Sentinel OK (22:18). The run started at 22:18 with no reservation charged without a
+  record, ran 960 cells and exited 0 at 01:23 UTC; the closing sentinel was OK (01:25). The
+  watchdog did not fire. One commit landed during the run (`6cc3951`, 22:21 UTC): `g1_check.py`
+  only, so it could read the held-out phase; the running process was not touched, and no file
+  under `src/` or in section 16 has changed since the registration.
+- Checks (`g1_check.py S held_out held_out`, plan from `freeze.json` and `split.json`):
+  - 960 records for 960 planned cells (2 configurations x 240 problems x 2 repetitions), no
+    duplicate, no harness error, every attempt completed;
+  - verdicts: 938 fail, 21 pass, 1 unverifiable (`OeisA358684.a_7`, frozen, repetition 1: the
+    check went over the 5,000 MB memory cap);
+  - 3,339 calls (frozen 2,382, baseline 957), all served by `claude-haiku-5-5`; 0 refusals;
+    241 `max_tokens` stops (frozen 157, baseline 84);
+  - round outcomes: 2,529 without a file, 89 with a file, 241 cut by `max_tokens`; 449 frozen
+    and 457 baseline attempts never wrote a file;
+  - final checks that built: 43, largest build lap 11.3 s. 11 final checks have no build lap:
+    10 files rejected by the lint before any build (as at the grid) and the memory-killed check,
+    whose lap is unknown.
+- Charged: $11.2398 (frozen $7.5626, baseline $3.6772). All phases: $24.5479 of the $35 cap.
+  Every call's cost recomputes exactly from its usage at the registered prices; no prompt
+  reached the long-prompt tier (largest 12,112 tokens). Charges plus in-flight reservations
+  peaked at about $32.1 (01:15 UTC, 8 cells in flight); the watchdog counts settled charges, as
+  section 11 registers.
+- `analyze.py` (unchanged since the registration) wrote `analysis.json` at 01:25 UTC. The
+  registered readings:
+
+  | | Estimate | Test and interval | Reading |
+  |---|---|---|---|
+  | H1 | Δ_H = −0.21 points (frozen 10 of 480 accepted, baseline 11 of 480); 1 problem up, 2 down | sign-flip p = 1.0; 95% [−1.04, +0.42], 90% [−0.83, +0.42] points | NO DIFFERENCE OF 3 POINTS OR MORE |
+  | H2 | Δ_H − Δ_dev = −2.29 points (Δ_dev = +2.08) | 97.5% [−7.29, +1.53] points | CONSISTENT WITH DEV |
+  | H3 | cost per accepted proof $0.7563 against $0.3343, ratio 2.26 | 97.5% [1.45, 4.19] | DEARER PER ACCEPTED PROOF |
+
+  - H1's reading rests on its 90% interval, [−0.83, +0.42] points (`analyze.py` prints the 95%
+    one). It shows the frozen configuration did not raise the accepted rate by 3 points; at a
+    baseline rate of 2.29% a 3-point drop was impossible, so it does not show the arms are
+    equal. 231 of the 240 problems were accepted in neither arm.
+  - Beside H1 (section 8.2): exact McNemar 3 (frozen only) against 4 (baseline only), p = 1.0;
+    the baseline's unaccepted share 97.7%; mean calls per attempt 4.96 against 1.99; Δ_H per
+    extra mean call −0.07 points.
+  - H2: the +2.08-point dev advantage did not appear on held-out (−0.21). The interval is too
+    wide to call that shrinkage, so H2 reads CONSISTENT WITH DEV.
+  - Success criterion: the frozen configuration's dev rate was above the baseline's, so success
+    needed H1 HOLDS UP. **Not met.**
+  - The registered decision for this reading (section 8.8): NO DIFFERENCE, otherwise: keep the
+    baseline.
+  - All six sensitivity analyses of H1 read NO DIFFERENCE OF 3 POINTS OR MORE.
+  - E4: the baseline's first round alone accepted 3 of 480 ($0.66 per accepted proof).
+- Accepted problems: 9, of which 4 are tagged known and 5 warm-up; none is open, and there are
+  no disproofs. Each has a merged LTS proof of the same polarity, so none is a new result. Two of
+  them (`Erdos189.erdos_189.variants.square`, `Erdos533.erdos_533.variants.delta_four_eq_zero`)
+  carry the registered polarity flag: the merged proof proves the formal statement while the
+  catalogue lists the problem as disproved. No accepted file repeats, and none is a copy of the
+  merged proof.
+- Exploratory (not registered): the frozen configuration's dev lead (10 against 7 of 144) comes
+  from one warm-up problem, `OeisA181076.a_4` (3 against 0); without it the arms are level.
+- Deviations reported with these results (section 13): D1 (`DEVIATIONS.md`).
+- Independent check (a read-only workflow: three checkers, an adversarial verifier for each, a
+  completeness critic): no blocker. Coverage, configurations, served model, charges, the run
+  order (the registered seeded shuffle) and every accepted verdict were recomputed from the raw
+  records; a re-run of `analyze.py` gave a byte-identical `analysis.json`; H1, H2, H3, the
+  criterion, the sensitivities and the descriptive items reproduce with independent code.
+  `analysis.json` holds hashes, readings and numbers only.
+- None of this is a claim until the owner approves its wording.

@@ -23,11 +23,14 @@ does not allow (``allowed``). A string must be one of its field's labels (``FIEL
 be what its field holds: a problem id in ``task_id``, a hash of 32 or 64 hex digits in a hash
 field, a timestamp in a ``*_at`` field, the config label, the checker's ``check times`` line, or
 the fixed acceptance and memory texts in a reason, all with ASCII digits of bounded length. A
-number must be an int or a finite float in its field's range; a list must be one the schema
-names, no longer than ``LIST_BOUNDS``, its labels unrepeated where ``UNIQUE_LISTS`` says; and
-fields that are always null (``error``, ``harness_error``, ``refusal_category``) must stay null.
-What is left, numbers in their ranges and the order of list items, could carry a few bits, but
-these records come from the harness's own code, not from the model. The registered
+number must be an int in its field's range (``INT_RANGES``), or a finite float only in a field
+that holds seconds, dollars or megabytes (``FLOAT_FIELDS``); a boolean only in a field that holds
+one (``BOOL_FIELDS``); a list must be one the schema names, no longer than ``LIST_BOUNDS``, its
+labels unrepeated where ``UNIQUE_LISTS`` says; and fields that are always null (``error``,
+``harness_error``, ``refusal_category``) must stay null. What is left can still hold data: a
+float keeps full double precision (several bytes), a hash field 32 bytes, an int up to its range,
+and the order of list items a few bits. That is acceptable only because the harness's own code
+writes these values; none comes from the model's text. The registered
 ``analyze.py``, run on the redacted records, gives a byte-identical ``analysis.json``; the
 release builder checks that.
 """
@@ -308,6 +311,38 @@ INT_RANGES = {
 }
 INT_RANGE = (0, 10**7)  # other counts, tokens and sizes
 FLOAT_RANGE = (0.0, 1e5)  # seconds, dollars, megabytes
+# The only fields that may hold a float (they may also hold an int in INT_RANGE), and the only
+# fields that may hold a boolean.
+FLOAT_FIELDS = {
+    "api_seconds",
+    "cell_seconds",
+    "charged_usd",
+    "check_seconds",
+    "check_wait_seconds",
+    "cost_limit_usd",
+    "cost_usd",
+    "duration_s",
+    "inloop_timeout_s",
+    "latency_s",
+    "max_attempt_seconds",
+    "peak_rss_mb",
+    "reserved_usd",
+    "usd",
+    "verify_peak_rss_mb",
+    "verify_seconds",
+    "wait_seconds",
+    "wall_time_s",
+    "worst_case_usd",
+}
+BOOL_FIELDS = {
+    "disproof",
+    "file_present",
+    "inloop_passed",
+    "planning",
+    "unverifiable",
+    "verified",
+    "worst_case_exceeded",
+}
 # The longest each list may be (calls: the cap of 12 calls; rounds: 2 tries of 4 rounds), and the
 # lists whose items may not repeat. Any other list stops the script.
 LIST_BOUNDS = {"calls": 12, "plans": 2, "rounds": 8, "kept": 4, "task_tags": 4}
@@ -317,16 +352,19 @@ UNIQUE_LISTS = {"kept", "task_tags"}
 def allowed(value: Any, ids: set[str], field: str = "") -> bool:
     """Whether ``value`` may stand in ``field`` (the key that holds it; list items take the list's key).
 
-    Strings: the field's labels (``FIELD_LABELS``), or what its pattern allows. Numbers: ints and
-    finite floats in the field's range. Booleans and null pass.
+    Strings: the field's labels (``FIELD_LABELS``), or what its pattern allows. Numbers: ints in
+    the field's range; finite floats only in ``FLOAT_FIELDS``. Booleans only in ``BOOL_FIELDS``.
+    Null passes.
     """
-    if value is None or isinstance(value, bool):
+    if value is None:
         return True
+    if isinstance(value, bool):
+        return field in BOOL_FIELDS
     if isinstance(value, int):
         lo, hi = INT_RANGES.get(field, INT_RANGE)
         return lo <= value < hi
     if isinstance(value, float):
-        return math.isfinite(value) and FLOAT_RANGE[0] <= value < FLOAT_RANGE[1]
+        return field in FLOAT_FIELDS and math.isfinite(value) and FLOAT_RANGE[0] <= value < FLOAT_RANGE[1]
     if not isinstance(value, str):
         return False
     if value in FIELD_LABELS.get(field, ()):
@@ -368,9 +406,10 @@ def redact(value: Any, schema: Any, where: str, ids: set[str], field: str = "") 
             raise ValueError(f"{where}: expected a list")
         if field not in LIST_BOUNDS or len(value) > LIST_BOUNDS[field]:
             raise ValueError(f"{where}: a list this field does not allow, or too long")
-        if field in UNIQUE_LISTS and len(set(value)) != len(value):
+        items = [redact(v, schema[0], f"{where}[]", ids, field) for v in value]
+        if field in UNIQUE_LISTS and len(set(items)) != len(items):
             raise ValueError(f"{where}: repeated items")
-        return [redact(v, schema[0], f"{where}[]", ids, field) for v in value]
+        return items
     if schema == EMPTY:
         if value not in ({}, []):
             raise ValueError(f"{where}: expected an empty object or list")

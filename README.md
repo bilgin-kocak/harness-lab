@@ -132,5 +132,5 @@ uv run mkdocs build --strict
 ```
 
 Changelog: [CHANGELOG.md](https://github.com/bilgin-kocak/harness-lab/blob/main/CHANGELOG.md).
-License: MIT, except the files of `studies/2026-11-math-feedback-haiku/` that its `LICENSE.md`
-puts under CC BY 4.0.
+License: MIT, except the files of `studies/2026-11-math-feedback-haiku/` and
+`studies/2026-12-lts-search-haiku/` that their `LICENSE.md` files put under CC BY 4.0.

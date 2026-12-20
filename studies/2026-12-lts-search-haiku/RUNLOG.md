@@ -296,8 +296,9 @@ holds what is needed to follow the run without them.
 - `REPORT.md`: a short report, drafted with Claude's help from the registration, this log and
   `RESULTS.md`, then checked by three checkers (facts, claims, licence) against the sources; 46 of
   47 findings applied (the 47th asked for no change). Draft for the owner's approval.
-- Second review of the package (a workflow: the same four areas, each with an adversarial
-  verifier). It confirmed the first round's fixes and found 11 more, all fixed:
+- Second review of the package (a workflow: four areas, namely the first round's fixes and the
+  code, the report, licence and privacy, and consistency across the texts, each with an
+  adversarial verifier). It confirmed the first round's fixes and found 11 more, all fixed:
   - the redactor's digit patterns are bounded and ASCII only, each label field has its own list
     of allowed labels, and lists have a maximum length (unique where they must be); its output
     on the real records is unchanged (same SHA-256), and the self-test now has 41 checks;

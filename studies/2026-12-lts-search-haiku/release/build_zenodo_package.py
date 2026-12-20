@@ -377,18 +377,25 @@ def check_records(root: Path, ids: set[str]) -> tuple[int, list[str]]:
         if not path.is_file():
             continue
         schema = redact_records.ATTEMPT_SCHEMA if rel.endswith("attempts.jsonl") else redact_records.RESERVATION_SCHEMA
-        text = path.read_text(encoding="utf-8")
-        if text and (not text.endswith("\n") or "\n\n" in text):
-            problems.append(f"{rel}: a blank line, or no newline at the end")
-        for n, line in enumerate(text.splitlines(), 1):
+        # Compare bytes, not lines: split on b"\n" only, so a CR, CRLF or any other line break
+        # between records is a difference too.
+        data = path.read_bytes()
+        parts = data.split(b"\n")
+        if parts[-1] != b"":
+            problems.append(f"{rel}: no newline at the end")
+        want = []
+        for n, line in enumerate(parts[:-1], 1):
             records += 1
             try:
-                out = redact_records.redact(json.loads(line), schema, f"{rel}:{n}", ids)
-            except ValueError as exc:
-                problems.append(str(exc))
+                out = redact_records.redact(json.loads(line.decode("utf-8")), schema, f"{rel}:{n}", ids)
+            except (ValueError, TypeError) as exc:
+                problems.append(f"{rel}:{n}: {exc}")
                 continue
-            if json.dumps(out, sort_keys=True, ensure_ascii=False, allow_nan=False) != line:
+            want.append(json.dumps(out, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n")
+            if want[-1].encode("utf-8") != line + b"\n":
                 problems.append(f"{rel}:{n}: not byte-identical to the redactor's output")
+        if not problems and "".join(want).encode("utf-8") != data:
+            problems.append(f"{rel}: not byte-identical to the redactor's output")
     return records, problems[:20]
 
 

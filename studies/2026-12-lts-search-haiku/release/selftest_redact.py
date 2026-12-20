@@ -98,10 +98,13 @@ def synthetic_attempt(reason: str = "does not compile: " + PLANT) -> dict:
 
 
 def raises(fn) -> bool:
+    """True if ``fn`` stops with ValueError, the redactor's only way to refuse; any other error fails."""
     try:
         fn()
     except ValueError:
         return True
+    except Exception:
+        return False
     return False
 
 
@@ -174,6 +177,10 @@ def main() -> int:
         "a label list too long in kept": lambda r: r["attempt"]["details"]["rounds"][0].__setitem__("kept", ["plan", "attempt 1", "attempt 2", "attempt 3", "attempt 4"]),
         "too many rounds": lambda r: r["attempt"]["details"].__setitem__("rounds", r["attempt"]["details"]["rounds"] * 9),
         "a round number out of range": lambda r: r["attempt"]["details"]["rounds"][0].__setitem__("round", 200),
+        "a float in an integer field (round)": lambda r: r["attempt"]["details"]["rounds"][0].__setitem__("round", 1234.5678),
+        "a boolean in an integer field (round)": lambda r: r["attempt"]["details"]["rounds"][0].__setitem__("round", True),
+        "a float in a count field (repetition)": lambda r: r.__setitem__("repetition", 1.25),
+        "an object inside kept": lambda r: r["attempt"]["details"]["rounds"][0].__setitem__("kept", [{"x": 1}]),
     }
     for name, change in probes.items():
         bad = synthetic_attempt()

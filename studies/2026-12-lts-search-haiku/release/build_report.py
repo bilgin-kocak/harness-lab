@@ -87,7 +87,9 @@ def render(markdown: str, pdf: Path, commit: str) -> None:
         )
         done = subprocess.run([node, "print_pdf.js", footer], cwd=work, capture_output=True, text=True)
         if done.returncode != 0:
-            raise SystemExit(f"printing REPORT.pdf failed: {done.stderr.strip()[-500:]}")
+            err = done.stderr.strip().splitlines()
+            first = next((line for line in err if "Error" in line), err[0] if err else "no message")
+            raise SystemExit(f"printing REPORT.pdf failed: {first}")
         shutil.copyfile(work / "REPORT.pdf", pdf)
 
 

@@ -1,40 +1,53 @@
 #!/usr/bin/env python3
 """Build the files for the study's Zenodo record, locally. Nothing is uploaded.
 
-Usage (from the repository root, on the machine that holds the study's records)::
+Usage (from the repository root)::
 
     python3 studies/2026-12-lts-search-haiku/release/build_zenodo_package.py \
-        --out NEW_EMPTY_FOLDER_OUTSIDE_THE_REPOSITORY \
-        [--records STUDY_DIR_WITH_RECORDS] [--commit COMMIT] [--version VERSION] \
+        --out NEW_FOLDER_OUTSIDE_THE_REPOSITORY \
+        [--records STUDY_DIR_OR_ARCHIVE] [--commit COMMIT] [--version VERSION] \
         [--doi 10.5281/zenodo.N] [--year YEAR] [--no-pdf] [--verify] [--release]
 
-It writes into --out:
+It builds in a temporary folder next to --out and moves it to --out only when every step has run,
+so a failed build leaves no files under their upload names. --out must not exist or be empty.
+The files:
 
 - ``harness-lab-<short commit>.tar.gz``: ``git archive`` of the repository at --commit (default
-  HEAD), under the prefix ``harness-lab-<short commit>/``. Only committed files: the attempt
-  records are git-ignored, so they are not in it.
+  HEAD), under the prefix ``harness-lab-<short commit>/``. Only committed files: this study's
+  attempt records are git-ignored, so they are not in it. It holds the whole repository,
+  including the earlier studies under ``studies/2026-11-*`` with their own records and licences.
 - ``lts-search-haiku_records-redacted.tar.gz``: the records of the smoke, dev and held-out phases
   with all text removed (``redact_records.py``), with ``MANIFEST.sha256``. --records is either the
   study folder that holds the run's full records (the default: this working tree's study folder,
   where the run wrote them), which is redacted afresh, or an archive this script built before,
-  which is copied. The archive is built byte-for-byte reproducibly; its SHA-256 must equal
-  ``RECORDS_SHA256`` below when that is set.
-- ``REPORT.pdf``: ``REPORT.md`` at --commit, rendered by ``build_report.py`` (pandoc and
+  which is copied. Either way its SHA-256 must equal ``RECORDS_SHA256``: the archive is built
+  byte for byte reproducibly.
+- ``REPORT.pdf``: ``REPORT.md`` at --commit, rendered by ``build_report.py`` (pandoc, node and
   Playwright's Chromium). --no-pdf leaves it out, and the build then has a release blocker.
 - ``README.md`` for the record, and ``SHA256SUMS`` for the files to upload;
-- outside the upload set: ``zenodo_metadata.json`` (filled from
-  ``zenodo_metadata.template.json``), ``UPLOAD_STEPS.md`` and ``CHECKS.txt``.
+- outside the upload set: ``zenodo_metadata.json`` (filled from the commit's
+  ``zenodo_metadata.template.json``), ``UPLOAD_STEPS.md`` (the commit's) and ``CHECKS.txt``.
+
+The template, the upload steps and the redactor are the commit's: the script refuses to run when
+this study's ``release/`` folder in the working tree differs from --commit.
 
 ``CHECKS.txt`` lists the release blockers: draft labels in ``RESULTS.md`` and ``REPORT.md`` at the
-commit, owner placeholders, a missing DOI, a missing PDF. With --release the script checks them
-first and writes nothing if there are any.
+commit, owner placeholders, a missing DOI, version "draft", a missing PDF, and every failed check
+of --verify. With --release (which implies --verify) the script checks the first kind before
+building and writes nothing if there are any; it exits 1 when any check fails.
 
-With --verify it also extracts both archives into a temporary folder; scans them for key-like
-strings, emails and session links; checks that the snapshot holds no record, Lean file, artifact
-or transcript of this study; checks every string of the redacted records against the redactor's
-allowed set and that no dropped field is left; checks the registration's and the analysis's
-SHA-256; and runs the registered ``analyze.py`` from the snapshot and the redacted records alone,
-comparing its output with ``analysis.json`` byte for byte.
+--verify extracts both archives into a temporary folder and checks that:
+
+- the snapshot has no key-like string outside ``tests/``, no email outside the expected domains
+  and no session link outside ``EXPECTED_SESSION_LINK_FILES``, and the records have none at all;
+- the snapshot's study folder holds no record, Lean file, artifact, transcript or reference proof;
+- the records archive holds exactly ``MANIFEST.sha256`` and the six record files, the manifest
+  lists exactly those six with matching hashes, and every record is a fixed point of the redactor
+  (its fields, structure, strings and numbers are all ones the redactor writes);
+- the registration and ``analysis.json`` have their registered SHA-256;
+- the registered ``analyze.py``, run from the snapshot and the redacted records alone, writes an
+  ``analysis.json`` byte-identical to the registered one and prints the same lines as
+  ``analysis_stdout.txt`` (the last line names the output path, so it differs).
 """
 
 from __future__ import annotations
@@ -62,22 +75,34 @@ RECORDS_NAME = "lts-search-haiku_records-redacted.tar.gz"
 REGISTRATION_SHA256 = "6d80297a0d7b1145004f57b611857198d0efe8dac928ede5efd67ec2362827c1"
 ANALYSIS_SHA256 = "9cc70a0405fa12466df27c5995e2047d74fa80b61404b715641d00c8921643e0"
 # The first build from the run's full records, 2026-12-20 (RUNLOG.md); the same bytes every build.
-RECORDS_SHA256: str | None = "e0bb7edc1c9d78aa1b580e11eda28097923b06b7eff1ba996cf4312ff6aa7650"
+RECORDS_SHA256 = "e0bb7edc1c9d78aa1b580e11eda28097923b06b7eff1ba996cf4312ff6aa7650"
+RECORD_FILES = tuple(f"{p}/{n}.jsonl" for p in redact_records.PHASES for n in ("attempts", "reservations"))
 TITLE = (
     "Does a configuration chosen by a registered search hold up on fresh problems? Code, "
     "text-free records and analysis of a pre-registered study (Claude Haiku 5.5, Left to Solve, "
     "Lean 4)"
 )
-DROPPED_KEYS = {"file", "text", "log_tail", "lts_reason", "request_id", "decl", "imports"}
+VERSION = re.compile(r"[0-9A-Za-z][0-9A-Za-z.+-]{0,31}")
+# The earlier study's commit trailer, kept on purpose and already public in its record
+# (10.5281/zenodo.25195432; that study's RELEASE_README.md, section 10).
+EXPECTED_SESSION_LINK_FILES = {
+    "studies/2026-11-math-feedback-haiku/snapshot_heldout.sh",
+    "studies/2026-11-math-feedback-haiku/provenance/swh_revision_64abcd7.json",
+}
+EXPECTED_EMAIL_DOMAINS = {"anthropic.com", "example.invalid", "example.com"}
 
 LICENSE_NOTE = (
     "The code (the `*.py` and `*.sh` files and `src/`) is under the MIT license (`LICENSE` at the\n"
     "repository's root), except the bundled htmx library (Zero-Clause BSD,\n"
-    "`src/harnesslab/web/static/htmx.LICENSE`). The study's other files, including the redacted\n"
+    "`src/harnesslab/web/static/htmx.LICENSE`). This study's other files, including the redacted\n"
     "records archive and the report, are under Creative Commons Attribution 4.0 International\n"
     "(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The problem ids, file paths and\n"
     "hashes refer to formal-conjectures and Left to Solve, both under the Apache License 2.0; their\n"
-    "texts and proofs are not in this record. `LICENSE.md` in the study folder gives the details."
+    "texts and proofs are not in this record. `LICENSE.md` in the study folder gives the details.\n"
+    "The snapshot holds the whole repository: files outside this study are under the root\n"
+    "`LICENSE` unless their folder has its own licence file, such as\n"
+    "`studies/2026-11-math-feedback-haiku/LICENSE.md`, whose exceptions (for example the saved API\n"
+    "responses in its `provenance/` folder and the miniF2F statements in its records) apply."
 )
 
 BLOCKER_FILES = ("RESULTS.md", "REPORT.md")
@@ -160,6 +185,12 @@ def readme_text(
 ) -> str:
     repo_dir = f"harness-lab-{short}"
     rows = "\n".join(f"| `{name}` | {size:,} | `{digest}` |" for name, size, digest in files)
+    pdf = (
+        f"- **`REPORT.pdf`**: a short report on the study, rendered from `REPORT.md` at commit "
+        f"`{short}`.\n"
+        if any(name == "REPORT.pdf" for name, _, _ in files)
+        else ""
+    )
     return f"""# Does a configuration chosen by a registered search hold up on fresh problems?
 
 Claude Haiku 5.5 on Left to Solve (Lean 4): code, text-free records and analysis of a
@@ -180,14 +211,16 @@ https://github.com/bilgin-kocak/harness-lab.
   harness code is in `{repo_dir}/src/harnesslab/`.
 - **`{RECORDS_NAME}`**: every attempt and reservation record of the smoke test, the search on dev
   and the held-out phase, in the store's layout (`smoke/`, `dev/`, `held_out/`), with all text
-  removed by `release/redact_records.py`: the model's files, plans and replies, the checker's log
-  tail and LTS's reason, the declaration and imports the checker reported, and the API's request
-  ids are dropped; the checker's short reasons are replaced by fixed class labels. What is left is
-  ids, hashes, numbers, timestamps and fixed labels. `MANIFEST.sha256` lists its files.
-- **`REPORT.pdf`**: a short report on the study, rendered from `REPORT.md` at commit `{short}`.
-
-Not in this record, for licence reasons (`REGISTRATION.md`, section 15): the problem texts, the
-prompts, the model's output, the transcripts, the checker's logs and LTS's merged proofs.
+  removed by `release/redact_records.py`: the model's files and plans, the checker's log tail and
+  LTS's reason, the declaration and imports the checker reported, and the API's request ids are
+  dropped; the checker's short reasons are replaced by fixed class labels. What is left is ids,
+  hashes, numbers, timestamps and fixed labels. `MANIFEST.sha256` lists its files.
+{pdf}
+Of this study, the problem texts, the prompts, the model's output, the transcripts, the checker's
+logs and LTS's merged proofs are not in this record, for licence reasons (`REGISTRATION.md`,
+section 15). The snapshot is the whole repository, so it also holds the earlier studies
+(`studies/2026-11-*`), whose committed records include their model output and miniF2F statements
+under those studies' own terms (`studies/2026-11-math-feedback-haiku/LICENSE.md`).
 
 ## Verify the files
 
@@ -247,7 +280,7 @@ stay with the study's owner; `RUNLOG.md` says how they were checked.
 
 def fill_template(template: str, values: dict[str, str]) -> dict:
     for key, value in values.items():
-        template = template.replace("{{" + key + "}}", value)
+        template = template.replace("{{" + key + "}}", json.dumps(value)[1:-1])
     left = re.findall(r"\{\{[a-z_]+\}\}", template)
     if left:
         raise SystemExit(f"unfilled template fields: {left}")
@@ -275,7 +308,10 @@ def release_blockers(top: Path, commit: str, extra: dict[str, str]) -> list[str]
     return found
 
 
-def scan(root: Path) -> dict[str, object]:
+def scan(root: Path, prefix: str = "") -> dict[str, object]:
+    """Key-like strings, emails and session links in every file (gzip members decompressed).
+
+    Paths are reported relative to ``root`` with ``prefix`` removed."""
     counts: dict[str, int] = {name: 0 for name in KEY_PATTERNS}
     key_files: set[str] = set()
     emails: dict[str, int] = {}
@@ -283,6 +319,8 @@ def scan(root: Path) -> dict[str, object]:
     files = 0
     for path in sorted(p for p in root.rglob("*") if p.is_file()):
         files += 1
+        rel = str(path.relative_to(root))
+        rel = rel[len(prefix):] if prefix and rel.startswith(prefix) else rel
         data = path.read_bytes()
         if path.suffix == ".gz":
             try:
@@ -293,52 +331,64 @@ def scan(root: Path) -> dict[str, object]:
             n = len(pattern.findall(data))
             counts[name] += n
             if n:
-                key_files.add(str(path.relative_to(root)))
+                key_files.add(rel)
         for m in EMAIL.findall(data):
             domain = m.split(b"@", 1)[1].decode("ascii", "replace").lower()
             emails[domain] = emails.get(domain, 0) + 1
         if SESSION_LINK.search(data):
-            session_files.append(str(path.relative_to(root)))
-    outside_tests = sorted(f for f in key_files if "tests" not in Path(f).parts[:2])
+            session_files.append(rel)
     return {
         "files": files,
         "key_patterns": counts,
-        "key_pattern_files_outside_tests": outside_tests,
+        "key_pattern_files_outside_tests": sorted(f for f in key_files if not f.startswith("tests/")),
         "email_domains": emails,
         "session_link_files": session_files,
+        "unexpected_session_link_files": sorted(set(session_files) - EXPECTED_SESSION_LINK_FILES),
     }
 
 
-def check_redacted(root: Path, ids: set[str]) -> tuple[int, int, list[str]]:
-    """Every string allowed, no dropped key left. Returns (records, strings, problems)."""
+def check_records(root: Path, ids: set[str]) -> tuple[int, list[str]]:
+    """The archive's files, its manifest, and each record a fixed point of the redactor."""
     problems: list[str] = []
-    records = strings = 0
-
-    def walk(x: object, where: str) -> None:
-        nonlocal strings
-        if isinstance(x, dict):
-            for k, v in x.items():
-                if k in DROPPED_KEYS:
-                    problems.append(f"{where}: dropped field {k!r} present")
-                walk(v, f"{where}.{k}")
-        elif isinstance(x, list):
-            for v in x:
-                walk(v, f"{where}[]")
-        elif isinstance(x, str):
-            strings += 1
-            if not redact_records.allowed(x, ids):
-                problems.append(f"{where}: string not allowed")
-
-    for path in sorted(root.rglob("*.jsonl")):
+    present = sorted(str(p.relative_to(root)) for p in root.rglob("*") if p.is_file())
+    expected = sorted(("MANIFEST.sha256", *RECORD_FILES))
+    if present != expected:
+        problems.append(f"files {present}, expected {expected}")
+    listed: dict[str, str] = {}
+    manifest = root / "MANIFEST.sha256"
+    if manifest.is_file():
+        for line in manifest.read_text(encoding="utf-8").splitlines():
+            digest, name = line.split(None, 1)
+            listed[name] = digest
+    if sorted(listed) != sorted(RECORD_FILES):
+        problems.append(f"MANIFEST.sha256 lists {sorted(listed)}")
+    for name, digest in listed.items():
+        if (root / name).is_file() and sha256(root / name) != digest:
+            problems.append(f"MANIFEST.sha256: {name} does not match")
+    records = 0
+    for rel in RECORD_FILES:
+        path = root / rel
+        if not path.is_file():
+            continue
+        schema = redact_records.ATTEMPT_SCHEMA if rel.endswith("attempts.jsonl") else redact_records.RESERVATION_SCHEMA
         for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            if line.strip():
-                records += 1
-                walk(json.loads(line), f"{path.relative_to(root)}:{n}")
-    return records, strings, problems[:20]
+            records += 1
+            record = json.loads(line)
+            try:
+                same = redact_records.redact(record, schema, f"{rel}:{n}", ids) == record
+            except ValueError as exc:
+                problems.append(str(exc))
+                continue
+            if not same:
+                problems.append(f"{rel}:{n}: not a fixed point of the redactor")
+    return records, problems[:20]
 
 
-def verify(repo_archive: Path, records_archive: Path, short: str) -> list[str]:
+def verify(repo_archive: Path, records_archive: Path, short: str) -> tuple[list[str], list[str]]:
+    """Returns the report lines and the failed checks."""
     lines: list[str] = []
+    failures: list[str] = []
+    prefix = f"harness-lab-{short}/"
     with tempfile.TemporaryDirectory(prefix="zenodo-verify-") as tmp:
         tmp_path = Path(tmp)
         with tarfile.open(repo_archive) as tar:
@@ -348,9 +398,18 @@ def verify(repo_archive: Path, records_archive: Path, short: str) -> list[str]:
         root = tmp_path / "repo" / f"harness-lab-{short}"
         study = root / STUDY_REL
 
-        for label, path in (("snapshot", tmp_path / "repo"), ("redacted records", tmp_path / "records")):
-            result = scan(path)
-            lines.append(f"scan of the {label} ({result['files']} files): {json.dumps(result)}")
+        snap = scan(tmp_path / "repo", prefix)
+        lines.append(f"scan of the snapshot ({snap['files']} files): {json.dumps(snap)}")
+        if snap["key_pattern_files_outside_tests"]:
+            failures.append(f"key-like strings outside tests/: {snap['key_pattern_files_outside_tests']}")
+        if set(snap["email_domains"]) - EXPECTED_EMAIL_DOMAINS:
+            failures.append(f"unexpected email domains: {sorted(set(snap['email_domains']) - EXPECTED_EMAIL_DOMAINS)}")
+        if snap["unexpected_session_link_files"]:
+            failures.append(f"unexpected session links: {snap['unexpected_session_link_files']}")
+        recs = scan(tmp_path / "records")
+        lines.append(f"scan of the redacted records ({recs['files']} files): {json.dumps(recs)}")
+        if any(recs["key_patterns"].values()) or recs["email_domains"] or recs["session_link_files"]:
+            failures.append("key-like strings, emails or session links in the redacted records")
 
         leaked = sorted(
             str(p.relative_to(study))
@@ -359,31 +418,32 @@ def verify(repo_archive: Path, records_archive: Path, short: str) -> list[str]:
             or p.name.endswith(".jsonl.gz")
             or {"artifacts", "transcripts", "refs"} & set(p.relative_to(study).parts)
         )
-        lines.append(f"records, Lean files, artifacts or transcripts in the snapshot's study folder: {leaked}")
+        lines.append(f"records, Lean files, artifacts, transcripts or reference proofs in the snapshot's study folder: {leaked}")
+        if leaked:
+            failures.append(f"study files that must not be released: {leaked}")
 
         ids = redact_records.problem_ids(study)
-        n_rec, n_str, problems = check_redacted(tmp_path / "records", ids)
-        lines.append(
-            f"redacted records: {n_rec} records, {n_str} strings checked, problems {problems}"
-        )
-        bad = 0
-        for line in (tmp_path / "records" / "MANIFEST.sha256").read_text().splitlines():
-            digest, name = line.split(None, 1)
-            if sha256(tmp_path / "records" / name) != digest:
-                bad += 1
-        lines.append(f"redacted records MANIFEST.sha256: {bad} mismatched")
+        n_rec, problems = check_records(tmp_path / "records", ids)
+        lines.append(f"redacted records: {n_rec} records, each a fixed point of the redactor; problems {problems}")
+        if problems:
+            failures.append(f"redacted records: {len(problems)} problem(s)")
 
         reg = sha256(study / "REGISTRATION.md")
         lines.append(f"REGISTRATION.md SHA-256 {reg}: {'matches' if reg == REGISTRATION_SHA256 else 'DIFFERS'}")
+        if reg != REGISTRATION_SHA256:
+            failures.append("REGISTRATION.md differs from the registered hash")
         registered = sha256(study / "analysis.json")
         lines.append(
             f"snapshot analysis.json SHA-256 {registered}: "
             f"{'matches the registered output' if registered == ANALYSIS_SHA256 else 'DIFFERS'}"
         )
+        if registered != ANALYSIS_SHA256:
+            failures.append("the snapshot's analysis.json differs from the registered output")
 
-        for p in sorted((tmp_path / "records").iterdir()):
-            if p.is_dir():
-                shutil.copytree(p, study / p.name, dirs_exist_ok=True)
+        for rel in RECORD_FILES:
+            if (tmp_path / "records" / rel).is_file():
+                (study / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(tmp_path / "records" / rel, study / rel)
         recomputed = tmp_path / "analysis_recomputed.json"
         run = subprocess.run(
             [sys.executable, "-I", "-B", str(study / "analyze.py"), "--out", str(recomputed)],
@@ -391,12 +451,15 @@ def verify(repo_archive: Path, records_archive: Path, short: str) -> list[str]:
         )
         if run.returncode != 0:
             lines.append(f"analyze.py FAILED (exit {run.returncode}): {run.stderr[-2000:]}")
+            failures.append("analyze.py failed")
         else:
             same = recomputed.read_bytes() == (study / "analysis.json").read_bytes()
             lines.append(
                 "analyze.py from the snapshot and the redacted records alone: output "
                 f"{'byte-identical to' if same else 'DIFFERS from'} the snapshot's analysis.json"
             )
+            if not same:
+                failures.append("the recomputed analysis.json differs")
             expected = (study / "analysis_stdout.txt").read_text().splitlines()
             got = run.stdout.splitlines()
             differing = [i + 1 for i, (a, b) in enumerate(zip(expected, got, strict=False)) if a != b]
@@ -404,7 +467,20 @@ def verify(repo_archive: Path, records_archive: Path, short: str) -> list[str]:
                 f"printed summary: {len(got)} lines against {len(expected)} in analysis_stdout.txt; "
                 f"lines that differ: {differing} (the last line names the output path)"
             )
-    return lines
+            if len(got) != len(expected) or differing not in ([], [len(expected)]):
+                failures.append("analyze.py printed other lines than analysis_stdout.txt")
+    return lines, failures
+
+
+def pdf_tools_missing() -> str | None:
+    for tool in ("pandoc", "node"):
+        if not shutil.which(tool):
+            return f"{tool} is not installed"
+    with tempfile.TemporaryDirectory(prefix="pdf-check-") as tmp:
+        run = subprocess.run(["node", "-e", "require('playwright')"], cwd=tmp, capture_output=True, text=True)
+    if run.returncode != 0:
+        return "node cannot load the playwright package (set NODE_PATH to the folder that holds it)"
+    return None
 
 
 def main() -> int:
@@ -417,8 +493,16 @@ def main() -> int:
     ap.add_argument("--year", default=None, help="the publication year (default: the commit's)")
     ap.add_argument("--no-pdf", action="store_true")
     ap.add_argument("--verify", action="store_true")
-    ap.add_argument("--release", action="store_true", help="stop if any release blocker is left")
+    ap.add_argument("--release", action="store_true", help="implies --verify; stop on any release blocker")
     args = ap.parse_args()
+    if args.release:
+        args.verify = True
+    if not VERSION.fullmatch(args.version):
+        ap.error("--version must be letters, digits, '.', '+' or '-' (for example 1.0)")
+    if args.doi is not None and not re.fullmatch(r"10\.5281/zenodo\.[0-9]+", args.doi):
+        ap.error("--doi must be 10.5281/zenodo.<number> (the sandbox's 10.5072 is refused)")
+    if args.year is not None and not re.fullmatch(r"20[0-9]{2}", args.year):
+        ap.error("--year must be a year such as 2027")
 
     top = Path(git("rev-parse", "--show-toplevel", cwd=HERE)).resolve()
     out = args.out.resolve()
@@ -430,24 +514,39 @@ def main() -> int:
     inside = next((w for w in [top, *worktrees] if out.is_relative_to(w)), None)
     if inside is not None:
         raise SystemExit(f"--out must be outside every working tree of the repository ({inside})")
-    if args.doi is not None and not re.fullmatch(r"10\.5281/zenodo\.[0-9]+", args.doi):
-        raise SystemExit("--doi must be 10.5281/zenodo.<number> (the sandbox's 10.5072 is refused)")
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        raise SystemExit(f"{out} exists and is not an empty folder")
     commit = git("rev-parse", "--verify", f"{args.commit}^{{commit}}", cwd=top)
     short = commit[:7]
+    release_rel = f"{STUDY_REL}/release"
+    changed = subprocess.run(["git", "diff", "--quiet", commit, "--", release_rel], cwd=top).returncode != 0
+    untracked = git("ls-files", "--others", "--exclude-standard", "--", release_rel, cwd=top)
+    if changed or untracked:
+        raise SystemExit(
+            f"{release_rel} in the working tree differs from {short}: commit it, or check out that commit"
+        )
     year = args.year or git("show", "-s", "--format=%cI", commit, cwd=top)[:4]
     if hashlib.sha256(git_show(top, commit, f"{STUDY_REL}/REGISTRATION.md")).hexdigest() != REGISTRATION_SHA256:
         raise SystemExit(f"REGISTRATION.md at {short} does not have the registered SHA-256")
     if hashlib.sha256(git_show(top, commit, f"{STUDY_REL}/analysis.json")).hexdigest() != ANALYSIS_SHA256:
         raise SystemExit(f"analysis.json at {short} is not the registered output")
-    records_dir = (args.records or top / STUDY_REL).resolve()
+    records_src = (args.records or top / STUDY_REL).resolve()
+    if records_src.is_file() and sha256(records_src) != RECORDS_SHA256:
+        raise SystemExit(f"{records_src} is not the recorded records archive (SHA-256 {RECORDS_SHA256})")
+    if not args.no_pdf:
+        missing = pdf_tools_missing()
+        if missing:
+            raise SystemExit(f"REPORT.pdf needs pandoc, node and Playwright: {missing} (or pass --no-pdf)")
 
     doi_text = f"https://doi.org/{args.doi}" if args.doi else "[Owner: Zenodo DOI]"
     citation = f"Kocak, Bilgin ({year}). {TITLE} [Data set]. Zenodo. {doi_text}"
-    template = (HERE / "zenodo_metadata.template.json").read_text(encoding="utf-8")
+    template = git_show(top, commit, f"{release_rel}/zenodo_metadata.template.json").decode("utf-8")
     template_body = json.dumps(json.loads(template)["metadata"], ensure_ascii=False)
     blockers = release_blockers(
         top, commit, {"citation": citation, "zenodo_metadata.template.json": template_body}
     )
+    if args.version == "draft":
+        blockers.append("version: draft (pass --version)")
     if args.no_pdf:
         blockers.append("REPORT.pdf: left out (--no-pdf)")
     if args.release and blockers:
@@ -455,58 +554,68 @@ def main() -> int:
         print(f"--release: {len(blockers)} release blocker(s) left; nothing written", file=sys.stderr)
         return 1
 
-    if out.exists() and any(out.iterdir()):
-        raise SystemExit(f"{out} is not empty")
-    out.mkdir(parents=True, exist_ok=True)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix=f".{out.name}-building-", dir=out.parent))
+    try:
+        repo_archive = work / f"harness-lab-{short}.tar.gz"
+        subprocess.run(
+            ["git", "archive", "--format=tar.gz", f"--prefix=harness-lab-{short}/", "-o", str(repo_archive), commit],
+            cwd=top, check=True,
+        )
+        records_archive = work / RECORDS_NAME
+        if records_src.is_file():
+            shutil.copyfile(records_src, records_archive)
+        else:
+            build_records(records_src, records_archive)
+        records_sha = sha256(records_archive)
+        if records_sha != RECORDS_SHA256:
+            raise SystemExit(f"{RECORDS_NAME} has SHA-256 {records_sha}, not the recorded {RECORDS_SHA256}")
 
-    repo_archive = out / f"harness-lab-{short}.tar.gz"
-    subprocess.run(
-        ["git", "archive", "--format=tar.gz", f"--prefix=harness-lab-{short}/", "-o", str(repo_archive), commit],
-        cwd=top, check=True,
-    )
-    records_archive = out / RECORDS_NAME
-    if records_dir.is_file():
-        shutil.copyfile(records_dir, records_archive)
-    else:
-        build_records(records_dir, records_archive)
-    records_sha = sha256(records_archive)
-    if RECORDS_SHA256 is not None and records_sha != RECORDS_SHA256:
-        raise SystemExit(f"{RECORDS_NAME} has SHA-256 {records_sha}, not the recorded {RECORDS_SHA256}")
+        upload = [repo_archive, records_archive]
+        if not args.no_pdf:
+            import build_report  # noqa: PLC0415  (needs pandoc and Playwright only here)
 
-    upload = [repo_archive, records_archive]
-    if not args.no_pdf:
-        import build_report  # noqa: PLC0415  (needs pandoc and Playwright only here)
+            pdf = work / "REPORT.pdf"
+            build_report.render(git_show(top, commit, f"{STUDY_REL}/REPORT.md").decode("utf-8"), pdf, commit)
+            upload.append(pdf)
 
-        pdf = out / "REPORT.pdf"
-        build_report.render(git_show(top, commit, f"{STUDY_REL}/REPORT.md").decode("utf-8"), pdf, commit)
-        upload.append(pdf)
+        metadata = fill_template(
+            template,
+            {"commit": commit, "repo_archive": repo_archive.name, "records_archive": RECORDS_NAME, "version": args.version},
+        )
+        files = [(p.name, p.stat().st_size, sha256(p)) for p in upload]
+        (work / "README.md").write_text(readme_text(commit, short, args.version, files, citation), encoding="utf-8")
+        names = [p.name for p in upload] + ["README.md"]
+        (work / "SHA256SUMS").write_text("".join(f"{sha256(work / n)}  {n}\n" for n in names), encoding="utf-8")
+        names.append("SHA256SUMS")
+        (work / "zenodo_metadata.json").write_text(
+            json.dumps(metadata, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        (work / "UPLOAD_STEPS.md").write_bytes(git_show(top, commit, f"{release_rel}/UPLOAD_STEPS.md"))
 
-    files = [(p.name, p.stat().st_size, sha256(p)) for p in upload]
-    (out / "README.md").write_text(readme_text(commit, short, args.version, files, citation), encoding="utf-8")
-    names = [p.name for p in upload] + ["README.md"]
-    (out / "SHA256SUMS").write_text("".join(f"{sha256(out / n)}  {n}\n" for n in names), encoding="utf-8")
-    names.append("SHA256SUMS")
-
-    metadata = fill_template(
-        template,
-        {"commit": commit, "repo_archive": repo_archive.name, "records_archive": RECORDS_NAME, "version": args.version},
-    )
-    (out / "zenodo_metadata.json").write_text(json.dumps(metadata, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    shutil.copyfile(HERE / "UPLOAD_STEPS.md", out / "UPLOAD_STEPS.md")
-
-    summary = [f"commit {commit}", f"version {args.version}", f"records read from {records_dir}"]
-    summary += [f"upload: {n}  {human((out / n).stat().st_size)}  sha256 {sha256(out / n)}" for n in names]
-    summary.append(
-        f"{RECORDS_NAME} SHA-256 {records_sha}: "
-        + ("no recorded value to compare" if RECORDS_SHA256 is None else "matches the recorded value")
-    )
-    summary.append(f"release blockers: {len(blockers)}")
-    summary += [f"  - {b}" for b in blockers]
-    if args.verify:
-        summary += verify(repo_archive, records_archive, short)
-    (out / "CHECKS.txt").write_text("\n".join(summary) + "\n", encoding="utf-8")
+        summary = [f"commit {commit}", f"version {args.version}", f"records read from {records_src}"]
+        summary += [f"upload: {n}  {human((work / n).stat().st_size)}  sha256 {sha256(work / n)}" for n in names]
+        summary.append(f"{RECORDS_NAME} SHA-256 {records_sha}: matches the recorded value")
+        failures: list[str] = []
+        if args.verify:
+            lines, failures = verify(repo_archive, records_archive, short)
+            summary += lines
+        else:
+            summary.append("not verified (run with --verify)")
+        blockers += [f"check failed: {f}" for f in failures]
+        summary.append(f"check failures: {len(failures)}")
+        summary.append(f"release blockers: {len(blockers)}")
+        summary += [f"  - {b}" for b in blockers]
+        (work / "CHECKS.txt").write_text("\n".join(summary) + "\n", encoding="utf-8")
+        if out.exists():
+            out.rmdir()
+        work.rename(out)
+    except BaseException:
+        shutil.rmtree(work, ignore_errors=True)
+        raise
     print("\n".join(summary))
-    return 0
+    print(f"wrote {out}")
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":

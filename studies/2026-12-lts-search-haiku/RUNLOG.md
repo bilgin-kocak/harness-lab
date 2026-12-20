@@ -36,7 +36,9 @@ holds what is needed to follow the run without them.
 
 - **Commit:** `022e7669906d5d695f96c2e52a59dbfeb6fc8dd3` (2026-12-19, pushed before the first paid
   call).
-- **Paid calls before registration:** none.
+- **Paid calls before registration:** none. (Recorded 2026-12-20, for the release: the commit time
+  is 09:31:24 UTC; this machine's remote-tracking reflog has the push at 09:31:29 UTC; the first
+  reservation of the smoke test started at 09:42:21 UTC.)
 - 2026-12-19, 09:30 UTC: prices re-checked against the live pricing page (`price_check.md`):
   unchanged.
 
@@ -273,3 +275,24 @@ holds what is needed to follow the run without them.
   registered one.
 - The full records (`attempts.jsonl`, with problem texts and model output) are not in the package
   and not in git.
+- Review of the package (a workflow: four reviewers for redaction and privacy, a clean-room build,
+  claims and metadata, and the upload steps, each with an adversarial verifier). No text from the
+  records leaked: every raw text field of all 1,956 attempts was searched for in the archive, and
+  the only shared strings are problem ids and the checker's fixed acceptance and memory texts.
+  Fixed after it:
+  - the redactor checks each field by its own rule (ids only in `task_id`, hashes of 32 or 64 hex
+    digits only in hash fields, and so on), numbers by type and range, and the acceptance text as
+    a literal; fields always null must stay null. Its output on the real records is unchanged
+    (same SHA-256); the self-test now has 29 checks;
+  - the builder fails (exit 1, "check failures") when a check fails, `--release` implies
+    `--verify`, every record must be a fixed point of the redactor, the build happens in a
+    temporary folder, the template and upload steps are read from the commit, and the two
+    session links of the earlier study (its commit trailer) are expected, any other fails;
+  - the description, the README and `UPLOAD_STEPS.md` say that the snapshot also holds the earlier
+    studies' records under their own terms, and no longer say the records held the model's
+    replies (they never did); `LICENSE.md` names the catalogue's labels in `split.json` and
+    `snapshot.json`; `UPLOAD_STEPS.md` gained the draft build, the PDF tools, `--year` and the
+    API upload line.
+- `REPORT.md`: a short report, drafted with Claude's help from the registration, this log and
+  `RESULTS.md`, then checked by three checkers (facts, claims, licence) against the sources; 46 of
+  47 findings applied (the 47th asked for no change). Draft for the owner's approval.

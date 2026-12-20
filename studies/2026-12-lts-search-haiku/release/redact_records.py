@@ -18,15 +18,20 @@ the same order, keeping only the fields of ``SCHEMA``:
   ``reason``), which can quote the model's file. The label keeps exactly the class
   ``analyze.py`` reads from the reason (its failure classes for E3).
 
-It fails closed: a field not in ``SCHEMA`` stops it, and every string it writes must be in
-``VOCAB`` or match ``PATTERNS`` (hashes, timestamps, the study's problem ids, and fixed vocabularies). The registered
-``analyze.py``, run on the redacted records, gives a byte-identical ``analysis.json``; the
-release builder checks that.
+It fails closed: a field not in ``SCHEMA`` stops it, and so does any value the rule of its field
+does not allow (``allowed``). A string must be in ``VOCAB``, or be what its field holds: a
+problem id in ``task_id``, a hash of 32 or 64 hex digits in a hash field, a timestamp in a ``*_at``
+field, the config label, the checker's ``check times`` line, or the fixed acceptance and memory
+texts in a reason. A number must be an int or a finite float in its field's range, and fields
+that are always null (``error``, ``harness_error``, ``refusal_category``) must stay null. The
+registered ``analyze.py``, run on the redacted records, gives a byte-identical ``analysis.json``;
+the release builder checks that.
 """
 
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -34,14 +39,19 @@ from typing import Any
 
 PHASES = ("smoke", "dev", "held_out")
 
-# A schema node is: KEEP (keep the scalar as is, checked by allowed()), a dict of sub-schemas, a
-# one-element list (each item has that schema), DROP, EMPTY (an empty object or list, kept; any
-# content stops the script), or a callable (replaces the value).
+# A schema node is: KEEP (keep the scalar as is, checked by allowed() under its field's rule), a
+# dict of sub-schemas, a one-element list (each item has that schema), DROP, EMPTY (an empty object
+# or list, kept; any content stops the script), NONE (must be null), KEEP_STR (KEEP for a string
+# only), or a callable (replaces the value).
 KEEP = "keep"
 DROP = "drop"
 EMPTY = "empty"  # always empty in these records; kept only while it stays empty
+NONE = "none"  # always null in these records; kept only while it stays null
+KEEP_STR = "keep_str"  # like KEEP, but only a string
 
-KERNEL_ACCEPTED = re.compile(r"kernel accepted; axioms within [A-Za-z., ]+")
+# The checker's acceptance text (src/harnesslab/domains/lean_lts/verifier.py, ACCEPTED_REASON;
+# LTS's tools/check.sh prints it as a literal) and its memory-cap text.
+ACCEPTED_REASON = "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
 MEMORY_CAP = re.compile(r"the check went over the memory cap of [0-9]+ MB")
 
 
@@ -53,7 +63,7 @@ def class_label(reason: Any) -> str:
     ``round1_class`` gives it, tested in the same order; each label falls in its own class again.
     """
     text = str(reason or "")
-    if KERNEL_ACCEPTED.fullmatch(text) or MEMORY_CAP.fullmatch(text):
+    if text == ACCEPTED_REASON or MEMORY_CAP.fullmatch(text):
         return text
     low = text.lower()
     if low.startswith("lint"):
@@ -97,7 +107,7 @@ ATTEMPT_SCHEMA: dict[str, Any] = {
                     "kind": KEEP,
                     "latency_s": KEEP,
                     "model": KEEP,
-                    "refusal_category": KEEP,
+                    "refusal_category": NONE,
                     "request_id": DROP,
                     "round": KEEP,
                     "stop_reason": KEEP,
@@ -135,7 +145,7 @@ ATTEMPT_SCHEMA: dict[str, Any] = {
                         "verdict": KEEP,
                         "wait_seconds": KEEP,
                     },
-                    "kept": [KEEP],
+                    "kept": [KEEP_STR],
                     "outcome": KEEP,
                     "prompt_tokens_estimate": KEEP,
                     "round": KEEP,
@@ -147,7 +157,7 @@ ATTEMPT_SCHEMA: dict[str, Any] = {
             "stop": KEEP,
             "worst_case_exceeded": KEEP,
         },
-        "error": KEEP,
+        "error": NONE,
         "output": {
             "file": DROP,
             "file_sha256": KEEP,
@@ -175,7 +185,7 @@ ATTEMPT_SCHEMA: dict[str, Any] = {
     "config_label": KEEP,
     "finished_at": KEEP,
     "freeze_sha256": KEEP,
-    "harness_error": KEEP,
+    "harness_error": NONE,
     "metrics": {
         k: KEEP
         for k in (
@@ -196,7 +206,7 @@ ATTEMPT_SCHEMA: dict[str, Any] = {
     "started_at": KEEP,
     "task_hash": KEEP,
     "task_id": KEEP,
-    "task_tags": [KEEP],
+    "task_tags": [KEEP_STR],
     "verdict": {
         "checker": KEEP,
         "details": {
@@ -241,26 +251,57 @@ VOCAB = {
     "solved_on_lts", "proof", "disproof", "OMA.solution", "OMA.disproof", "ok", "lean-lts", "1",
     "claude-haiku-5-5", "baseline", "attempt 1", "attempt 2", "attempt 3", "no file produced",
     "lint", "statement guard", "lean: killed)", "does not compile", "axiom", "other rejection",
-    "kernel accepted", "lefttosolve tools/check.sh @ 0b985ef97b04",
+    "lefttosolve tools/check.sh @ 0b985ef97b04",
 }
-PATTERNS = {
-    "hash": re.compile(r"[0-9a-f]{8,64}"),
-    "timestamp": re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:[+-]\d\d:\d\d|Z)"),
-    "config label": re.compile(r"(?:grid|smoke):planning=(?:true|false),feedback_rounds=\d,retries=\d"),
-    "check times": re.compile(r"(?:check times:(?: [a-z_]+=[0-9]+(?:\.[0-9]+)?)*)?"),  # empty: no check ran
-    "kernel accepted": KERNEL_ACCEPTED,
-    "memory cap": MEMORY_CAP,
-}
+HASH = re.compile(r"[0-9a-f]{32}|[0-9a-f]{64}")
+TIMESTAMP = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:[+-]\d\d:\d\d|Z)")
+CONFIG_LABEL = re.compile(r"(?:grid|smoke):planning=(?:true|false),feedback_rounds=\d,retries=\d")
+# check.sh's own timing line; empty when no check ran (the memory cap)
+CHECK_TIMES = re.compile(
+    r"(?:check times:(?: (?:lint|prepare|stage|build|lean|audit|total)=[0-9]+(?:\.[0-9]+)?)*)?"
+)
+HASH_FIELDS = {"id", "reservation_id", "sha256"}  # plus every field ending in _sha256 or _hash
+INT_RANGES = {"seed": (0, 2**32), "returncode": (-128, 256)}
+INT_RANGE = (0, 10**7)  # counts, tokens, sizes, rounds, repetitions
+FLOAT_RANGE = (0.0, 1e5)  # seconds, dollars, megabytes
 
 
-def allowed(value: str, ids: set[str]) -> bool:
-    return value in VOCAB or value in ids or any(p.fullmatch(value) for p in PATTERNS.values())
+def allowed(value: Any, ids: set[str], field: str = "") -> bool:
+    """Whether ``value`` may stand in ``field`` (the key that holds it; list items take the list's key).
+
+    Strings: VOCAB anywhere; otherwise only what the field holds. Numbers: ints and finite floats
+    in the field's range. Booleans and null pass.
+    """
+    if value is None or isinstance(value, bool):
+        return True
+    if isinstance(value, int):
+        lo, hi = INT_RANGES.get(field, INT_RANGE)
+        return lo <= value < hi
+    if isinstance(value, float):
+        return math.isfinite(value) and FLOAT_RANGE[0] <= value < FLOAT_RANGE[1]
+    if not isinstance(value, str):
+        return False
+    if value in VOCAB:
+        return True
+    if field == "task_id":
+        return value in ids
+    if field in HASH_FIELDS or field.endswith(("_sha256", "_hash")):
+        return HASH.fullmatch(value) is not None
+    if field.endswith("_at"):
+        return TIMESTAMP.fullmatch(value) is not None
+    if field == "config_label":
+        return CONFIG_LABEL.fullmatch(value) is not None
+    if field == "check_times":
+        return CHECK_TIMES.fullmatch(value) is not None
+    if field == "reason":
+        return value == ACCEPTED_REASON or MEMORY_CAP.fullmatch(value) is not None
+    return False
 
 
-def redact(value: Any, schema: Any, where: str, ids: set[str]) -> Any:
+def redact(value: Any, schema: Any, where: str, ids: set[str], field: str = "") -> Any:
     if callable(schema):
         out = schema(value)
-        if not allowed(out, ids):
+        if not allowed(out, ids, field):
             raise ValueError(f"{where}: label {out!r} is not allowed")
         return out
     if isinstance(schema, dict):
@@ -270,24 +311,30 @@ def redact(value: Any, schema: Any, where: str, ids: set[str]) -> Any:
         if unknown:
             raise ValueError(f"{where}: fields not in the schema: {unknown}")
         return {
-            k: redact(v, schema[k], f"{where}.{k}", ids)
+            k: redact(v, schema[k], f"{where}.{k}", ids, k)
             for k, v in value.items()
             if schema[k] != DROP
         }
     if isinstance(schema, list):
         if not isinstance(value, list):
             raise ValueError(f"{where}: expected a list")
-        return [redact(v, schema[0], f"{where}[]", ids) for v in value]
+        return [redact(v, schema[0], f"{where}[]", ids, field) for v in value]
     if schema == EMPTY:
         if value not in ({}, []):
             raise ValueError(f"{where}: expected an empty object or list")
         return value
-    if schema != KEEP:
+    if schema == NONE:
+        if value is not None:
+            raise ValueError(f"{where}: expected null")
+        return value
+    if schema == KEEP_STR and not isinstance(value, str):
+        raise ValueError(f"{where}: expected a string")
+    if schema not in (KEEP, KEEP_STR):
         raise ValueError(f"{where}: bad schema node")
     if isinstance(value, (dict, list)):
         raise ValueError(f"{where}: a structure where the schema keeps a scalar")
-    if isinstance(value, str) and not allowed(value, ids):
-        raise ValueError(f"{where}: a string that is not an id, hash, timestamp or fixed label")
+    if not allowed(value, ids, field):
+        raise ValueError(f"{where}: a value this field does not allow")
     return value
 
 

@@ -8,8 +8,10 @@ It checks that:
 
 1. text fields are dropped and no planted text survives (the files, plans, logs, LTS's reason,
    declarations, imports and request ids);
-2. the script fails closed: an unknown field, a free-text string in a kept field, and content in a
-   field kept only while empty each stop it;
+2. the script fails closed: an unknown field, a value its field does not allow (free text, hex text,
+   a hash, timestamp or label in the wrong field, a number list, an out-of-range or non-finite
+   number, text in a field that is always null), and content in a field kept only while empty
+   each stop it;
 3. each class label falls in the same class of the registered ``analyze.py``'s ``round1_class``
    as the reason it replaces, and the fixed acceptance and memory texts are kept verbatim;
 4. ``main`` writes the records in the same order and fails on a non-empty output folder.
@@ -139,6 +141,36 @@ def main() -> int:
     bad["attempt"]["details"]["plans"][0]["chars"] = {"nested": PLANT}
     results.append(("a structure where a scalar is kept stops it", raises(lambda: rr.redact(bad, schema, "x", IDS))))
 
+    # Values a looser allow-list would pass: each must stop the script (field by field).
+    hex_text = PLANT.encode().hex()[:64]
+    probes = {
+        "free text in task_tags": lambda r: r.__setitem__("task_tags", [PLANT]),
+        "a number list in task_tags": lambda r: r.__setitem__("task_tags", [ord(c) for c in PLANT]),
+        "a number list in kept": lambda r: r["attempt"]["details"]["rounds"][0].__setitem__("kept", [ord(c) for c in PLANT]),
+        "hex-encoded text as task_id": lambda r: r.__setitem__("task_id", hex_text),
+        "a hash in a text field (stop)": lambda r: r["attempt"]["details"].__setitem__("stop", "ab" * 32),
+        "a hash of an odd length": lambda r: r["attempt"]["output"].__setitem__("file_sha256", "ab" * 20),
+        "a timestamp outside a *_at field": lambda r: r["attempt"].__setitem__("status", "2026-12-19T10:00:00Z"),
+        "text in harness_error (always null)": lambda r: r.__setitem__("harness_error", "check times:"),
+        "text in attempt.error (always null)": lambda r: r["attempt"].__setitem__("error", "check times: lint=1"),
+        "a made-up key in check_times": lambda r: r["verdict"]["details"].__setitem__("check_times", "check times: the_proof_uses_induction=1"),
+        "the config label in another field": lambda r: r["attempt"].__setitem__("status", "grid:planning=true,feedback_rounds=1,retries=1"),
+        "the acceptance text in a non-reason field": lambda r: r["attempt"].__setitem__("status", rr.ACCEPTED_REASON),
+        "an integer packing text (seed)": lambda r: r.__setitem__("seed", int.from_bytes(PLANT.encode()[:29], "big")),
+        "an integer out of range (repetition)": lambda r: r.__setitem__("repetition", 10**12),
+        "a huge float (cost)": lambda r: r["metrics"].__setitem__("cost_usd", 1e300),
+        "a negative float (cost)": lambda r: r["metrics"].__setitem__("cost_usd", -1.0),
+        "a non-finite float": lambda r: r["metrics"].__setitem__("cost_usd", float("nan")),
+    }
+    for name, change in probes.items():
+        bad = synthetic_attempt()
+        change(bad)
+        results.append((f"{name} stops it", raises(lambda b=bad: rr.redact(b, schema, "x", IDS))))
+
+    wrapped = rr.ACCEPTED_REASON[:31] + " " + PLANT
+    out = rr.redact(synthetic_attempt(wrapped), schema, "synthetic", IDS)
+    results.append(("text behind the acceptance prefix becomes a class label", "SYNTHETIC-PLANTED" not in json.dumps(out)))
+
     reasons = [
         "lint: forbidden token " + PLANT,
         "Lint failed",
@@ -148,10 +180,11 @@ def main() -> int:
         "does not compile: " + PLANT,
         "compiler reported errors at line 3",
         "uses the axiom sorryAx",
+        "kernel accepted; axioms within propext, Classical.choice, Quot.sound, sorryAx",
         "no file produced",
         "something else " + PLANT,
         "",
-        "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        rr.ACCEPTED_REASON,
         "the check went over the memory cap of 6144 MB",
     ]
     same = True
@@ -159,7 +192,7 @@ def main() -> int:
         original = analyze.round1_class(synthetic_attempt(reason))
         label = rr.class_label(reason)
         relabelled = analyze.round1_class(synthetic_attempt(label))
-        if original != relabelled or not rr.allowed(label, IDS):
+        if original != relabelled or not rr.allowed(label, IDS, "reason"):
             same = False
             print(f"  class differs or label not allowed: {reason!r} -> {label!r}: {original} vs {relabelled}")
     results.append(("each label falls in the reason's class of round1_class", same))

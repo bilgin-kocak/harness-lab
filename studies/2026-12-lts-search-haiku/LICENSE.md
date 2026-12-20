@@ -23,8 +23,13 @@ Exceptions and what is not here:
   (https://github.com/google-deepmind/formal-conjectures, commit
   `9097e2f90e66d2f6244209cb1c07f7120d17ec53`) and to Left to Solve's code and proofs
   (https://github.com/lefttosolve2/open-math-agents, commit
-  `0b985ef97b04d273e920a247a322b04b3e7d5d73`), both under the Apache License 2.0. This study
-  holds only those identifiers and hashes, not the files.
+  `0b985ef97b04d273e920a247a322b04b3e7d5d73`), both under the Apache License 2.0 for their code
+  and Lean files. This study holds those identifiers and hashes and, in `split.json` and
+  `snapshot.json`, the catalogue's per-problem labels at the pin (kind, source, category,
+  difficulty, the "(Lean)" flag, whether it is a value problem, whether LTS had a proof), which
+  are facts about the problems; it holds no catalogue text and no file of either source. The CC
+  BY 4.0 grant covers these only as far as the owner holds rights in them; the catalogue's own
+  terms are in LTS's `NOTICE`.
 - **Not released at all** (`REGISTRATION.md`, section 15): the problem texts (the catalogue's
   statements come from OEIS, MathOverflow and Math StackExchange under CC BY-SA 4.0, and from
   sites such as erdosproblems.com whose authors keep their rights), the prompts, the model's
@@ -32,3 +37,7 @@ Exceptions and what is not here:
   attempt records that hold them stay out of git (`.gitignore`) and out of the release.
 - **Facts quoted from others**, such as the model's prices in `price_check.md`, stay under their
   owners' terms.
+- **The rest of the repository.** A release snapshot holds the whole repository. Files outside
+  this study are under the root `LICENSE` unless their folder has its own licence file, such as
+  `studies/2026-11-math-feedback-haiku/LICENSE.md`, whose exceptions apply (for example its saved
+  API responses in `provenance/` and the miniF2F statements in its records).
